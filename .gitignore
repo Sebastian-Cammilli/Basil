@@ -1,0 +1,13 @@
+# build output and local SDK jars (see README)
+build/
+out/
+sdk/
+releases/
+web/dist/
+web/share/sync/
+__pycache__/
+*.pyc
+# signing secrets: never commit
+*.keystore
+*.jks
+keystore.properties
