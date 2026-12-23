@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:colorPrimary">#2F6B3A</item><item name="android:colorAccent">#2F6B3A</item>
+    <item name="android:windowBackground">@color/bg</item>
+  </style>
+  <style name="T0Light" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:colorPrimary">#2F6B3A</item><item name="android:colorAccent">#2F6B3A</item>
+    <item name="android:windowBackground">@color/bgLight</item>
+  </style>
+  <style name="D0Light" parent="@android:style/Theme.Material.Light.Dialog.Alert"><item name="android:colorAccent">#2F6B3A</item></style>
+  <style name="T0Dark" parent="@android:style/Theme.Material.NoActionBar">
+    <item name="android:colorPrimary">#8DAE93</item><item name="android:colorAccent">#8DAE93</item>
+    <item name="android:windowBackground">@color/bgDark</item>
+  </style>
+  <style name="D0Dark" parent="@android:style/Theme.Material.Dialog.Alert"><item name="android:colorAccent">#8DAE93</item></style>
+  <style name="T1Light" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:colorPrimary">#B3402F</item><item name="android:colorAccent">#B3402F</item>
+    <item name="android:windowBackground">@color/bgLight</item>
+  </style>
+  <style name="D1Light" parent="@android:style/Theme.Material.Light.Dialog.Alert"><item name="android:colorAccent">#B3402F</item></style>
+  <style name="T1Dark" parent="@android:style/Theme.Material.NoActionBar">
+    <item name="android:colorPrimary">#D5968D</item><item name="android:colorAccent">#D5968D</item>
+    <item name="android:windowBackground">@color/bgDark</item>
+  </style>
+  <style name="D1Dark" parent="@android:style/Theme.Material.Dialog.Alert"><item name="android:colorAccent">#D5968D</item></style>
+  <style name="T2Light" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:colorPrimary">#1F5F8B</item><item name="android:colorAccent">#1F5F8B</item>
+    <item name="android:windowBackground">@color/bgLight</item>
+  </style>
+  <style name="D2Light" parent="@android:style/Theme.Material.Light.Dialog.Alert"><item name="android:colorAccent">#1F5F8B</item></style>
+  <style name="T2Dark" parent="@android:style/Theme.Material.NoActionBar">
+    <item name="android:colorPrimary">#84A7BF</item><item name="android:colorAccent">#84A7BF</item>
+    <item name="android:windowBackground">@color/bgDark</item>
+  </style>
+  <style name="D2Dark" parent="@android:style/Theme.Material.Dialog.Alert"><item name="android:colorAccent">#84A7BF</item></style>
+  <style name="T3Light" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:colorPrimary">#6A3E7C</item><item name="android:colorAccent">#6A3E7C</item>
+    <item name="android:windowBackground">@color/bgLight</item>
+  </style>
+  <style name="D3Light" parent="@android:style/Theme.Material.Light.Dialog.Alert"><item name="android:colorAccent">#6A3E7C</item></style>
+  <style name="T3Dark" parent="@android:style/Theme.Material.NoActionBar">
+    <item name="android:colorPrimary">#AD95B7</item><item name="android:colorAccent">#AD95B7</item>
+    <item name="android:windowBackground">@color/bgDark</item>
+  </style>
+  <style name="D3Dark" parent="@android:style/Theme.Material.Dialog.Alert"><item name="android:colorAccent">#AD95B7</item></style>
+  <style name="T4Light" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:colorPrimary">#9A6410</item><item name="android:colorAccent">#9A6410</item>
+    <item name="android:windowBackground">@color/bgLight</item>
+  </style>
+  <style name="D4Light" parent="@android:style/Theme.Material.Light.Dialog.Alert"><item name="android:colorAccent">#9A6410</item></style>
+  <style name="T4Dark" parent="@android:style/Theme.Material.NoActionBar">
+    <item name="android:colorPrimary">#C7AA7C</item><item name="android:colorAccent">#C7AA7C</item>
+    <item name="android:windowBackground">@color/bgDark</item>
+  </style>
+  <style name="D4Dark" parent="@android:style/Theme.Material.Dialog.Alert"><item name="android:colorAccent">#C7AA7C</item></style>
+</resources>

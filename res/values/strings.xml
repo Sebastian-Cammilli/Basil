@@ -1,0 +1,950 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- UI strings. Generated from Tr.java by tools/gen_strings.py; edit here from now on. -->
+<resources>
+    <string name="adapted_from_s" formatted="false">Adapted from %s</string>
+    <string name="allergies_intolerances">Allergies &amp; intolerances</string>
+    <string name="batch_cook_one_dish_for_2_3_work_days">Batch-cook: one dish for 2–3 work days</string>
+    <string name="batch_cook_d_portions_the_evening_before" formatted="false">Batch: cook %d portions the evening before, for %s. Keeps in the fridge in sealed boxes.</string>
+    <string name="beef">Beef</string>
+    <string name="body_weight">Body weight</string>
+    <string name="build_muscle">Build muscle</string>
+    <string name="bulk_buy_staples_for_4_weeks">Bulk-buy staples for 4 weeks</string>
+    <string name="celery">Celery</string>
+    <string name="chinese">Chinese</string>
+    <string name="cuisines_i_love">Cuisines I love</string>
+    <string name="cuisines_to_avoid">Cuisines to avoid</string>
+    <string name="cutting_lean">Cutting (lean)</string>
+    <string name="daily_protein_target_d_g_s_g_per_kg" formatted="false">Daily protein target ≈ %d g (%s g per kg)</string>
+    <string name="dairy_lactose">Dairy / lactose</string>
+    <string name="doesn_t_fit_your_settings_s" formatted="false">Doesn\'t fit your settings: %s.</string>
+    <string name="don_t_eat">Don\'t eat</string>
+    <string name="eating_style">Eating style</string>
+    <string name="evening_snack">Evening snack</string>
+    <string name="fish_meals_per_week">Fish meals per week</string>
+    <string name="from_your_batch_cooked_for_s_just_reheat" formatted="false">From your batch cooked for %s — just reheat</string>
+    <string name="greek">Greek</string>
+    <string name="gym_fitness">Gym &amp; fitness</string>
+    <string name="halal_friendly">Halal-friendly</string>
+    <string name="halal_friendly_leaves_out_pork_buy_halal">Halal-friendly leaves out pork (buy halal-certified meat). Kosher-style leaves out pork and shellfish and never mixes meat with dairy; it doesn\'t replace kashrut supervision.</string>
+    <string name="high_protein">High-protein</string>
+    <string name="i_love_spicy_food">I love spicy food</string>
+    <string name="japanese">Japanese</string>
+    <string name="korean">Korean</string>
+    <string name="kosher_style">Kosher-style</string>
+    <string name="lighter_meals">Lighter meals</string>
+    <string name="low_carb">Low-carb</string>
+    <string name="low_carb_little_pasta_rice_bread_or_pota">Low-carb: little pasta, rice, bread or potato. Lighter: main meals up to 550 kcal. High-protein: 25 g+ protein per main meal.</string>
+    <string name="meals_are_chosen_for_more_protein_cuttin">Meals are chosen for more protein; cutting also favours lighter dinners. 1.6–2.2 g of protein per kg is a common sports-nutrition range — not medical advice.</string>
+    <string name="morning_snack">Morning snack</string>
+    <string name="mushrooms">Mushrooms</string>
+    <string name="nightshades">Nightshades</string>
+    <string name="nightshades_tomatoes_potatoes_peppers_au">Nightshades = tomatoes, potatoes, peppers, aubergine and chilli.</string>
+    <string name="no_goal">No goal</string>
+    <string name="north_african">North African</string>
+    <string name="onion_garlic">Onion &amp; garlic</string>
+    <string name="peanuts">Peanuts</string>
+    <string name="prefer_ingredients_that_keep_tins_grains">Prefer ingredients that keep (tins, grains, frozen)</string>
+    <string name="preferences">Preferences</string>
+    <string name="quantities_cover_about_4_weeks_of_this_p">Quantities cover about 4 weeks of this plan. Next week, long-press anything you still have to leave it off.</string>
+    <string name="religious_cultural">Religious &amp; cultural</string>
+    <string name="sesame">Sesame</string>
+    <string name="shellfish_molluscs">Shellfish &amp; molluscs</string>
+    <string name="spicy">Spicy</string>
+    <string name="spicy_food">Spicy food</string>
+    <string name="staples_stock_up_for_4_weeks">Staples: stock up for 4 weeks</string>
+    <string name="tree_nuts">Tree nuts</string>
+    <string name="turn_on_snacks_below_for_an_easy_extra_1">Turn on snacks below for an easy extra 15–30 g of protein a day.</string>
+    <string name="vegetarian_days_per_week">Vegetarian days per week</string>
+    <string name="west_african">West African</string>
+    <string name="a_cuisine_you_avoid">a cuisine you avoid</string>
+    <string name="hidden_by_you">hidden by you</string>
+    <string name="meat_with_dairy_kosher">meat with dairy (kosher)</string>
+    <string name="too_many_calories_for_lighter_meals">too many calories for lighter meals</string>
+    <string name="too_starchy_for_low_carb">too starchy for low-carb</string>
+    <string name="under_25_g_protein">under 25 g protein</string>
+    <string name="d_g_protein_per_day_target_d_g" formatted="false">≈%d g protein per day · target %d g</string>
+    <string name="use_up_first">Use up first</string>
+    <string name="tell_basil_what_s_in_the_fridge_and_it_p">Tell Basil what\'s in the fridge and it plans around it.</string>
+    <string name="change">Change</string>
+    <string name="this_week_from_s" formatted="false">This week (from %s)</string>
+    <string name="next_week_from_s" formatted="false">Next week (from %s)</string>
+    <string name="what_do_you_need_to_use_up">What do you need to use up?</string>
+    <string name="re_plan_around_these">Re-plan around these?</string>
+    <string name="items_you_re_using_up_are_left_off_the_s">Items you\'re using up are left off the shopping list.</string>
+    <string name="re_plan">Re-plan</string>
+    <string name="clear">Clear</string>
+    <string name="out_of_season_now_s" formatted="false">Out of season now: %s</string>
+    <string name="made_with_produce_that_s_in_season_now">Made with produce that\'s in season now</string>
+    <string name="your_recipe">Your recipe</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="delete_s" formatted="false">Delete %s?</string>
+    <string name="this_can_t_be_undone_meals_using_it_will">This can\'t be undone. Meals using it will be replaced.</string>
+    <string name="new_recipe">New recipe</string>
+    <string name="my_recipes">My recipes</string>
+    <string name="prefer_seasonal_produce">Prefer seasonal produce</string>
+    <string name="seasonal_means_what_s_in_season_in_italy">Seasonal means what\'s in season in Italy, e.g. no tomato salads in December.</string>
+    <string name="backup">Backup</string>
+    <string name="save_your_settings_plans_notes_and_recip">Save your settings, plans, notes and recipes to a file, e.g. before changing phone.</string>
+    <string name="export_backup">Export backup</string>
+    <string name="import_backup">Import backup</string>
+    <string name="recipe_deleted">Recipe deleted</string>
+    <string name="edit_recipe">Edit recipe</string>
+    <string name="pick_ingredients_from_basil_s_list_so_pr">Pick ingredients from Basil\'s list so prices, diets and the shopping list work.</string>
+    <string name="name">Name</string>
+    <string name="e_g_grandma_s_minestrone">e.g. Grandma\'s minestrone</string>
+    <string name="good_for">Good for</string>
+    <string name="good_cold">Good cold</string>
+    <string name="reheats_well">Reheats well</string>
+    <string name="total_time">Total time</string>
+    <string name="makes">Makes</string>
+    <string name="for_d_servings" formatted="false">for %d servings</string>
+    <string name="no_ingredients_yet">No ingredients yet.</string>
+    <string name="add_ingredient">Add ingredient</string>
+    <string name="one_step_per_line_times_like_10_minutes">One step per line. Times like “10 minutes” get a timer button.</string>
+    <string name="e_g_boil_the_pasta_for_10_minutes">e.g. Boil the pasta for 10 minutes</string>
+    <string name="save_recipe">Save recipe</string>
+    <string name="search_ingredients">Search ingredients</string>
+    <string name="pieces">pieces</string>
+    <string name="enter_a_number">Enter a number</string>
+    <string name="give_the_recipe_a_name">Give the recipe a name</string>
+    <string name="pick_at_least_one_meal">Pick at least one meal</string>
+    <string name="add_at_least_one_ingredient">Add at least one ingredient</string>
+    <string name="recipe_saved">Recipe saved</string>
+    <string name="backup_saved">Backup saved</string>
+    <string name="couldn_t_save_the_backup">Couldn\'t save the backup</string>
+    <string name="couldn_t_read_the_file">Couldn\'t read the file</string>
+    <string name="restore_this_backup">Restore this backup?</string>
+    <string name="it_replaces_everything_currently_in_basi">It replaces everything currently in Basil: settings, plan, list, notes and your recipes.</string>
+    <string name="restore">Restore</string>
+    <string name="backup_restored">Backup restored</string>
+    <string name="this_isn_t_a_basil_backup_file">This isn\'t a Basil backup file</string>
+    <string name="my_recipe">My recipe</string>
+    <string name="british">British</string>
+    <string name="undo">UNDO</string>
+    <string name="meal_swapped">Meal swapped</string>
+    <string name="meal_skipped">Meal skipped</string>
+    <string name="new_week_planned">New week planned</string>
+    <string name="share_recipe">Share recipe</string>
+    <string name="suggest_again">Suggest again</string>
+    <string name="don_t_suggest">Don\'t suggest</string>
+    <string name="it_can_be_suggested_again">It can be suggested again</string>
+    <string name="won_t_be_suggested_in_new_plans">Won\'t be suggested in new plans</string>
+    <string name="tap_ingredients_and_steps_to_tick_them_o">Tap ingredients and steps to tick them off as you go.</string>
+    <string name="timer_d_min" formatted="false">Timer %d min</string>
+    <string name="all_done_enjoy">All done — enjoy!</string>
+    <string name="my_notes">My notes</string>
+    <string name="e_g_less_salt_add_chilli_kids_loved_it">e.g. less salt, add chilli, kids loved it</string>
+    <string name="timer_set_d_min" formatted="false">Timer set: %d min</string>
+    <string name="no_clock_app_can_set_timers">No clock app can set timers</string>
+    <string name="d_servings" formatted="false">%d servings</string>
+    <string name="copy">Copy</string>
+    <string name="list_copied">List copied</string>
+    <string name="hidden_recipes">Hidden recipes</string>
+    <string name="none_use_don_t_suggest_on_a_recipe_to_hi">None — use “Don\'t suggest” on a recipe to hide it</string>
+    <string name="untick_to_suggest_again">Untick to suggest again</string>
+    <string name="packed">packed</string>
+    <string name="leftovers_from_yesterday_s_dinner_nothin">Leftovers from yesterday\'s dinner — nothing extra to cook</string>
+    <string name="pack_d_s_the_evening_before" formatted="false">Pack %d %s the evening before</string>
+    <string name="portion">portion</string>
+    <string name="portions">portions</string>
+    <string name="cook_d_servings_d_for_tomorrow_s_packed" formatted="false">Cook %d servings: %d for tomorrow\'s packed lunch</string>
+    <string name="heads_up_this_one_doesn_t_pack_well_for">Heads-up: this one doesn\'t pack well for work</string>
+    <string name="lunch_bought_at_work">lunch bought at work</string>
+    <string name="packed_lunches">packed lunches</string>
+    <string name="lunch_at_work">Lunch at work</string>
+    <string name="on_these_days_lunch_is_something_you_can">On these days lunch is something you can pack and take with you.</string>
+    <string name="microwave_available">Microwave available</string>
+    <string name="cold_food_only">Cold food only</string>
+    <string name="packed_lunches_per_day">Packed lunches per day</string>
+    <string name="s_0_i_buy_lunch_at_work">0 = I buy lunch at work</string>
+    <string name="lunch">lunch</string>
+    <string name="lunches">lunches</string>
+    <string name="cook_extra_at_dinner_for_tomorrow_s_lunc">Cook extra at dinner for tomorrow\'s lunch</string>
+    <string name="d_meals_d_kcal_per_person_per_day_s_per" formatted="false">%d meals · ≈%d kcal per person per day · ≈%s per serving</string>
+    <string name="d_min_s_d_kcal_d_g_protein_s_per_serving" formatted="false">%d min · %s · %d kcal · %d g protein · ≈%s per serving</string>
+    <string name="d_of_d_items_in_the_trolley_long_press_a" formatted="false">%d of %d items in the trolley · long-press an item if you already have it at home</string>
+    <string name="d_of_d_match_your_settings" formatted="false">%d of %d match your settings</string>
+    <string name="d_skipped" formatted="false">%d skipped</string>
+    <string name="s_offers_this_week" formatted="false">%s offers this week</string>
+    <string name="serving">/serving</string>
+    <string name="add">Add</string>
+    <string name="add_s_to" formatted="false">Add %s to…</string>
+    <string name="add_it_to_your_pantry_so_it_s_left_off_s">Add it to your pantry so it\'s left off shopping lists. You can change this in Settings.</string>
+    <string name="add_to_pantry">Add to pantry</string>
+    <string name="add_to_plan">Add to plan…</string>
+    <string name="add_your_supermarkets_in_settings_to_com">Add your supermarkets in Settings to compare them.</string>
+    <string name="added_and_locked">Added and locked 🔒</string>
+    <string name="allergen_filtering_uses_basil_s_ingredie">Allergen filtering uses Basil\'s ingredient list only. Always check product labels for traces.</string>
+    <string name="already_have_s" formatted="false">Already have %s?</string>
+    <string name="always_at_home">Always at home</string>
+    <string name="always_at_home_left_off_the_list">Always at home (left off the list)</string>
+    <string name="appearance">Appearance</string>
+    <string name="asian">Asian</string>
+    <string name="aubergine">Aubergine</string>
+    <string name="automatic">Automatic</string>
+    <string name="avoid_allergies">Avoid / allergies</string>
+    <string name="a_z">A–Z</string>
+    <string name="back">Back</string>
+    <string name="bakery">Bakery</string>
+    <string name="basil">Basil</string>
+    <string name="basil_s_d_recipes_works_offline" formatted="false">Basil %s · %d recipes · works offline</string>
+    <string name="basil_crashed_last_time">Basil crashed last time</string>
+    <string name="basil_picks_meals_that_match_your_diet_a">Basil picks meals that match your diet and builds the shopping list.</string>
+    <string name="breakfast">Breakfast</string>
+    <string name="budget">Budget</string>
+    <string name="build_a_weekly_plan_first">Build a weekly plan first</string>
+    <string name="build_a_weekly_plan_first_the_list_is_ma">Build a weekly plan first — the list is made from it.</string>
+    <string name="build_my_week">Build my week</string>
+    <string name="cancel">Cancel</string>
+    <string name="changes_apply_the_next_time_you_plan_a_w">Changes apply the next time you plan a week.</string>
+    <string name="cheapest">Cheapest</string>
+    <string name="choose">Choose…</string>
+    <string name="close">Close</string>
+    <string name="copied">Copied</string>
+    <string name="copy_report">Copy report</string>
+    <string name="dairy">Dairy</string>
+    <string name="dairy_eggs_chilled">Dairy, Eggs &amp; Chilled</string>
+    <string name="dairy_free">Dairy-free</string>
+    <string name="dark">Dark</string>
+    <string name="diet">Diet</string>
+    <string name="dinner">Dinner</string>
+    <string name="doesn_t_fit_your_settings_contains_s" formatted="false">Doesn\'t fit your settings: contains %s.</string>
+    <string name="done">Done</string>
+    <string name="eastern_european">Eastern European</string>
+    <string name="eggs">Eggs</string>
+    <string name="estimated_total">Estimated total</string>
+    <string name="estimated_total_by_supermarket">Estimated total by supermarket</string>
+    <string name="everything">Everything</string>
+    <string name="everything_from_the_plan_is_in_the_troll">Everything from the plan is in the trolley.</string>
+    <string name="favourite">Favourite</string>
+    <string name="favourites">Favourites</string>
+    <string name="find_nearby">Find nearby</string>
+    <string name="finish_setup_first_then_tap_build_my_wee">Finish setup first, then tap “Build my week”</string>
+    <string name="fish_seafood">Fish &amp; seafood</string>
+    <string name="french">French</string>
+    <string name="frozen">Frozen</string>
+    <string name="gluten">Gluten</string>
+    <string name="gluten_free">Gluten-free</string>
+    <string name="household">Household</string>
+    <string name="in_the_trolley_d" formatted="false">In the trolley (%d)</string>
+    <string name="indian">Indian</string>
+    <string name="ingredients">Ingredients</string>
+    <string name="ingredients_you_don_t_eat">Ingredients you don\'t eat</string>
+    <string name="italian">Italian</string>
+    <string name="keep_at_least_one_meal">Keep at least one meal</string>
+    <string name="language">Language</string>
+    <string name="light">Light</string>
+    <string name="lock">Lock</string>
+    <string name="locked_meals_are_kept_when_you_plan_a_ne">Locked meals are kept when you plan a new week.</string>
+    <string name="lunch_2">Lunch</string>
+    <string name="matches_my_diet">Matches my diet</string>
+    <string name="max_cooking_time_on_weekdays">Max cooking time on weekdays</string>
+    <string name="meals_to_plan">Meals to plan</string>
+    <string name="meat_fish">Meat &amp; Fish</string>
+    <string name="mediterranean">Mediterranean</string>
+    <string name="method">Method</string>
+    <string name="mexican">Mexican</string>
+    <string name="middle_eastern">Middle Eastern</string>
+    <string name="moroccan">Moroccan</string>
+    <string name="naturas_organic">NaturaSì (organic)</string>
+    <string name="new_week">New week</string>
+    <string name="no_app_can_open_this">No app can open this</string>
+    <string name="no_limit">No limit</string>
+    <string name="no_plan_yet">No plan yet</string>
+    <string name="no_recipe_matches_your_settings_for_this">No recipe matches your settings for this meal</string>
+    <string name="no_recipes_found">No recipes found.</string>
+    <string name="none">None</string>
+    <string name="nothing">Nothing</string>
+    <string name="nut_free">Nut-free</string>
+    <string name="nuts_peanuts">Nuts &amp; peanuts</string>
+    <string name="ocean">Ocean</string>
+    <string name="oils_spices_condiments">Oils, Spices &amp; Condiments</string>
+    <string name="only_d_dinner_recipes_fit_your_settings" formatted="false">Only %d dinner recipes fit your settings, so a few meals repeat this week.</string>
+    <string name="other">Other</string>
+    <string name="other_things_to_buy">Other things to buy</string>
+    <string name="pasta_rice_grains">Pasta, Rice &amp; Grains</string>
+    <string name="people_eating">People eating</string>
+    <string name="pescatarian">Pescatarian</string>
+    <string name="plan">Plan</string>
+    <string name="plan_a_new_week">Plan a new week?</string>
+    <string name="plan_this_week">Plan this week</string>
+    <string name="pork">Pork</string>
+    <string name="prefer_cheaper_meals">Prefer cheaper meals</string>
+    <string name="prices_are_rough_estimates_typical_itali">Prices are rough estimates: typical Italian shelf prices adjusted by each chain\'s general price level. They are not live prices or current offers.</string>
+    <string name="produce">Produce</string>
+    <string name="quantities_are_for_d_servings_salt_to_ta" formatted="false">Quantities are for %d servings. Salt to taste unless listed.</string>
+    <string name="quickest">Quickest</string>
+    <string name="recipes">Recipes</string>
+    <string name="saffron">Saffron</string>
+    <string name="save_plan_a_new_week">Save &amp; plan a new week</string>
+    <string name="search_recipes_or_ingredients">Search recipes or ingredients</string>
+    <string name="settings">Settings</string>
+    <string name="share_list">Share list</string>
+    <string name="share_shopping_list">Share shopping list</string>
+    <string name="shellfish">Shellfish</string>
+    <string name="shop">Shop</string>
+    <string name="shopping_list">Shopping list</string>
+    <string name="skip">Skip</string>
+    <string name="skipped_eating_out_or_leftovers">Skipped — eating out or leftovers</string>
+    <string name="snack">Snack</string>
+    <string name="soy">Soy</string>
+    <string name="spanish">Spanish</string>
+    <string name="swap">Swap</string>
+    <string name="system">System</string>
+    <string name="tell_me_how_you_eat_and_where_you_shop_i">Tell me how you eat and where you shop. I\'ll plan your week and build the shopping list.</string>
+    <string name="this_plan_is_for_a_past_week">This plan is for a past week.</string>
+    <string name="this_week">This week</string>
+    <string name="tins_jars">Tins &amp; Jars</string>
+    <string name="today">Today</string>
+    <string name="tomato">Tomato</string>
+    <string name="undo_skip">Undo skip</string>
+    <string name="unlock">Unlock</string>
+    <string name="unlocked_meals_will_be_replaced_locked_m">Unlocked meals will be replaced. Locked meals 🔒 stay.</string>
+    <string name="untick_all">Untick all</string>
+    <string name="vegan">Vegan</string>
+    <string name="vegetarian">Vegetarian</string>
+    <string name="was_s_not_on_the_shopping_list" formatted="false">Was: %s · not on the shopping list</string>
+    <string name="week_planned">Week planned 🌿</string>
+    <string name="weekends_can_use_longer_recipes">Weekends can use longer recipes.</string>
+    <string name="welcome_to_basil">Welcome to Basil 🌿</string>
+    <string name="your_supermarkets">Your supermarkets</string>
+    <string name="at_home">at home</string>
+    <string name="budget_2">budget</string>
+    <string name="buy">buy</string>
+    <string name="cheapest_2">cheapest</string>
+    <string name="e_g_coffee_cat_food">e.g. coffee, cat food</string>
+    <string name="s_for">for</string>
+    <string name="locked">locked</string>
+    <string name="needed">needed</string>
+    <string name="no">no</string>
+    <string name="pack_of">pack of</string>
+    <string name="people">people</string>
+    <string name="person">person</string>
+    <string name="replaces_s" formatted="false">replaces %s</string>
+    <string name="serving_2">serving</string>
+    <string name="servings">servings</string>
+    <string name="kitchen">Kitchen</string>
+    <string name="what_s_at_home_what_you_ve_cooked_and_pa">What\'s at home, what you\'ve cooked, and past weeks.</string>
+    <string name="fridge_cupboard">Fridge &amp; cupboard</string>
+    <string name="leftovers_from_last_week_s_shopping_are">Leftovers from last week\'s shopping are added automatically when you plan a new week. Basil plans around them and takes them off the list.</string>
+    <string name="nothing_recorded_yet">Nothing recorded yet.</string>
+    <string name="check_it">check it</string>
+    <string name="use_today">use today</string>
+    <string name="d_days_left" formatted="false">%d days left</string>
+    <string name="until_s" formatted="false">until %s</string>
+    <string name="add_to_fridge_cupboard">Add to fridge &amp; cupboard</string>
+    <string name="clear_all">Clear all</string>
+    <string name="clear_the_fridge_list">Clear the fridge list?</string>
+    <string name="basil_will_stop_counting_these_items_as">Basil will stop counting these items as at home.</string>
+    <string name="plan_meals_around_what_s_at_home">Plan meals around what\'s at home</string>
+    <string name="use_by_dates_are_rough_guides_for_opened">Use-by dates are rough guides for opened food. Always check the pack and trust your nose.</string>
+    <string name="freezer_portions">Freezer portions</string>
+    <string name="freeze_spare_portions_from_a_recipe_page">Freeze spare portions from a recipe page (❄️ Freeze portions).</string>
+    <string name="frozen_s" formatted="false">frozen %s</string>
+    <string name="best_eaten_soon">best eaten soon</string>
+    <string name="cooking_history">Cooking history</string>
+    <string name="tap_cooked_on_a_meal_in_your_plan_to_log">Tap “✓ Cooked” on a meal in your plan to log and rate it. Basil then favours what you liked and avoids repeats.</string>
+    <string name="rate">rate</string>
+    <string name="past_weeks">Past weeks</string>
+    <string name="weeks_you_ve_planned_will_appear_here_so">Weeks you\'ve planned will appear here so you can repeat one.</string>
+    <string name="week_of_s" formatted="false">Week of %s</string>
+    <string name="my_prices">My prices</string>
+    <string name="long_press_an_item_on_the_shopping_list">Long-press an item on the shopping list to enter what it really costs at your shop.</string>
+    <string name="loved_it">Loved it</string>
+    <string name="very_good">Very good</string>
+    <string name="fine">Fine</string>
+    <string name="not_great">Not great</string>
+    <string name="never_again">Never again</string>
+    <string name="how_was_s" formatted="false">How was %s?</string>
+    <string name="repeat_this_week">Repeat this week?</string>
+    <string name="week_repeated">Week repeated</string>
+    <string name="remove">Remove</string>
+    <string name="i_always_have_this_pantry">I always have this (pantry)</string>
+    <string name="i_have_some_at_home_fridge">I have some at home (fridge)</string>
+    <string name="set_my_price_at_s" formatted="false">Set my price at %s</string>
+    <string name="price_per_s_at_s" formatted="false">Price per %s at %s</string>
+    <string name="import_a_recipe_from_a_link">Import a recipe from a link</string>
+    <string name="works_with_most_recipe_sites_giallozaffe">Works with most recipe sites (GialloZafferano, BBC Good Food, NYT Cooking and many blogs). Tip: share a page from your browser straight to Basil.</string>
+    <string name="s_import">Import</string>
+    <string name="that_doesn_t_look_like_a_link">That doesn\'t look like a link</string>
+    <string name="reading_the_recipe">Reading the recipe…</string>
+    <string name="no_recipe_data_found_on_that_page_some_s">No recipe data found on that page. Some sites don\'t publish it — you can still add it with “New recipe”.</string>
+    <string name="couldn_t_open_the_page">Couldn\'t open the page</string>
+    <string name="import_failed">Import failed</string>
+    <string name="best_shop_near_you">Best shop near you</string>
+    <string name="search_again_here">Search again here</string>
+    <string name="uses_your_location_and_openstreetmap_to">Uses your location and OpenStreetMap to compare nearby branches of the chains Basil knows, weighing distance against this list\'s estimated cost.</string>
+    <string name="find_shops_near_me">Find shops near me</string>
+    <string name="no_known_supermarket_chains_found_within">No known supermarket chains found within 5 km.</string>
+    <string name="best_value">best value</string>
+    <string name="nearest">nearest</string>
+    <string name="best_value_adds_about_1_per_km_to_the_es">“Best value” adds about €1 per km to the estimated total. Tap a shop to select it and open directions.</string>
+    <string name="finding_your_location">Finding your location…</string>
+    <string name="couldn_t_get_your_location_is_location_t">Couldn\'t get your location. Is location turned on?</string>
+    <string name="looking_for_supermarkets_nearby">Looking for supermarkets nearby…</string>
+    <string name="couldn_t_reach_openstreetmap_try_again_l">Couldn\'t reach OpenStreetMap. Try again later.</string>
+    <string name="no_plan_for_this_week_tap_to_plan">No plan for this week — tap to plan</string>
+    <string name="skipped">skipped</string>
+    <string name="nothing_planned_today">Nothing planned today</string>
+    <string name="open_basil_to_see_today_s_meals">Open Basil to see today\'s meals</string>
+    <string name="location_permission_is_needed_to_find_sh">Location permission is needed to find shops near you</string>
+    <string name="notifications_are_off_for_basil_reminder">Notifications are off for Basil — reminders won\'t show</string>
+    <string name="from_your_freezer_thaw_in_the_fridge_the">From your freezer — thaw in the fridge the night before. Not on the shopping list.</string>
+    <string name="ready_meal_just_heat_and_eat">Ready meal — just heat and eat</string>
+    <string name="cooked">Cooked</string>
+    <string name="from_freezer">From freezer</string>
+    <string name="ready_meal">Ready meal</string>
+    <string name="eat_from_the_freezer">Eat from the freezer</string>
+    <string name="freezer_portion_planned">Freezer portion planned</string>
+    <string name="no_ready_meals_fit_your_diet_settings">No ready meals fit your diet settings</string>
+    <string name="pick_a_ready_meal">Pick a ready meal</string>
+    <string name="ready_meal_added_and_locked">Ready meal added and locked 🔒</string>
+    <string name="d_of_d_items_in_the_trolley_long_press_a_2" formatted="false">%d of %d items in the trolley · long-press an item for pantry, fridge or your own price</string>
+    <string name="already_at_home_d" formatted="false">Already at home (%d)</string>
+    <string name="covered_by_what_s_in_your_fridge_cupboar">Covered by what\'s in your fridge &amp; cupboard (Kitchen tab).</string>
+    <string name="import_from_link">Import from link</string>
+    <string name="ready_meals">Ready meals</string>
+    <string name="last_s" formatted="false">last %s</string>
+    <string name="cooked_once">cooked once</string>
+    <string name="cooked_d_times" formatted="false">cooked %d times</string>
+    <string name="cooked_rate">Cooked &amp; rate</string>
+    <string name="freeze_portions">Freeze portions</string>
+    <string name="freeze_s" formatted="false">Freeze %s</string>
+    <string name="cool_quickly_freeze_in_labelled_boxes_an">Cool quickly, freeze in labelled boxes and eat within about 3 months. Thaw overnight in the fridge and reheat until piping hot.</string>
+    <string name="freeze">Freeze</string>
+    <string name="d_in_the_freezer_use_them_from_any_meal" formatted="false">%d in the freezer — use them from any meal in your plan</string>
+    <string name="shop_aisle_order">Shop aisle order</string>
+    <string name="put_the_shopping_list_in_the_order_you_w">Put the shopping list in the order you walk round your supermarket.</string>
+    <string name="reset_order">Reset order</string>
+    <string name="reminders">Reminders</string>
+    <string name="evening_prep_s" formatted="false">Evening prep · %s</string>
+    <string name="what_s_for_dinner_s" formatted="false">What\'s for dinner · %s</string>
+    <string name="evening_prep_what_to_pack_or_batch_cook">Evening prep: what to pack or batch-cook for tomorrow and what to take out of the freezer. Dinner: tonight\'s meal and anything in the fridge to use up. Add the Basil widget to your home screen to see today\'s meals.</string>
+    <string name="reminder_set_for_s" formatted="false">Reminder set for %s</string>
+    <string name="imported_please_check">Imported — please check</string>
+    <string name="not_matched_to_basil_s_ingredients_add_t">Not matched to Basil\'s ingredients (add them below by hand, or skip if they\'re optional):</string>
+    <string name="matched_but_the_amount_was_a_guess">Matched, but the amount was a guess:</string>
+    <string name="source_optional">Source (optional)</string>
+    <string name="e_g_a_book_a_website_grandma">e.g. a book, a website, Grandma</string>
+    <string name="s_from_your_fridge" formatted="false">%s from your fridge</string>
+    <string name="a_freezer_portion_of_s" formatted="false">a freezer portion of %s</string>
+    <string name="batch_cook_tonight_d_portions_of_s" formatted="false">Batch-cook tonight: %d portions of %s</string>
+    <string name="pack_a_portion_of_your_batch_s" formatted="false">Pack a portion of your batch: %s</string>
+    <string name="pack_tonight_s_leftovers_for_lunch_s" formatted="false">Pack tonight\'s leftovers for lunch: %s</string>
+    <string name="prepare_tomorrow_s_packed_lunch_s" formatted="false">Prepare tomorrow\'s packed lunch: %s</string>
+    <string name="pack_your_morning_snack_s" formatted="false">Pack your morning snack: %s</string>
+    <string name="move_to_the_fridge_to_thaw_s" formatted="false">Move to the fridge to thaw: %s</string>
+    <string name="use_soon_s" formatted="false">Use soon: %s</string>
+    <string name="meal_reminders">Meal reminders</string>
+    <string name="prep_for_tomorrow">Prep for tomorrow</string>
+    <string name="dinner_tonight">Dinner tonight</string>
+    <string name="nutrition">Nutrition</string>
+    <string name="balance_d_100" formatted="false">Balance %d/100</string>
+    <string name="see_nutrition_for_swaps">see Nutrition for swaps</string>
+    <string name="nutrition_per_serving">Nutrition per serving</string>
+    <string name="d_of_your_day" formatted="false">%d%% of your day</string>
+    <string name="energy">Energy</string>
+    <string name="protein">Protein</string>
+    <string name="carbs">Carbs</string>
+    <string name="of_energy">of energy</string>
+    <string name="of_which_sugars">of which sugars</string>
+    <string name="fat">Fat</string>
+    <string name="fibre">Fibre</string>
+    <string name="salt">Salt</string>
+    <string name="of_max">of max</string>
+    <string name="fruit_veg">Fruit &amp; veg</string>
+    <string name="s_portions" formatted="false">%s portions</string>
+    <string name="balanced_plate_protein_veg_and_energy_in">balanced plate: protein, veg and energy in proportion</string>
+    <string name="s_portions_of_fruit_veg" formatted="false">%s portions of fruit &amp; veg</string>
+    <string name="high_in_fibre">high in fibre</string>
+    <string name="high_in_protein">high in protein</string>
+    <string name="rich_in_fat">rich in fat</string>
+    <string name="salty">salty</string>
+    <string name="high_in_sugars">high in sugars</string>
+    <string name="little_veg_add_a_side_salad">little veg — add a side salad</string>
+    <string name="estimate_from_standard_food_tables_salt">Estimate from standard food tables; salt excludes what you add while cooking or at the table.</string>
+    <string name="i_ate_this">I ate this</string>
+    <string name="nutrition_goals">Nutrition goals</string>
+    <string name="used_for_your_daily_calorie_target_the_b">Used for your daily calorie target, the balance score and the Nutrition tab. All values are per person.</string>
+    <string name="female">Female</string>
+    <string name="male">Male</string>
+    <string name="prefer_not_to_say">Prefer not to say</string>
+    <string name="energy_formula">Energy formula</string>
+    <string name="age">Age</string>
+    <string name="years">years</string>
+    <string name="height">Height</string>
+    <string name="activity">Activity</string>
+    <string name="mostly_sitting">Mostly sitting</string>
+    <string name="lightly_active">Lightly active</string>
+    <string name="active">Active</string>
+    <string name="very_active">Very active</string>
+    <string name="goal">Goal</string>
+    <string name="keep_my_weight">Keep my weight</string>
+    <string name="lose_a_little">Lose a little</string>
+    <string name="gain_a_little">Gain a little</string>
+    <string name="estimated_need_d_kcal_a_day" formatted="false">Estimated need ≈ %d kcal a day</string>
+    <string name="using_your_own_target_d_kcal" formatted="false">Using your own target: %d kcal</string>
+    <string name="have_a_target_from_a_doctor_or_dietitian">Have a target from a doctor or dietitian?</string>
+    <string name="use_estimate">Use estimate</string>
+    <string name="set_my_own">Set my own</string>
+    <string name="daily_calorie_target">Daily calorie target</string>
+    <string name="enter_a_value_between_1000_and_6000">Enter a value between 1000 and 6000</string>
+    <string name="protein_d_g_carbs_d_d_g_fat_d_d_g_fibre" formatted="false">Protein ≥ %d g · carbs %d–%d g · fat %d–%d g · fibre ≥ %d g · sugars ≤ %d g · salt ≤ 5 g · 5 portions of fruit &amp; veg</string>
+    <string name="balance_each_day_when_planning">Balance each day when planning</string>
+    <string name="basil_picks_meals_that_together_hit_your">Basil picks meals that together hit your targets for each day: enough protein, fruit &amp; veg and fibre, not too much fat, sugar or salt.</string>
+    <string name="track_what_you_eat_and_keep_your_meals_b">Track what you eat and keep your meals balanced.</string>
+    <string name="d_left" formatted="false">%d left</string>
+    <string name="d_over" formatted="false">%d over</string>
+    <string name="sugars">Sugars</string>
+    <string name="water">Water</string>
+    <string name="one_glass_250_ml">One glass ≈ 250 ml.</string>
+    <string name="planned_for_this_day">Planned for this day</string>
+    <string name="p">P</string>
+    <string name="s_portions_fruit_veg" formatted="false">%s portions fruit &amp; veg</string>
+    <string name="eaten">Eaten</string>
+    <string name="eaten_2">Eaten?</string>
+    <string name="log_all_as_eaten">Log all as eaten</string>
+    <string name="meals_basil_doesn_t_plan_like_breakfast">Meals Basil doesn\'t plan (like breakfast, if it\'s off) can be added below.</string>
+    <string name="what_you_ate">What you ate</string>
+    <string name="nothing_logged_yet_tick_planned_meals_ab">Nothing logged yet. Tick planned meals above, or add food below.</string>
+    <string name="food">Food</string>
+    <string name="add_food">Add food</string>
+    <string name="recipe">Recipe</string>
+    <string name="quick_entry">Quick entry</string>
+    <string name="last_7_days">Last 7 days</string>
+    <string name="log_a_few_days_to_see_your_averages">Log a few days to see your averages.</string>
+    <string name="average_over_d_logged_days" formatted="false">Average over %d logged days</string>
+    <string name="protein_2">protein</string>
+    <string name="fibre_2">fibre</string>
+    <string name="protein_is_under_target">protein is under target</string>
+    <string name="fruit_veg_are_low">fruit &amp; veg are low</string>
+    <string name="fibre_is_low">fibre is low</string>
+    <string name="salt_is_high">salt is high</string>
+    <string name="sugars_are_high">sugars are high</string>
+    <string name="fat_is_on_the_high_side">fat is on the high side</string>
+    <string name="nicely_balanced_on_average">Nicely balanced on average.</string>
+    <string name="values_are_estimates_per_serving_from_st">Values are estimates per serving from standard food tables (CREA, USDA), so treat them as a guide. Salt doesn\'t include what you add at the table. Targets use Italian LARN reference ranges and WHO advice for salt and fruit &amp; veg. If you follow a diet from a doctor or dietitian, set your own calorie target in Settings.</string>
+    <string name="your_planned_week">Your planned week</string>
+    <string name="planned_meals_cover_about_d_of_your_day" formatted="false">Planned meals cover about %d%% of your day, so targets are scaled to match.</string>
+    <string name="balance_score_d_100" formatted="false">Balance score %d/100</string>
+    <string name="well_balanced">well balanced</string>
+    <string name="room_to_improve">room to improve</string>
+    <string name="unbalanced">unbalanced</string>
+    <string name="rebalance_my_week">Rebalance my week</string>
+    <string name="already_as_balanced_as_your_settings_all">Already as balanced as your settings allow</string>
+    <string name="the_score_compares_each_day_with_your_ca">The score compares each day with your calorie, protein, carb, fat, fibre, sugar, salt and fruit &amp; veg targets. Locked meals, leftovers and batch-cooked lunches are never swapped.</string>
+    <string name="weight">Weight</string>
+    <string name="log_your_weight_now_and_then_to_see_the">Log your weight now and then to see the trend. It also keeps your calorie and protein targets up to date.</string>
+    <string name="in_30_days">in 30 days</string>
+    <string name="log_weight">Log weight</string>
+    <string name="today_s_weight_kg">Today\'s weight (kg)</string>
+    <string name="undo_last">Undo last</string>
+    <string name="which_meal">Which meal?</string>
+    <string name="half_a_serving">Half a serving</string>
+    <string name="one_serving">One serving</string>
+    <string name="one_and_a_half_servings">One and a half servings</string>
+    <string name="two_servings">Two servings</string>
+    <string name="piece">piece</string>
+    <string name="how_much_did_you_eat">How much did you eat?</string>
+    <string name="what_was_it_e_g_pizza_out">What was it? e.g. Pizza out</string>
+    <string name="protein_g_optional">protein g (optional)</string>
+    <string name="carbs_g_optional">carbs g (optional)</string>
+    <string name="fat_g_optional">fat g (optional)</string>
+    <string name="next">Next</string>
+    <string name="enter_the_calories">Enter the calories</string>
+    <string name="search_recipes">Search recipes</string>
+    <string name="add_a_recipe_you_ate">Add a recipe you ate</string>
+    <string name="low_on_fruit_veg_s_of_s_portions" formatted="false">Low on fruit &amp; veg: %s of %s portions</string>
+    <string name="protein_a_bit_low_d_of_d_g" formatted="false">Protein a bit low: %d of %d g</string>
+    <string name="about_d_kcal_over_your_target_for_these" formatted="false">About %d kcal over your target for these meals</string>
+    <string name="about_d_kcal_under_your_target_for_these" formatted="false">About %d kcal under your target for these meals</string>
+    <string name="high_in_fat">High in fat</string>
+    <string name="low_in_fibre_d_of_d_g" formatted="false">Low in fibre: %d of %d g</string>
+    <string name="salty_s_g_salt_before_seasoning" formatted="false">Salty: ≈%s g salt before seasoning</string>
+    <string name="high_in_sugars_2">High in sugars</string>
+    <string name="add_a_side_salad_or_a_portion_of_veg_and">Add a side salad or a portion of veg, and fruit as a snack.</string>
+    <string name="add_greek_yogurt_eggs_or_a_tin_of_beans">Add Greek yogurt, eggs or a tin of beans to one meal.</string>
+    <string name="add_a_snack_fruit_with_nuts_or_yogurt">Add a snack: fruit with nuts or yogurt.</string>
+    <string name="go_a_little_lighter_on_oil_cheese_and_po">Go a little lighter on oil, cheese and portions of pasta or bread.</string>
+    <string name="swap_s_s_s" formatted="false">Swap %s: %s → %s</string>
+    <string name="d_meal_swapped" formatted="false">%d meal swapped</string>
+    <string name="d_meals_swapped" formatted="false">%d meals swapped</string>
+    <string name="balanced_plate">Balanced plate</string>
+    <string name="s_2_veg_portions">2 veg portions</string>
+    <string name="s_3_veg_portions">3+ veg portions</string>
+    <string name="connected_to_health_connect">Connected to Health Connect</string>
+    <string name="health_connect">Health Connect</string>
+    <string name="access_wasn_t_granted_you_can_allow_it_a">Access wasn\'t granted. You can allow it any time from Health Connect → App permissions → Basil.</string>
+    <string name="open_health_connect">Open Health Connect</string>
+    <string name="good_morning">Good morning</string>
+    <string name="good_afternoon">Good afternoon</string>
+    <string name="good_evening">Good evening</string>
+    <string name="today_s_food">today\'s food</string>
+    <string name="of_d_eaten" formatted="false">of %d eaten</string>
+    <string name="of_d_planned" formatted="false">of %d planned</string>
+    <string name="send_logged_meals_water_to_samsung_healt">Send logged meals &amp; water to Samsung Health</string>
+    <string name="daily_target_follows_my_watch_activity">Daily target follows my watch activity</string>
+    <string name="with_activity_on_your_target_is_your_res" formatted="false">With activity on, your target is your resting needs plus about 80% of the active calories your watch records, instead of the activity level above. Your plan still uses the activity level.</string>
+    <string name="kcal_for_today">kcal for today</string>
+    <string name="synced_with_health_connect">Synced with Health Connect</string>
+    <string name="health_connect_error">Health Connect error</string>
+    <string name="galaxy_watch_samsung_health">Galaxy Watch &amp; Samsung Health</string>
+    <string name="needs_android_14_or_newer_health_connect">Needs Android 14 or newer (Health Connect is built in from Android 14).</string>
+    <string name="bring_in_steps_active_calories_workouts">Bring in steps, active calories, workouts, weight and water from your Galaxy Watch, and send the meals you log here to Samsung Health.</string>
+    <string name="first_in_samsung_health_settings_health">First, in Samsung Health: Settings → Health Connect → turn on syncing and allow Steps, Active calories, Exercise, Weight, Water and Nutrition.</string>
+    <string name="connect_health_connect">Connect Health Connect</string>
+    <string name="steps">steps</string>
+    <string name="active_kcal">active kcal</string>
+    <string name="workout">workout</string>
+    <string name="strength_session_today_aim_for_at_least" formatted="false">Strength session today: aim for at least %d g of protein, with some within a couple of hours after training.</string>
+    <string name="s_l_of_water_in_health_connect_today_all" formatted="false">%s L of water in Health Connect today (all apps)</string>
+    <string name="today_s_target_d_kcal_follows_your_activ" formatted="false">Today\'s target %d kcal follows your activity</string>
+    <string name="synced_s" formatted="false">Synced %s</string>
+    <string name="sync">Sync</string>
+    <string name="access">Access</string>
+    <string name="the_watch_syncs_to_samsung_health_on_its">The watch syncs to Samsung Health on its own schedule, so the latest steps can take a while to appear.</string>
+    <string name="running">Running</string>
+    <string name="walking">Walking</string>
+    <string name="cycling">Cycling</string>
+    <string name="swimming">Swimming</string>
+    <string name="weights">Weights</string>
+    <string name="hiking">Hiking</string>
+    <string name="dancing">Dancing</string>
+    <string name="workout_2">Workout</string>
+    <string name="basil_and_your_health_data">Basil and your health data</string>
+    <string name="basil_reads_steps_active_calories_workou">Basil reads steps, active calories, workouts, weight and water from Health Connect (for example from Samsung Health and your Galaxy Watch). It uses them only on this phone, to show your day and, if you choose, to adjust your calorie target.</string>
+    <string name="if_you_allow_it_basil_writes_the_meals_a">If you allow it, Basil writes the meals and water you log in Basil to Health Connect, so Samsung Health can show them.</string>
+    <string name="basil_has_no_account_and_no_server_nothi">Basil has no account and no server: nothing is uploaded or shared. You can change or remove access at any time in Health Connect.</string>
+    <plurals name="meals_swapped">
+        <item quantity="one">%d meal swapped</item>
+        <item quantity="other">%d meals swapped</item>
+    </plurals>
+    <plurals name="cooked_times">
+        <item quantity="one">cooked once</item>
+        <item quantity="other">cooked %d times</item>
+    </plurals>
+    <plurals name="days_left">
+        <item quantity="one">%d day left</item>
+        <item quantity="other">%d days left</item>
+    </plurals>
+    <plurals name="portions">
+        <item quantity="one">%d portion</item>
+        <item quantity="other">%d portions</item>
+    </plurals>
+    <string name="pick_a_recipe_to_see_it_here">Pick a recipe to see it here.</string>
+    <string name="d_kcal_per_portion_logged_to_nutrition_s" formatted="false">%d kcal per portion · logged to Nutrition%s</string>
+    <string name="cook_log">Cook &amp; Log</string>
+    <string name="cooked_logged_d_items_taken_from_the_kit" formatted="false">Cooked &amp; logged · %d items taken from the kitchen</string>
+    <string name="cooked_logged">Cooked &amp; logged</string>
+    <string name="cooked_ingredients_taken_out_of_the_kitc">Cooked — ingredients taken out of the kitchen</string>
+    <string name="extra_portion_cooked_on_s_just_reheat" formatted="false">Extra portion cooked on %s — just reheat</string>
+    <string name="extra_portions_of_s" formatted="false">Extra portions of %s</string>
+    <string name="extra_portions">Extra portions</string>
+    <string name="how_was_it">How was it?</string>
+    <string name="logged">Logged</string>
+    <string name="no_extra_portions">No extra portions</string>
+    <string name="no_free_meals_later_this_week">No free meals later this week</string>
+    <string name="only_ticked_items_are_taken_out_items_no">Only ticked items are taken out. Items not in your kitchen list are skipped.</string>
+    <string name="pick_the_meals_you_ll_eat_this_on_basil">Pick the meals you\'ll eat this on. Basil cooks it once, shops for it once, takes it out of the kitchen once, and reminds you only on the cooking day.</string>
+    <string name="taken_out_of_the_kitchen">Taken out of the kitchen</string>
+    <string name="this_dish_doesn_t_keep_especially_well_1">This dish doesn\'t keep especially well — 1–2 days in the fridge is best.</string>
+    <string name="used_instead_of_s" formatted="false">Used instead of %s</string>
+    <string name="your_portion">Your portion</string>
+    <string name="and_samsung_health">and Samsung Health</string>
+    <string name="at_home_s" formatted="false">at home: %s</string>
+    <string name="extra_for_later_in_the_week">extra for later in the week</string>
+    <string name="not_in_your_kitchen_list">not in your kitchen list</string>
+    <plurals name="items_moved">
+        <item quantity="one">%d item added to the Kitchen</item>
+        <item quantity="other">%d items added to the Kitchen</item>
+    </plurals>
+    <string name="d_of_d_at_home" formatted="false">%d of %d at home</string>
+    <string name="use_it_up">Use it up</string>
+    <string name="your_kitchen_list_is_empty_add_what_s_in">Your Kitchen list is empty. Add what\'s in the fridge (Kitchen tab) or move shopping there, and this ranks recipes by what you already have.</string>
+    <string name="missing">missing</string>
+    <string name="all_shops">All shops</string>
+    <string name="put_the_shopping_list_in_the_order_you_w_2">Put the shopping list in the order you walk round your supermarket. Each shop can have its own order.</string>
+    <string name="use_the_order_for_all_shops">Use the order for all shops</string>
+    <string name="add_to_kitchen">Add to Kitchen</string>
+    <string name="amounts_are_what_you_bought_whole_packs">Amounts are what you bought (whole packs). Use-by is optional: leave it empty and Basil estimates it.</string>
+    <string name="put_d_items_in_the_kitchen" formatted="false">Put %d items in the Kitchen</string>
+    <string name="put_shopping_in_the_kitchen">Put shopping in the Kitchen</string>
+    <string name="amount">amount</string>
+    <string name="use_within_days">use within (days)</string>
+    <string name="done_next">Done, next</string>
+    <string name="enjoy_your_meal">Enjoy your meal!</string>
+    <string name="finish">Finish</string>
+    <string name="log_a_portion_to_nutrition_now">Log a portion to Nutrition now?</string>
+    <string name="log_it">Log it</string>
+    <string name="tap_the_step_to_tick_it_off_the_screen_s">Tap the step to tick it off. The screen stays on while you cook.</string>
+    <string name="step">step</string>
+    <string name="cook_mode">Cook mode</string>
+    <string name="every_other_amount_the_servings_and_the">Every other amount, the servings and the calories follow.</string>
+    <string name="how_much_s_do_you_have" formatted="false">How much %s do you have?</string>
+    <string name="reset">Reset</string>
+    <string name="scale">Scale</string>
+    <string name="scaled_to_what_you_have_s_servings" formatted="false">Scaled to what you have: %s servings</string>
+    <string name="tap_ingredients_and_steps_to_tick_them_o_2">Tap ingredients and steps to tick them off as you go. Tap an amount to scale the recipe to what you have.</string>
+    <string name="timer_set_s" formatted="false">Timer set: %s</string>
+    <string name="d_kcal_per_serving_d_kcal_in_total" formatted="false">≈%d kcal per serving · %d kcal in total</string>
+    <string name="d_min_timer" formatted="false">%d min timer</string>
+    <string name="running_timers">Running timers</string>
+    <string name="time_s_up">Time\'s up</string>
+    <string name="timer_finished">Timer finished</string>
+    <string name="cook_extra_d_portions_for_later_in_the_w" formatted="false">Cook extra: %d portions for later in the week</string>
+    <string name="get_ahead_for_s_s" formatted="false">Get ahead for %s: %s</string>
+    <string name="move_s_from_the_freezer_to_the_fridge_to" formatted="false">Move %s from the freezer to the fridge to thaw.</string>
+    <string name="pack_an_extra_portion_of_s" formatted="false">Pack an extra portion of %s</string>
+    <string name="reheat_s" formatted="false">Reheat: %s</string>
+    <string name="advance_prep_soaking_marinating_thawing">Advance prep (soaking, marinating, thawing)</string>
+    <string name="d_kcal_per_100_g_how_much_did_you_have_g" formatted="false">%d kcal per 100 g · how much did you have (g or ml)?</string>
+    <string name="s_isn_t_on_this_week_s_list" formatted="false">%s isn\'t on this week\'s list</string>
+    <string name="added_to_the_kitchen_s" formatted="false">Added to the Kitchen: %s</string>
+    <string name="can_t_reach_open_food_facts_right_now_pr">Can\'t reach Open Food Facts right now. Products you\'ve scanned before still work offline.</string>
+    <string name="choose_another">Choose another</string>
+    <string name="is_this_s" formatted="false">Is this %s?</string>
+    <string name="looking_up_the_product">Looking up the product…</string>
+    <string name="no_nutrition_values_for_this_product_use">No nutrition values for this product. Use a quick entry instead.</string>
+    <string name="scan">Scan</string>
+    <string name="this_product_isn_t_on_open_food_facts_ye">This product isn\'t on Open Food Facts yet.</string>
+    <string name="ticked_s" formatted="false">Ticked: %s</string>
+    <string name="which_ingredient_is_s" formatted="false">Which ingredient is %s?</string>
+    <string name="yes">Yes</string>
+    <string name="s_7_day_average_d_kcal" formatted="false">7-day average %d kcal</string>
+    <string name="s_7_day_avg_s" formatted="false">7-day avg %s</string>
+    <string name="a_side_salad_or_veg_with_lunch_and_fruit">A side salad or veg with lunch and fruit as a snack add two or three portions.</string>
+    <string name="eggs_greek_yogurt_legumes_fish_or_tofu_i">Eggs, Greek yogurt, legumes, fish or tofu in one more meal a day would close most of it.</string>
+    <string name="fibre_low_on_d_of_d_logged_days" formatted="false">Fibre low on %d of %d logged days.</string>
+    <string name="fruit_veg_low_on_d_of_d_logged_days" formatted="false">Fruit &amp; veg low on %d of %d logged days.</string>
+    <string name="hide_for_a_week">Hide for a week</string>
+    <string name="if_that_isn_t_on_purpose_check_that_ever">If that isn\'t on purpose, check that every meal is being logged, or add a snack.</string>
+    <string name="keep_a_bottle_in_sight_and_tap_each_time">Keep a bottle in sight and tap + each time you refill a glass.</string>
+    <string name="patterns_this_week">Patterns this week</string>
+    <string name="protein_under_target_on_d_of_d_logged_da" formatted="false">Protein under target on %d of %d logged days.</string>
+    <string name="rest_day_targets">Rest day targets</string>
+    <string name="training_day_targets">Training day targets</string>
+    <string name="water_under_60_of_your_target_on_d_of_d" formatted="false">Water under 60%% of your target on %d of %d days.</string>
+    <string name="well_under_your_calorie_target_on_d_of_d" formatted="false">Well under your calorie target on %d of %d logged days.</string>
+    <string name="wholegrain_bread_or_pasta_legumes_and_fr">Wholegrain bread or pasta, legumes, and fruit with the skin on all help.</string>
+    <string name="camera_access_is_off_you_can_type_the_nu">Camera access is off. You can type the number instead.</string>
+    <string name="camera_unavailable_you_can_type_the_numb">Camera unavailable. You can type the number instead.</string>
+    <string name="no_back_camera_found_you_can_type_the_nu">No back camera found. You can type the number instead.</string>
+    <string name="point_the_camera_at_the_barcode">Point the camera at the barcode</string>
+    <string name="that_number_isn_t_a_valid_barcode_check">That number isn\'t a valid barcode (check the digits).</string>
+    <string name="type_the_barcode_number">Type the barcode number</string>
+    <string name="type_the_number">Type the number</string>
+    <string name="on_days_your_watch_records_a_workout_20" formatted="false">On days your watch records a workout (20+ minutes, strength training or 350+ active kcal) Basil raises energy about 10% and protein to at least 1.6 g/kg (2 g/kg with a gym goal). On rest days, energy about 8% lower and protein at least 1.2 g/kg.</string>
+    <string name="point_out_recurring_gaps">Point out recurring gaps</string>
+    <string name="training_and_rest_day_targets">Training and rest day targets</string>
+    <string name="scan_to_tick_off">Scan to tick off</string>
+    <string name="based_on_s" formatted="false">Based on %s</string>
+    <string name="basil_will_plan_your_version_instead_of" formatted="false">Basil will plan your version instead of the original %s. You can switch back any time from either recipe.</string>
+    <string name="per_serving">Per serving</string>
+    <string name="updates_as_you_change_ingredients_and_am">Updates as you change ingredients and amounts.</string>
+    <string name="use_mine">Use mine</string>
+    <string name="use_your_version_in_plans">Use your version in plans?</string>
+    <string name="your_version_will_be_planned">Your version will be planned</string>
+    <string name="carbs_2">carbs</string>
+    <string name="fat_2">fat</string>
+    <string name="my_version">my version</string>
+    <string name="s_is_back_in_your_plans" formatted="false">%s is back in your plans</string>
+    <string name="make_my_version">Make my version</string>
+    <string name="open_my_version">Open my version</string>
+    <string name="open_the_original">Open the original</string>
+    <string name="plan_the_original_again">Plan the original again</string>
+    <string name="backup_uploaded">Backup uploaded</string>
+    <string name="backups_include_your_plans_food_log_kitc">Backups include your plans, food log, kitchen, prices, recipes and settings (format 2). Older Basil backups can still be imported.</string>
+    <string name="downloading">Downloading…</string>
+    <string name="enter_the_webdav_folder_address_https">Enter the WebDAV folder address (https://…)</string>
+    <string name="keep_a_copy_on_your_own_cloud_nextcloud">Keep a copy on your own cloud (Nextcloud, ownCloud, a NAS…). Nothing is sent anywhere unless you set this up.</string>
+    <string name="last_upload_s" formatted="false">Last upload: %s</string>
+    <string name="password_saved">Password (saved)</string>
+    <string name="password_or_app_password">Password or app password</string>
+    <string name="restore_from_webdav">Restore from WebDAV</string>
+    <string name="upload_automatically_once_a_day">Upload automatically once a day</string>
+    <string name="upload_now">Upload now</string>
+    <string name="uploading">Uploading…</string>
+    <string name="username">Username</string>
+    <string name="webdav_sync_optional">WebDAV sync (optional)</string>
+    <string name="webdav_sync_failed">WebDAV sync failed</string>
+    <string name="tomorrow">Tomorrow</string>
+    <string name="planned_d_of_d_kcal" formatted="false">Planned %d of %d kcal</string>
+    <string name="protein_planned_d_of_d_g" formatted="false">Protein planned %d of %d g</string>
+    <string name="eaten_d_of_d_kcal" formatted="false">Eaten %d of %d kcal</string>
+    <string name="protein_d_of_d_g" formatted="false">Protein %d of %d g</string>
+    <string name="log">Log</string>
+    <string name="nothing_planned_tomorrow">Nothing planned tomorrow</string>
+    <string name="widget_description">Today\'s meals with one-tap logging</string>
+    <string name="your_own_target_d_kcal" formatted="false">Your own target: %d kcal</string>
+    <string name="base">Base</string>
+    <string name="watch">Watch</string>
+    <string name="training">Training</string>
+    <string name="rest">Rest</string>
+    <string name="plain_http_is_only_allowed_on_your_home">Plain http:// is only allowed on your home network. Use https://</string>
+    <string name="use_plain_http">Use plain http?</string>
+    <string name="s_looks_like_a_device_on_your_own_networ" formatted="false">%s looks like a device on your own network. Without https your password travels unencrypted, so only do this at home or over a VPN.</string>
+    <string name="allow_on_this_network">Allow on this network</string>
+    <string name="another_device">another device</string>
+    <string name="keep_this_phone_s_data_replace_the_onlin">Keep this phone\'s data (replace the online backup)</string>
+    <string name="keep_the_online_backup_replace_this_phon">Keep the online backup (replace this phone\'s data)</string>
+    <string name="save_this_phone_s_data_as_a_separate_cop">Save this phone\'s data as a separate copy</string>
+    <string name="the_online_backup_changed">The online backup changed</string>
+    <string name="saved_as_s" formatted="false">Saved as %s</string>
+    <string name="changed_by_s_on_s" formatted="false">Changed by %s on %s</string>
+    <string name="the_online_backup_changed_on_another_dev">The online backup changed on another device. Automatic upload is paused until you choose what to keep.</string>
+    <string name="added_s" formatted="false">Added %s</string>
+    <string name="link_to">Link to…</string>
+    <string name="new_ingredient">New ingredient</string>
+    <string name="not_matched_to_basil_s_ingredients_link">Not matched to Basil\'s ingredients. Link each to one you know, create it as your own ingredient, or skip it if it\'s optional:</string>
+    <string name="which_ingredient_is_this">Which ingredient is this?</string>
+    <string name="add_an_ingredient">Add an ingredient</string>
+    <string name="aisle">Aisle</string>
+    <string name="allergens_matter_basil_uses_these_to_kee">Allergens matter: Basil uses these to keep the ingredient out of plans that exclude them.</string>
+    <string name="backups_include_your_plans_food_log_kitc_2">Backups include your plans, food log, kitchen, prices, recipes, your own ingredients and settings (format 3). Older Basil backups can still be imported.</string>
+    <string name="contains_is">Contains / is</string>
+    <string name="couldn_t_save">Couldn\'t save</string>
+    <string name="delete_this_ingredient">Delete this ingredient?</string>
+    <string name="edit_ingredient">Edit ingredient</string>
+    <string name="energy_kcal">Energy (kcal)</string>
+    <string name="give_it_a_name">Give it a name</string>
+    <string name="italian_name_optional">Italian name (optional)</string>
+    <string name="my_ingredients">My ingredients</string>
+    <string name="nutrition_per_100_g_ml_or_per_piece_opti">Nutrition per 100 g/ml, or per piece (optional)</string>
+    <string name="pack_price">Pack price (€)</string>
+    <string name="pack_size_in_g_ml_or_pieces">Pack size (in g, ml or pieces)</string>
+    <string name="recipes_that_use_it_will_lose_that_line">Recipes that use it will lose that line.</string>
+    <string name="save">Save</string>
+    <string name="sold_by">Sold by</string>
+    <string name="things_basil_doesn_t_know_yet_they_work">Things Basil doesn\'t know yet. They work everywhere: recipes, the shopping list, prices, allergens and nutrition.</string>
+    <string name="your_links_tap_to_remove">Your links (tap to remove)</string>
+    <string name="pack_size">pack size</string>
+    <string name="volume_ml">volume (ml)</string>
+    <string name="weight_g">weight (g)</string>
+    <string name="single_column">Single column</string>
+    <string name="split_layout">Split layout</string>
+    <string name="split_layout_step_on_top_ingredients_bel">Split layout: step on top, ingredients below</string>
+    <string name="tap_the_right_of_the_step_or_swipe_left">Tap the right of the step (or swipe left) to go on, the left to go back; long-press to tick it. The screen stays on.</string>
+    <string name="s_spare" formatted="false">%s spare</string>
+    <string name="d_items_updated" formatted="false">%d items updated</string>
+    <string name="full">Full</string>
+    <string name="gone">Gone</string>
+    <string name="half">Half</string>
+    <string name="is_it_still_there_anything_you_don_t_tou">Is it still there? Anything you don\'t touch stays as it is.</string>
+    <string name="keep">Keep</string>
+    <string name="kitchen_checked">Kitchen checked</string>
+    <string name="low">Low</string>
+    <string name="oils_spices_and_sauces_show_full_half_lo">Oils, spices and sauces show Full / Half / Low: tap to step down when one runs low.</string>
+    <string name="out">Out</string>
+    <string name="quick_check">Quick check</string>
+    <string name="quick_kitchen_check">Quick kitchen check</string>
+    <string name="log_again_with_one_tap">Log again with one tap</string>
+    <string name="logged_s" formatted="false">Logged %s</string>
+    <string name="same_as_yesterday_d" formatted="false">Same as yesterday (%d)</string>
+    <string name="main_shop">Main shop</string>
+    <string name="pick_where_you_buy_each_aisle_aisles_lef">Pick where you buy each aisle. Aisles left on “Main shop” follow the shop you tap above.</string>
+    <string name="shops_trolley">Shops &amp; trolley</string>
+    <string name="split_by_aisle">Split by aisle</string>
+    <string name="split_by_aisle_2">Split by aisle…</string>
+    <string name="split_shop_s" formatted="false">Split shop: %s</string>
+    <string name="totals_your_own_prices_and_what_s_alread">Totals, your own prices and what\'s already bought.</string>
+    <string name="imported_recipe">Imported recipe</string>
+    <string name="no_recipe_found_in_that_text">No recipe found in that text</string>
+    <string name="paste_a_recipe">Paste a recipe</string>
+    <string name="paste_text">Paste text</string>
+    <string name="paste_the_recipe_text_or_a_page_s_source">Paste the recipe text, or a page\'s source. Basil matches the ingredients and you check the rest.</string>
+    <string name="title_then_ingredients_one_per_line_then">Title, then ingredients one per line, then the steps</string>
+    <string name="already_in_sync">Already in sync</string>
+    <string name="checking">Checking…</string>
+    <string name="get_them">Get them</string>
+    <string name="last_synced_s" formatted="false">Last synced: %s</string>
+    <string name="newer_basil_data">Newer Basil data</string>
+    <string name="sync_automatically_when_basil_opens_and">Sync automatically when Basil opens and closes</string>
+    <string name="sync_now">Sync now</string>
+    <string name="synced_got_the_newer_data_from_s" formatted="false">Synced: got the newer data from %s</string>
+    <string name="the_other_phone_changed_things_since_thi">The other phone changed things since this one last synced. Get them now?</string>
+    <string name="to_sync_with_basil_on_iphone_use_the_add">To sync with Basil on iPhone, use the address the Basil server on your computer prints (…:8000/dav/), with user and password empty.</string>
+    <string name="d_changes_clash_with_s" formatted="false">%d changes clash with %s</string>
+    <string name="both_changed_s" formatted="false">Both changed: %s</string>
+    <string name="couldn_t_merge">Couldn\'t merge</string>
+    <string name="merge_both_phones_changes">Merge both phones\' changes</string>
+    <string name="merge_the_other_phone_wins_where_both_ch">Merge: the other phone wins where both changed</string>
+    <string name="merge_this_phone_wins_where_both_changed">Merge: this phone wins where both changed</string>
+    <string name="merged_the_changes_from_both_phones">Merged the changes from both phones</string>
+    <string name="merging">Merging…</string>
+    <string name="couldn_t_reach_the_sync_server_check_tha">Couldn\'t reach the sync server. Check that the computer or NAS is on, that Basil\'s server is running, and that this phone is on the same Wi-Fi or hotspot.</string>
+    <string name="a_passphrase_encrypts_the_file_so_it_s_s">A passphrase encrypts the file, so it\'s safe to keep in the cloud or send to yourself. Without it the file can\'t be opened: Basil can\'t recover it.</string>
+    <string name="passphrase">Passphrase</string>
+    <string name="repeat_passphrase">Repeat passphrase</string>
+    <string name="encrypt_and_export">Encrypt and export</string>
+    <string name="without_passphrase">Without passphrase</string>
+    <string name="at_least_6_characters">At least 6 characters</string>
+    <string name="the_two_passphrases_differ">The two passphrases differ</string>
+    <string name="this_backup_is_locked">This backup is locked</string>
+    <string name="open">Open</string>
+    <string name="unlocking">Unlocking…</string>
+    <string name="wrong_passphrase">Wrong passphrase</string>
+    <string name="encrypting">Encrypting…</string>
+    <string name="saving">Saving…</string>
+    <string name="encrypted_backup_saved">Encrypted backup saved</string>
+    <string name="basil_was_restarted_while_choosing_the_f">Basil was restarted while choosing the file. Export again to set the passphrase.</string>
+    <string name="allergens_not_checked">Allergens not checked</string>
+    <string name="basil_couldn_t_read_these_lines_so_it_ca">Basil couldn\'t read these lines, so it can\'t tell what\'s in them. With allergies or a diet set, this recipe isn\'t planned automatically until you check them:</string>
+    <string name="i_ve_checked_them">I\'ve checked them</string>
+    <string name="marked_as_checked">Marked as checked</string>
+    <string name="servings_2">Servings</string>
+    <string name="as_usual_d" formatted="false">As usual (%d)</string>
+    <string name="how_many_people_for_this_meal">How many people for this meal?</string>
+    <string name="d_people_for_this_meal" formatted="false">%d people for this meal</string>
+    <string name="back_to_the_usual_servings">Back to the usual servings</string>
+    <string name="whole_week">Whole week</string>
+    <string name="from_today">From today</string>
+    <string name="only_meals_from_s_to_s" formatted="false">Only meals from %s to %s</string>
+    <string name="guests_or_someone_away_only_this_meal_ch">Guests, or someone away: only this meal changes.</string>
+    <string name="from_your_log_you_use_about_d_kcal_a_day" formatted="false">From your log: you use about %d kcal a day (%d days logged, weight over %d days).</string>
+    <string name="use_d" formatted="false">Use %d</string>
+    <string name="daily_target_set_to_d_kcal_change_it_in" formatted="false">Daily target set to %d kcal (change it in Settings)</string>
+    <string name="a_share_of_the_whole_pot">A share of the whole pot…</string>
+    <string name="the_pot_was_for_servings">The pot was for (servings):</string>
+    <string name="all_of_it">All of it</string>
+    <string name="logged_s_servings" formatted="false">Logged %s servings</string>
+    <string name="how_much_of_it_did_you_eat">How much of it did you eat?</string>
+    <string name="swaps_that_suit_you">Swaps that suit you</string>
+    <string name="tap_to_make_your_version">tap to make your version</string>
+    <string name="with_s" formatted="false">with %s</string>
+    <string name="check_the_steps_they_may_still_name_the">Check the steps: they may still name the old ingredient</string>
+    <string name="about_half">About half</string>
+    <string name="all_of_it_s" formatted="false">All of it (%s)</string>
+    <string name="long_press_something_you_threw_away_to_n">Long-press something you threw away to note it.</string>
+    <string name="noted">Noted</string>
+    <string name="threw_away_s" formatted="false">Threw away %s</string>
+    <string name="thrown_away_in_the_last_30_days_d_items" formatted="false">Thrown away in the last 30 days: %d items, about %s</string>
+    <string name="after_shopping_note_what_you_paid_basil">After shopping, note what you paid: Basil learns how close its estimates are.</string>
+    <string name="basil_estimated_s_at_s" formatted="false">Basil estimated %s at %s.</string>
+    <string name="delete_this_receipt">Delete this receipt?</string>
+    <string name="receipt_saved">Receipt saved</string>
+    <string name="receipts">Receipts</string>
+    <string name="this_list_will_likely_cost_about_s" formatted="false">This list will likely cost about %s.</string>
+    <string name="what_did_i_pay">What did I pay?</string>
+    <string name="your_receipts_run_d_above_basil_s_estima" formatted="false">Your receipts run %d%% above Basil\'s estimates.</string>
+    <string name="your_receipts_run_d_below_basil_s_estima" formatted="false">Your receipts run %d%% below Basil\'s estimates.</string>
+    <string name="estimate_s" formatted="false">estimate %s</string>
+    <string name="your_shop">your shop</string>
+    <string name="log_as_eaten">Log as eaten</string>
+    <string name="snooze_30_min">Snooze 30 min</string>
+    <string name="reminder_check">Reminder check</string>
+    <string name="notifications_allowed">Notifications allowed</string>
+    <string name="notifications_are_off_for_basil">Notifications are off for Basil</string>
+    <string name="open_notification_settings">Open notification settings</string>
+    <string name="battery_saving_won_t_delay_reminders">Battery saving won\'t delay reminders</string>
+    <string name="battery_saving_may_delay_reminders_by_a">Battery saving may delay reminders by a few minutes on some phones</string>
+    <string name="battery_settings">Battery settings</string>
+    <string name="next_reminder_s" formatted="false">Next reminder: %s</string>
+    <string name="no_daily_reminders_on">No daily reminders on</string>
+    <string name="last_sync_s" formatted="false">Last sync: %s</string>
+    <string name="not_synced_yet">Not synced yet</string>
+    <string name="waiting_for_you_to_choose">waiting for you to choose</string>
+    <string name="basil_s_database_v_d" formatted="false">Basil %s · database v%d</string>
+    <string name="s_1_min">+1 min</string>
+    <string name="focusing">Focusing…</string>
+</resources>
