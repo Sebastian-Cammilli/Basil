@@ -1,0 +1,66 @@
+package it.banta.basil;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.FileInputStream;
+import java.io.InputStreamReader;
+import java.lang.reflect.Field;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.*;
+
+/** Prints the Android planner's and shopping list's output for each scenario, for the web version to compare against. */
+public class Parity {
+    public static void main(String[] a) throws Exception {
+        String root = a[0];
+        Data.parse(new InputStreamReader(new FileInputStream(root + "/assets/ingredients.txt"), "UTF-8"),
+                new InputStreamReader(new FileInputStream(root + "/assets/recipes.txt"), "UTF-8"));
+        JSONArray sc = new JSONArray(new String(Files.readAllBytes(Paths.get(a[1])), "UTF-8"));
+        long start = 1766314800000L; // Mon 21 Dec 2026 12:00 CET
+        JSONArray out = new JSONArray();
+        for (int i = 0; i < sc.length(); i++) {
+            JSONObject o = sc.getJSONObject(i), js = o.getJSONObject("s");
+            for (int seed = 1; seed <= 3; seed++) {
+                Settings s = new Settings();
+                apply(s, js);
+                Plan p = Planner.generate(s, null, new Random(seed), start);
+                JSONObject r = new JSONObject();
+                r.put("name", o.getString("name")); r.put("seed", seed);
+                JSONArray days = new JSONArray();
+                for (List<Slot> d : p.days) { JSONArray dd = new JSONArray(); for (Slot sl : d) dd.put(sl.meal + ":" + sl.rid + (sl.leftover ? ":L" : "") + (sl.batch ? ":B" : "")); days.put(dd); }
+                r.put("plan", days);
+                List<Line> lines = Shopping.build(s, p);
+                JSONArray ls = new JSONArray();
+                for (Line l : lines) ls.put(l.ing.id + ":" + l.packs + ":" + Math.round(l.qty));
+                r.put("list", ls);
+                r.put("coop", Math.round(Shopping.total(s, lines, Data.store("coop")) * 100));
+                out.put(r);
+            }
+        }
+        System.out.println(out.toString());
+    }
+
+    @SuppressWarnings("unchecked")
+    static void apply(Settings s, JSONObject js) throws Exception {
+        Iterator<String> k = js.keys();
+        while (k.hasNext()) {
+            String key = k.next();
+            Object v = js.get(key);
+            if (key.equals("_fridge")) { JSONObject f = (JSONObject) v; Iterator<String> fk = f.keys(); while (fk.hasNext()) { String id = fk.next(); s.fridge.put(id, f.getDouble(id)); } continue; }
+            if (key.equals("_urgent")) { JSONArray u = (JSONArray) v; for (int i = 0; i < u.length(); i++) s.fridgeUrgent.add(u.getString(i)); continue; }
+            Field f = Settings.class.getDeclaredField(key);
+            f.setAccessible(true);
+            Class<?> t = f.getType();
+            if (t == int.class) f.setInt(s, ((Number) v).intValue());
+            else if (t == double.class) f.setDouble(s, ((Number) v).doubleValue());
+            else if (t == boolean.class) f.setBoolean(s, (Boolean) v);
+            else if (t == String.class) f.set(s, v);
+            else if (Collection.class.isAssignableFrom(t)) {
+                Collection<Object> c = (Collection<Object>) f.get(s); c.clear();
+                JSONArray arr = (JSONArray) v;
+                for (int i = 0; i < arr.length(); i++) c.add(arr.get(i) instanceof Number ? (Object) Integer.valueOf(((Number) arr.get(i)).intValue()) : arr.get(i));
+            } else throw new IllegalArgumentException(key);
+        }
+    }
+}

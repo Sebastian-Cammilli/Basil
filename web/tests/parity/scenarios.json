@@ -1,0 +1,8 @@
+[
+ {"name": "defaults", "s": {}},
+ {"name": "vegetarian work week", "s": {"diet": "vegetarian", "workDays": [0,1,2,3,4], "breakfast": true, "snackMorning": true, "snackEvening": true}},
+ {"name": "gluten-free gym cut budget", "s": {"excl": ["G","D"], "fitness": "cut", "budget": true, "weightKg": 82, "people": 1}},
+ {"name": "batch cold lunches, fish twice", "s": {"workDays": [0,1,2,3], "batch": true, "workCold": true, "fishPerWeek": 2, "veggieDays": 2}},
+ {"name": "low-carb halal with fridge", "s": {"style": ["lowcarb"], "religion": ["halal"], "useUp": ["spinach"], "_fridge": {"spinach": 300, "egg": 6, "ricotta": 250}, "_urgent": ["ricotta"]}},
+ {"name": "vegan spicy family of 4", "s": {"diet": "vegan", "people": 4, "loveSpicy": true, "cuisinesLove": ["Indian"], "weekdayMax": 30, "keepsWell": true}}
+]
