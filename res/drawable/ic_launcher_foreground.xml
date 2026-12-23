@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Basil leaf on the 108dp adaptive-icon canvas; artwork stays inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- stem -->
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="1.15" android:scaleY="1.15" android:translateX="-3" android:translateY="3">
+        <path android:strokeColor="#F6FAF0" android:strokeWidth="2.6" android:strokeLineCap="round"
+            android:pathData="M33,75 L43,65" />
+        <!-- leaf -->
+        <path android:fillColor="#F6FAF0"
+            android:pathData="M41,67 C36,52 49,34 76,31 C79,56 62,71 41,67 Z" />
+        <!-- midrib and veins -->
+        <path android:strokeColor="#2F6B3A" android:strokeWidth="2.2" android:strokeLineCap="round"
+            android:pathData="M43,65 L72,36" />
+        <path android:strokeColor="#2F6B3A" android:strokeWidth="1.8" android:strokeLineCap="round"
+            android:pathData="M51,57 L50,47 M58,50 L57,40 M65,43 L64.5,36 M51,57 L61,58 M58,50 L67,51 M65,43 L72,44" />
+    </group>
+</vector>
