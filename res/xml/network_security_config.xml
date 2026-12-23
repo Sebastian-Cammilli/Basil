@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Plain http is needed for syncing with the Basil server on your own computer over a hotspot (http://<computer>:8000/dav/).
+  Basil itself only sends sync data over http to private network addresses you confirm (SyncLogic.addressCheck);
+  everything on the internet (Open Food Facts, maps, recipe sites) is requested over https.
+  User-installed certificates are trusted too, so https to the Basil server works after installing its certificate.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
