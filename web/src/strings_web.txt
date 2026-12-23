@@ -1,0 +1,252 @@
+# Strings only the iPhone version uses: English|Italian
+%d g protein|%d g di proteine
+%d items moved|%d articoli spostati
+%d kcal per 100 g|%d kcal per 100 g
+%d of the last %d days|%d degli ultimi %d giorni
+%d recipes|%d ricette
+%d%% at home|%d%% in casa
+%s of %s portions|%s di %s porzioni
+%s serving|%s porzione
+About|Informazioni
+Add a name and the calories|Aggiungi un nome e le calorie
+Add a recipe|Aggiungi una ricetta
+Add an expiry date if the pack shows one; otherwise Basil uses a rough guide.|Aggiungi la scadenza se è sulla confezione; altrimenti Basil usa una stima.
+Add it to the kitchen as %s?|Aggiungerlo alla dispensa come %s?
+Add portions|Aggiungi porzioni
+Add step|Aggiungi passaggio
+Add to plan|Aggiungi al piano
+Add to the kitchen|Aggiungi alla dispensa
+Added to the kitchen|Aggiunto alla dispensa
+Added to the plan|Aggiunto al piano
+Added to your staples|Aggiunto alle scorte fisse
+Aisle order|Ordine dei reparti
+All|Tutte
+Always at home, so never on the list.|Sempre in casa, quindi mai nella lista.
+Amount|Quantità
+Amounts are for|Quantità per
+Back in the plan|Di nuovo nel piano
+Balanced|Equilibrate
+Basil will suggest your version instead of the original.|Basil proporrà la tua versione al posto dell'originale.
+Batch|Batch cooking
+Bulk staples (4 weeks)|Scorte per 4 settimane
+Camera permission was refused. Type the number instead.|Permesso fotocamera negato. Digita il numero.
+Cheapest: %s|Più economico: %s
+Choose a recipe…|Scegli una ricetta…
+Choose shops|Scegli i negozi
+Cook more now and eat it later this week. Pick the meals it covers; they won't be bought again.|Cucina di più adesso e mangialo nei prossimi giorni. Scegli i pasti che copre: non verranno ricomprati.
+Cooked on %s|Cucinato %s
+Couldn't reach the map service. Check your connection.|Servizio mappe non raggiungibile. Controlla la connessione.
+Cuisines|Cucine
+Cut|Definizione
+Delete this recipe?|Eliminare questa ricetta?
+Directions|Indicazioni
+Dislikes|Non mi piace
+English|English
+Erase|Cancella
+Erase everything?|Cancellare tutto?
+Estimated cost of this week's list, plus about €1 per km to get there.|Costo stimato della lista della settimana, più circa 1 € per km per arrivarci.
+Estimated: %d kcal a day|Stima: %d kcal al giorno
+Everything is in the trolley.|È tutto nel carrello.
+Extra portions you freeze appear here; plans can use them on busy days.|Le porzioni extra che congeli compaiono qui; i piani le usano nei giorni pieni.
+Finding shops near you…|Cerco negozi vicino a te…
+Food log|Diario alimentare
+Freezer|Congelatore
+Fridge & cupboard (%d)|Frigo e dispensa (%d)
+From the freezer|Dal congelatore
+Gain weight|Aumentare di peso
+Good cold (packed lunch)|Buono freddo (pranzo al sacco)
+Gym|Palestra
+Hidden|Nascosta
+Honey|Miele
+I always have this (pantry staple)|Ce l'ho sempre (scorta fissa)
+Import a backup from Android|Importa un backup da Android
+Import a recipe|Importa una ricetta
+Import a recipe (paste text or page)|Importa una ricetta (incolla testo o pagina)
+Imported recipe|Ricetta importata
+Installed on the Home Screen|Installata nella schermata Home
+Italiano|Italiano
+Leftovers|Avanzi
+Link each line to an ingredient, create it as your own, or skip it.|Collega ogni riga a un ingrediente, crealo come tuo o saltalo.
+Location isn't available here|Posizione non disponibile qui
+Location needs the app opened over https|La posizione richiede l'app aperta in https
+Location permission was refused|Permesso di posizione negato
+Locked meals stay when you plan a new week.|I pasti bloccati restano quando pianifichi una nuova settimana.
+Log one portion to Nutrition|Registra una porzione in Nutrizione
+Look & language|Aspetto e lingua
+Look up|Cerca
+Looking it up…|Ricerca in corso…
+Lose weight|Perdere peso
+Make my own version|Crea la mia versione
+Marks show your 7-day average (%d days logged).|I segni mostrano la media di 7 giorni (%d giorni registrati).
+Meals|Pasti
+Meat|Carne
+Mine|Mie
+Minutes|Minuti
+More|Altro
+Nearest & cheapest|Più vicino ed economico
+Never suggest this|Non proporla mai
+Never use|Non usare mai
+No connection: Open Food Facts is online only|Nessuna connessione: Open Food Facts funziona solo online
+No known supermarket chains within 4 km|Nessuna catena conosciuta entro 4 km
+No nutrition data for this product.|Nessun valore nutrizionale per questo prodotto.
+No past weeks yet|Ancora nessuna settimana passata
+No plan yet.|Nessun piano ancora.
+Not available on iPhone: Health and Galaxy Watch sync, reminders, the home-screen widget and WebDAV sync.|Non disponibile su iPhone: sincronizzazione Salute e Galaxy Watch, promemoria, widget e sincronizzazione WebDAV.
+Not for you: %s|Non adatta a te: %s
+Not installed yet: in Safari tap Share → Add to Home Screen, or iOS may clear data you haven't used for a while.|Non ancora installata: in Safari tocca Condividi → Aggiungi alla schermata Home, altrimenti iOS può cancellare i dati non usati da tempo.
+Not matched yet|Ancora da abbinare
+Nothing here yet. Things you put away from the shopping list show up here, and plans use them first.|Ancora vuoto. Quello che metti via dalla lista della spesa compare qui e i piani lo usano per primo.
+Nothing logged for this day.|Niente registrato per questo giorno.
+Nothing planned|Niente in programma
+Off|Spento
+On these days lunch is packed.|In questi giorni il pranzo è da portare.
+One file with everything: plans, food log, kitchen, prices, recipes, your own ingredients and settings. The same file works in Basil on Android.|Un solo file con tutto: piani, diario, dispensa, prezzi, ricette, i tuoi ingredienti e le impostazioni. Lo stesso file funziona in Basil su Android.
+Opened over plain http: offline use, camera and location need https (see the guide).|Aperta in http semplice: uso offline, fotocamera e posizione richiedono https (vedi la guida).
+Or type the barcode number|Oppure digita il numero del codice a barre
+Pantry staples|Scorte fisse
+Paste the recipe: a title line, then the ingredients one per line, then the steps. Or paste the page source of a recipe site.|Incolla la ricetta: una riga col titolo, poi gli ingredienti uno per riga, poi i passaggi. Oppure incolla il sorgente della pagina di un sito di ricette.
+Per serving: %d kcal · %d g protein · %d g carbs · %d g fat|A porzione: %d kcal · %d g proteine · %d g carboidrati · %d g grassi
+Pick your shops in Settings to compare prices.|Scegli i tuoi negozi nelle Impostazioni per confrontare i prezzi.
+Plan a new week|Pianifica una nuova settimana
+Plan a week first|Prima pianifica una settimana
+Plan a week first.|Prima pianifica una settimana.
+Plan it again|Rimettilo nel piano
+Plan my week|Pianifica la mia settimana
+Plan next week|Pianifica la prossima settimana
+Planned today|In programma oggi
+Point the camera at the barcode, about 15 cm away.|Inquadra il codice a barre a circa 15 cm.
+Portions to freeze|Porzioni da congelare
+Price for one pack (%s) at %s|Prezzo di una confezione (%s) da %s
+Prices use each chain's general price level.|I prezzi usano il livello generale di ogni catena.
+Product not found in Open Food Facts|Prodotto non trovato su Open Food Facts
+Put away|Metti via
+Rate|Valuta
+Ratings steer future plans: 1 star means never again.|I voti guidano i piani futuri: 1 stella significa mai più.
+Recipe name|Nome della ricetta
+Religious|Religione
+Removed|Rimosso
+Repeat a past week|Ripeti una settimana passata
+Replace this week|Sostituisci questa settimana
+Reset Basil|Azzera Basil
+Safari can't read other websites from here, so copy the recipe text (or the page source) and paste it.|Da qui Safari non può leggere altri siti: copia il testo della ricetta (o il sorgente della pagina) e incollalo.
+Scan a barcode|Scansiona un codice a barre
+Servings|Porzioni
+Set up my plan|Configura il mio piano
+Share the week as text|Condividi la settimana come testo
+Shops|Negozi
+Show in plans again|Mostra di nuovo nei piani
+Shown again|Di nuovo visibile
+Skip this meal|Salta questo pasto
+Skipped|Saltato
+Snacks|Spuntini
+Source|Fonte
+Start step %d about %d hours ahead.|Inizia il passaggio %d circa %d ore prima.
+Step %d|Passaggio %d
+Steps|Passaggi
+Stop timer|Ferma il timer
+Swapped|Sostituito
+Take the ingredients out of the kitchen|Togli gli ingredienti dalla dispensa
+Takes what the recipe uses out of your kitchen, logs your portion and asks for a rating.|Toglie dalla dispensa ciò che usa la ricetta, registra la tua porzione e chiede un voto.
+Tap once to love, twice to avoid.|Tocca una volta per preferire, due per evitare.
+Tap the right of the step (or swipe left) to go on, the left to go back. The screen stays on.|Tocca a destra del passaggio (o scorri a sinistra) per andare avanti, a sinistra per tornare indietro. Lo schermo resta acceso.
+Thanks!|Grazie!
+That isn't a valid barcode|Non è un codice a barre valido
+The camera needs the app opened over https. You can still type the number.|La fotocamera richiede l'app aperta in https. Puoi comunque digitare il numero.
+The shopping list follows this order.|La lista della spesa segue questo ordine.
+Things I don't eat|Cose che non mangio
+This deletes all your data on this iPhone. Export a backup first if you want to keep it.|Cancella tutti i tuoi dati su questo iPhone. Esporta prima un backup se vuoi tenerli.
+Timer: %s|Timer: %s
+To buy (%d)|Da comprare (%d)
+Top rated|Più votate
+Undo|Annulla
+Use by|Da consumare entro
+Use the estimate again|Torna alla stima
+Use this up first in plans|Usalo per primo nei piani
+Use what I have first|Usa prima quello che ho
+Used in|Usato in
+Week|Settimana
+Weekly meal plans, a shopping list priced for your shops, your kitchen and nutrition. Everything stays on this iPhone.|Piani settimanali, una lista della spesa con i prezzi dei tuoi negozi, la dispensa e la nutrizione. Tutto resta su questo iPhone.
+Welcome to Basil|Benvenuto in Basil
+What did you freeze?|Cosa hai congelato?
+What do you eat?|Cosa mangi?
+What was it?|Cos'era?
+Where do you shop?|Dove fai la spesa?
+Work|Lavoro
+Work lunches|Pranzi al lavoro
+Works offline|Funziona offline
+Write amounts in steps as {200 ml} or {50 g} and they scale with the servings.|Scrivi le quantità nei passaggi come {200 ml} o {50 g} e si adattano alle porzioni.
+Write my own recipe|Scrivi una mia ricetta
+You & your goals|Tu e i tuoi obiettivi
+Your notes|Le tue note
+Your week|La tua settimana
+e.g. less chilli, double the garlic|es. meno peperoncino, doppio aglio
+for %d|per %d
+for iPhone|per iPhone
+of %d|di %d
+past its use-by|scaduto
+per serving|a porzione
+≤ 30 min|≤ 30 min
+Eating well under your target|Mangi molto meno del tuo obiettivo
+Fibre low|Poche fibre
+Fruit & veg low|Poca frutta e verdura
+Protein low|Poche proteine
+Sedentary|Sedentario
+Water low|Poca acqua
+kcal|kcal
+Timer done|Timer finito
+Already in sync|Già sincronizzato
+Both phones changed|Sono cambiati entrambi i telefoni
+Both phones changed since the last sync. Tap Sync now to choose what to keep.|Entrambi i telefoni sono cambiati dall'ultima sincronizzazione. Tocca Sincronizza ora per scegliere cosa tenere.
+How to set it up|Come configurarla
+Keep the server copy (replace this iPhone's data)|Tieni la copia sul server (sostituisci i dati dell'iPhone)
+Keep this iPhone's data (replace the server copy)|Tieni i dati di questo iPhone (sostituisci la copia sul server)
+Keeps Basil on this iPhone and on Android the same, through the Basil server on your computer (serve.py) over the hotspot or Wi-Fi. No cloud account.|Tiene allineati Basil su questo iPhone e su Android, tramite il server Basil sul computer (serve.py) via hotspot o Wi-Fi. Nessun account cloud.
+Last synced: %s|Ultima sincronizzazione: %s
+Not synced yet.|Non ancora sincronizzato.
+Save this iPhone's data as a separate copy|Salva i dati di questo iPhone come copia separata
+Sync|Sincronizzazione
+Sync by itself when the server is reachable|Sincronizza da solo quando il server è raggiungibile
+Sync failed: %s|Sincronizzazione non riuscita: %s
+Sync now|Sincronizza ora
+Sync password|Password di sincronizzazione
+Sync works when Basil was opened from the Basil server (serve.py) and it is running.|La sincronizzazione funziona quando Basil è stato aperto dal server Basil (serve.py) e il server è attivo.
+Synced: got the newer data from %s|Sincronizzato: dati più recenti ricevuti da %s
+Synced: your changes are on the Basil server|Sincronizzato: le tue modifiche sono sul server Basil
+The Basil server asks for the password it was started with.|Il server Basil chiede la password con cui è stato avviato.
+The server keeps the last 20 versions in its sync/history folder, so nothing is lost if the wrong copy wins.|Il server conserva le ultime 20 versioni nella cartella sync/history, così non si perde nulla se vince la copia sbagliata.
+Undone|Annullato
+When Basil opens and when you leave it. If both phones changed, it waits for you.|Quando apri e quando lasci Basil. Se sono cambiati entrambi i telefoni, aspetta te.
+1. On the computer, start the Basil server (the same one used to install Basil).|1. Sul computer avvia il server Basil (lo stesso usato per installare Basil).
+2. On Android: Basil → Settings → WebDAV, address http://<computer address>:8000/dav/ (the server prints it), user and password empty. Use Upload and Restore there.|2. Su Android: Basil → Impostazioni → WebDAV, indirizzo http://<indirizzo del computer>:8000/dav/ (lo stampa il server), utente e password vuoti. Usa lì Carica e Ripristina.
+3. On this iPhone: open Basil while connected and tap Sync now.|3. Su questo iPhone: apri Basil mentre sei connesso e tocca Sincronizza ora.
+%d reminder|%d promemoria
+%d reminders|%d promemoria
+8–12 hours ahead for overnight jobs, never between 23:00 and 07:00.|8–12 ore prima per i lavori notturni, mai tra le 23:00 e le 07:00.
+Add this week to Calendar|Aggiungi questa settimana al Calendario
+Advance prep (soaking, marinating, thawing)|Preparazione anticipata (ammollo, marinatura, scongelamento)
+Basil sends these as notifications.|Basil li invia come notifiche.
+Evening: what's on tomorrow|Sera: cosa c'è domani
+Leftovers: just heat and eat.|Avanzi: basta scaldare.
+Move %s from the freezer to the fridge to thaw.|Sposta %s dal congelatore al frigo per scongelarlo.
+Pack your lunch tonight|Prepara stasera il pranzo da portare
+Paste from clipboard|Incolla dagli appunti
+Reminders|Promemoria
+Safari can't read other websites from here, so copy the recipe text (or the page source) and paste it. The "Copy for Basil" Shortcut does that from any recipe page: see the guide.|Da qui Safari non può leggere altri siti: copia il testo della ricetta (o il sorgente della pagina) e incollalo. Il Comando rapido "Copia per Basil" lo fa da qualsiasi pagina di ricette: vedi la guida.
+Start ahead: %s|Inizia in anticipo: %s
+Tap in the box and paste instead|Tocca nel riquadro e incolla
+Tomorrow|Domani
+Tonight|Stasera
+Turn on a reminder above first|Prima attiva un promemoria qui sopra
+What's for dinner|Cosa c'è per cena
+iPhone web apps can't send notifications, so Basil puts them in your Calendar instead, each with an alert. Add them again after you change the plan.|Le web app su iPhone non possono inviare notifiche, quindi Basil le mette nel Calendario, ognuna con un avviso. Aggiungile di nuovo quando cambi il piano.
+A new version of Basil is ready|È pronta una nuova versione di Basil
+Back up|Fai il backup
+Basil is saved on this iPhone and works offline|Basil è salvata su questo iPhone e funziona offline
+Favourite|Preferita
+Keep a copy of your Basil data in iCloud Drive or Files.|Tieni una copia dei dati di Basil in iCloud Drive o File.
+Reload|Ricarica
+Not available on iPhone: Health and Galaxy Watch sync and the home-screen widget.|Non disponibile su iPhone: sincronizzazione Salute e Galaxy Watch e il widget.
+Can't reach the Basil server. Check that the computer is on, the server window is open and this iPhone is on the same Wi-Fi or hotspot.|Server di Basil non raggiungibile. Controlla che il computer sia acceso, che la finestra del server sia aperta e che l'iPhone sia sulla stessa Wi-Fi o hotspot.
+Tip: tap Share → Add to Home Screen so Basil opens like an app and iOS keeps your data.|Consiglio: tocca Condividi → Aggiungi alla schermata Home, così Basil si apre come un'app e iOS conserva i tuoi dati.
+Couldn't encrypt here: open Basil over https or use the app.|Qui non si può cifrare: apri Basil tramite https o usa l'app.
+Threw it away|L'ho buttato
