@@ -1,0 +1,77 @@
+# Basil 2.3
+
+Offline-first Android meal planner: weekly plans, shopping list, kitchen (fridge/freezer), nutrition tracking,
+Health Connect, barcode scanning, cook mode. Package `it.banta.basil`, minSdk 26, **targetSdk 36**, Java compiled against API 36 (resources linked against 34).
+
+## Build
+
+```
+./build.sh
+```
+
+Order: `tools/validate_assets.py` → `tools/check_strings.py` → `aapt` resources → **unit tests** (`tests/`) → `javac` → `dx` → zipalign → sign.
+Any failure stops the build. Signing passwords come from `BASIL_STORE_PASS`/`BASIL_KEY_PASS` or `keystore.properties`
+(never committed). Output: `out/Basil-<version>.apk`.
+
+### Why no Gradle (trade-offs)
+
+- **No AAR dependencies are needed.** Health Connect is the platform API built into Android 14+ (`android.health.connect`),
+  barcodes are decoded by `Barcode.java` (pure Java EAN-13/EAN-8/UPC-A) on Camera2 frames, JSON uses the platform `org.json`.
+- **Cost:** no R8/ProGuard shrinking (the APK is ~0.5 MB, so little to gain), `dx` only accepts Java 8 bytecode (so: no lambdas
+  in app code), and aapt v1 instead of aapt2. Health Connect on Android 13 and older (Play-store app) is not supported;
+  that would need the Jetpack `connect-client` AAR and a Gradle build.
+- **If you move to Gradle later:** keep `minSdk 26`, `compileSdk 36`, `targetSdk 36`; add `androidx.health.connect:connect-client`
+  only if Android 13 support matters; enable R8 (strings are looked up through the generated `StringIds`, so no keep rules are needed for them).
+- **targetSdk 36 consequences handled:** edge-to-edge insets (`MainActivity.applyInsets`), predictive back
+  (`OnBackInvokedCallback`, only registered when Back stays inside the app), per-app language (`locales_config`).
+- **Google Play:** `USE_EXACT_ALARM` (kitchen timers) is restricted on Play to alarm/timer apps; fine for sideloading,
+  review it before publishing.
+
+## Code map
+
+| Area | Files |
+|---|---|
+| Activity & screens (one activity, screens chained by inheritance) | `MainActivity` → `CookScreen` → `EditorScreen` → `SettingsScreen` → `RecipeScreen` → `ShopScreen` → `PlanScreen` → `Ui` (shared state + view toolkit) |
+| Other screens | `NutriScreen` (Nutrition tab), `Extras` (Kitchen tab, link import, shop finder, barcode flows), `ScanActivity` (camera) |
+| Domain (no `android.*`, unit-tested) | `Core` (data, planner, shopping), `Nutrition`, `Kitchen`, `Importer`, `Shops`, `Barcode`, `Food`, `Legacy` |
+| Persistence | `Db` (SQLite, versioned schema), `Prefs` (facade over `Db`; settings live in the `meta` table; v1.9 migration, backup), `Migration` (backup formats 1–3) |
+| Platform | `Health` (Health Connect), `Reminders`, `Timers`, `PlanWidget`, `Sync` (WebDAV), `Strings`/`Tr` (localisation) |
+
+## Data & migration
+
+- v1.9 kept everything as JSON strings in SharedPreferences. On first start of 2.0, `Prefs.migrate()` moves them into
+  SQLite in one transaction, copies the old values to `basil_v19_backup`, then removes them. Tested in `Tests.migration()`.
+- Backups (file or WebDAV) are **format 3**: `{app, format, schema, prefs, tables}`. Formats 1 (v1.9) and 2 (2.0) still import.
+- Recipes: `assets/recipes.txt` (canonical ids, ingredients, English) + `assets/recipes_it.txt` (Italian text by id).
+  `tools/validate_assets.py` enforces EN/IT parity at build time.
+- UI text: `res/values/strings.xml` + `res/values-it/strings.xml`. Code keeps calling `tr("English text")`;
+  `Strings.init` maps English → current language from resources via the generated `StringIds` table (no reflection). `tools/add_strings.py pairs.txt` adds EN|IT pairs.
+
+## Tests
+
+`tests/java/it/banta/basil/Tests.java` (plain JVM, no JUnit): nutrition maths, balancing, scaling, unit merging, timers,
+importer (JSON-LD, microdata, plain HTML), v1.9 migration formats, kitchen rollover, Cook & Log, use-it-up ranking,
+lead-time detection, training/rest targets, gap flags, barcode decoding on synthetic frames, Open Food Facts parsing.
+
+## 2.3 notes
+- **Sync merge:** `SyncMerge` (Java) and `B.mergeTables` (core.js) do a three-way merge per table and record against the
+  copy both phones had at the last sync (`files/sync-base.json` on Android, `state.syncBase` on iPhone). Record keys are in
+  `SyncMerge.key`; the settings row merges field by field; device bookkeeping (`sync*`, `auditAt`…) never syncs.
+  `tests/fixtures/merge-case.json` is checked by both test suites, so the two phones merge alike.
+- **Schema 3:** `receipts` and `waste` tables, indexes on history/freezer/fridge/food_log, `PRAGMA optimize` on open.
+  `Migration.SCHEMA = 3`; backups stay format 3 (a missing table imports as empty, so 2.2 backups still load).
+- **Security:** the WebDAV password is sealed with an Android Keystore AES-GCM key (`SecretBox`); backups can be locked
+  with a passphrase (`BackupCrypto` / `B.encryptBackup`: PBKDF2-SHA256 200 000 rounds → AES-256-GCM). The frozen fixture
+  `tests/fixtures/encrypted-v20-backup.json` is opened by both suites, and the JS encryption is byte-identical to Java's.
+- `build.sh` now rebuilds the iPhone version at the end (`SKIP_WEB=1` to skip), so both always come from the same assets.
+- `assets/substitutions.txt`: swaps (from|to|ratio|note EN|note IT), validated at build time.
+
+## 2.1 build notes
+- `sdk/` is not in the source zip. Put `android-36.jar` (Java compile) and `android-34.jar` (resource link) there. The 36 jar used here came from github.com/Sable/android-platforms.
+- Needs `aapt2` (resources) and `aapt` (only to add classes.dex), dx, zipalign, apksigner.
+- Frozen migration fixtures live in `tests/fixtures/`; never regenerate them, add new ones for new formats.
+
+## Download
+Get the install files from the [latest release](https://github.com/Sebastian-Cammilli/Basil/releases/latest):
+- **Basil-2.3.apk**: Android (8.0+). Installs over earlier versions; same signing key.
+- **Basil-iPhone-2.3.zip**: Basil for iPhone (see `web/share/HOW-TO-INSTALL.md`).
