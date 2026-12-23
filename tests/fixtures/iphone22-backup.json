@@ -1,0 +1,106 @@
+{
+ "app": "Basil",
+ "format": 3,
+ "schema": 2,
+ "device": "iPhone",
+ "appVersion": "2.2",
+ "created": 1797957957834,
+ "prefs": {
+  "lang": {
+   "t": "str",
+   "v": "auto"
+  }
+ },
+ "tables": {
+  "plan": [
+   {
+    "slot": "current",
+    "json": "{\"created\":1797957938900,\"start\":1797850800000,\"days\":[[{\"meal\":\"B\",\"rid\":\"kuku_sabzi\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false},{\"meal\":\"L\",\"rid\":\"quinoa_bowl\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false},{\"meal\":\"D\",\"rid\":\"spanakorizo\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false}],[{\"meal\":\"B\",\"rid\":\"kuku_sabzi\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false},{\"meal\":\"L\",\"rid\":\"spanakorizo\",\"locked\":false,\"skip\":false,\"leftover\":true,\"batch\":false,\"freezer\":false},{\"meal\":\"D\",\"rid\":\"tahini_bowl\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false}],[{\"meal\":\"B\",\"rid\":\"cocoa_smoothie\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false},{\"meal\":\"L\",\"rid\":\"sweet_potato_curry\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false},{\"meal\":\"D\",\"rid\":\"dal\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false}],[{\"meal\":\"B\",\"rid\":\"feta_omelette\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false},{\"meal\":\"L\",\"rid\":\"mujaddara\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false},{\"meal\":\"D\",\"rid\":\"aloo_gobi\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false}],[{\"meal\":\"B\",\"rid\":\"cocoa_smoothie\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false},{\"meal\":\"L\",\"rid\":\"chickpea_curry\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false},{\"meal\":\"D\",\"rid\":\"tortilla\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false}],[{\"meal\":\"B\",\"rid\":\"rice_cakes\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false},{\"meal\":\"L\",\"rid\":\"stuffed_sweet_potato\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false},{\"meal\":\"D\",\"rid\":\"chickpea_stew\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false}],[{\"meal\":\"B\",\"rid\":\"fruit_yogurt\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false},{\"meal\":\"L\",\"rid\":\"risotto_radicchio\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false},{\"meal\":\"D\",\"rid\":\"lentil_pie\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false}]]}"
+   }
+  ],
+  "past_plans": [],
+  "checked": [
+   {
+    "key": "parsley"
+   },
+   {
+    "key": "coriander"
+   },
+   {
+    "key": "moved:parsley"
+   },
+   {
+    "key": "moved:coriander"
+   }
+  ],
+  "extras": [],
+  "notes": [],
+  "custom_recipes": [
+   {
+    "id": "u_pasta_e_ceci_della_nonna_mxyxqr1k",
+    "pos": 0,
+    "json": "{\"id\":\"u_pasta_e_ceci_della_nonna_mxyxqr1k\",\"name\":\"Pasta e ceci della nonna\",\"meals\":\"LD\",\"time\":30,\"pack\":\"\",\"items\":[[\"penne\",320],[\"chickpeas\",240],[\"garlic\",1],[\"rosemary\",1],[\"olive_oil\",30]],\"steps\":[\"Soffriggi aglio e rosmarino nell'olio per 2 minuti.\",\"Aggiungi i ceci e cuoci 10 minuti.\"]}"
+   }
+  ],
+  "fridge": [
+   {
+    "id": "parsley",
+    "qty": 2,
+    "added": 1797957949814,
+    "expires": 0
+   },
+   {
+    "id": "coriander",
+    "qty": 3,
+    "added": 1797957949814,
+    "expires": 0
+   },
+   {
+    "id": "olives",
+    "qty": 200,
+    "added": 1797957955067,
+    "expires": 0
+   }
+  ],
+  "freezer": [],
+  "history": [],
+  "food_log": [
+   {
+    "day": "20261222",
+    "meal": "B",
+    "name": "Espresso",
+    "ref": "",
+    "time": 1797957956919,
+    "kcal": 3,
+    "prot": 0,
+    "carb": 0,
+    "fat": 0,
+    "fibre": 0,
+    "sugar": 0,
+    "salt": 0,
+    "fv": 0
+   }
+  ],
+  "water": [],
+  "weights": [],
+  "own_prices": [],
+  "aisle_order": [],
+  "products": [],
+  "meta": [
+   {
+    "key": "settings",
+    "value": "{\"diet\":\"vegetarian\",\"excl\":[\"G\"],\"dislikes\":[],\"stores\":[\"coop\",\"lidl\"],\"pantry\":[\"salt\",\"pepper\",\"olive_oil\"],\"favs\":[],\"people\":2,\"breakfast\":true,\"lunch\":true,\"dinner\":true,\"weekdayMax\":45,\"activeStore\":\"\",\"onboarded\":true,\"budget\":false,\"theme\":\"system\",\"accent\":0,\"lang\":\"auto\",\"workDays\":[0,1],\"workCold\":false,\"workLunches\":1,\"leftovers\":true,\"hidden\":[],\"useUp\":[],\"seasonal\":true,\"snackMorning\":false,\"snackEvening\":false,\"religion\":[],\"style\":[],\"veggieDays\":0,\"fishPerWeek\":0,\"loveSpicy\":false,\"batch\":false,\"keepsWell\":false,\"bulkStaples\":false,\"fitness\":\"none\",\"weightKg\":70,\"sex\":\"x\",\"age\":30,\"heightCm\":170,\"activity\":1,\"weightGoal\":\"keep\",\"kcalCustom\":0,\"balanced\":true,\"hcMeals\":true,\"remindLead\":true,\"trainingDays\":false,\"gapFlags\":true,\"hcActivity\":false,\"planFromFridge\":true,\"remindPrep\":false,\"remindDinner\":false,\"prepTime\":1200,\"dinnerTime\":1050,\"cuisinesLove\":[],\"cuisinesAvoid\":[],\"catStore\":{\"Produce\":\"lidl\"},\"ver\":2}"
+   },
+   {
+    "key": "firstUse",
+    "value": "1797957938936"
+   },
+   {
+    "key": "backupAt",
+    "value": "1797957957834"
+   }
+  ],
+  "custom_ingredients": [],
+  "ingredient_aliases": []
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "app": "Basil",
+ "format": 1,
+ "data": {
+  "settings": {
+   "t": "str",
+   "v": "{\"diet\":\"vegetarian\",\"people\":2,\"lang\":\"it\",\"onboarded\":true,\"lunch\":true,\"dinner\":true,\"workDays\":[0,1,2,3,4],\"stores\":[\"coop\",\"lidl\"],\"ver\":2}"
+  },
+  "plan": {
+   "t": "str",
+   "v": "{\"created\":1797592593968,\"start\":1765756800000,\"days\":[[{\"meal\":\"L\",\"rid\":\"tahini_bowl\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false},{\"meal\":\"D\",\"rid\":\"dal\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false}],[{\"meal\":\"L\",\"rid\":\"dal\",\"locked\":false,\"skip\":false,\"leftover\":true,\"batch\":false,\"freezer\":false},{\"meal\":\"D\",\"rid\":\"quinoa_bowl\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false}],[{\"meal\":\"L\",\"rid\":\"quinoa_bowl\",\"locked\":false,\"skip\":false,\"leftover\":true,\"batch\":false,\"freezer\":false},{\"meal\":\"D\",\"rid\":\"sweet_potato_curry\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false}],[{\"meal\":\"L\",\"rid\":\"sweet_potato_curry\",\"locked\":false,\"skip\":false,\"leftover\":true,\"batch\":false,\"freezer\":false},{\"meal\":\"D\",\"rid\":\"harira\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false}],[{\"meal\":\"L\",\"rid\":\"harira\",\"locked\":false,\"skip\":false,\"leftover\":true,\"batch\":false,\"freezer\":false},{\"meal\":\"D\",\"rid\":\"aloo_gobi\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false}],[{\"meal\":\"L\",\"rid\":\"chickpea_curry\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false},{\"meal\":\"D\",\"rid\":\"whole_cauliflower\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false}],[{\"meal\":\"L\",\"rid\":\"pasta_patate\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false},{\"meal\":\"D\",\"rid\":\"stuffed_sweet_potato\",\"locked\":false,\"skip\":false,\"leftover\":false,\"batch\":false,\"freezer\":false}]]}"
+  },
+  "pastPlans": {
+   "t": "str",
+   "v": "[\"{\\\"created\\\":1797592594016,\\\"start\\\":1765152000000,\\\"days\\\":[[{\\\"meal\\\":\\\"L\\\",\\\"rid\\\":\\\"polpette_lenticchie\\\",\\\"locked\\\":false,\\\"skip\\\":false,\\\"leftover\\\":false,\\\"batch\\\":false,\\\"freezer\\\":false},{\\\"meal\\\":\\\"D\\\",\\\"rid\\\":\\\"cavolo_nero_pasta\\\",\\\"locked\\\":false,\\\"skip\\\":false,\\\"leftover\\\":false,\\\"batch\\\":false,\\\"freezer\\\":false}],[{\\\"meal\\\":\\\"L\\\",\\\"rid\\\":\\\"cavolo_nero_pasta\\\",\\\"locked\\\":false,\\\"skip\\\":false,\\\"leftover\\\":true,\\\"batch\\\":false,\\\"freezer\\\":false},{\\\"meal\\\":\\\"D\\\",\\\"rid\\\":\\\"tahini_bowl\\\",\\\"locked\\\":false,\\\"skip\\\":false,\\\"leftover\\\":false,\\\"batch\\\":false,\\\"freezer\\\":false}],[{\\\"meal\\\":\\\"L\\\",\\\"rid\\\":\\\"tahini_bowl\\\",\\\"locked\\\":false,\\\"skip\\\":false,\\\"leftover\\\":true,\\\"batch\\\":false,\\\"freezer\\\":false},{\\\"meal\\\":\\\"D\\\",\\\"rid\\\":\\\"spanakorizo\\\",\\\"locked\\\":false,\\\"skip\\\":false,\\\"leftover\\\":false,\\\"batch\\\":false,\\\"freezer\\\":false}],[{\\\"meal\\\":\\\"L\\\",\\\"rid\\\":\\\"spanakorizo\\\",\\\"locked\\\":false,\\\"skip\\\":false,\\\"leftover\\\":true,\\\"batch\\\":false,\\\"freezer\\\":false},{\\\"meal\\\":\\\"D\\\",\\\"rid\\\":\\\"lentil_bolognese\\\",\\\"locked\\\":false,\\\"skip\\\":false,\\\"leftover\\\":false,\\\"batch\\\":false,\\\"freezer\\\":false}],[{\\\"meal\\\":\\\"L\\\",\\\"rid\\\":\\\"lentil_bolognese\\\",\\\"locked\\\":false,\\\"skip\\\":false,\\\"leftover\\\":true,\\\"batch\\\":false,\\\"freezer\\\":false},{\\\"meal\\\":\\\"D\\\",\\\"rid\\\":\\\"sweet_potato_curry\\\",\\\"locked\\\":false,\\\"skip\\\":false,\\\"leftover\\\":false,\\\"batch\\\":false,\\\"freezer\\\":false}],[{\\\"meal\\\":\\\"L\\\",\\\"rid\\\":\\\"harira\\\",\\\"locked\\\":false,\\\"skip\\\":false,\\\"leftover\\\":false,\\\"batch\\\":false,\\\"freezer\\\":false},{\\\"meal\\\":\\\"D\\\",\\\"rid\\\":\\\"quinoa_bowl\\\",\\\"locked\\\":false,\\\"skip\\\":false,\\\"leftover\\\":false,\\\"batch\\\":false,\\\"freezer\\\":false}],[{\\\"meal\\\":\\\"L\\\",\\\"rid\\\":\\\"chickpea_curry\\\",\\\"locked\\\":false,\\\"skip\\\":false,\\\"leftover\\\":false,\\\"batch\\\":false,\\\"freezer\\\":false},{\\\"meal\\\":\\\"D\\\",\\\"rid\\\":\\\"tagliatelle_funghi\\\",\\\"locked\\\":false,\\\"skip\\\":false,\\\"leftover\\\":false,\\\"batch\\\":false,\\\"freezer\\\":false}]]}\"]"
+  },
+  "checked": {
+   "t": "set",
+   "v": [
+    "onion",
+    "tomato",
+    "moved:rice"
+   ]
+  },
+  "extras": {
+   "t": "str",
+   "v": "[\"Kitchen roll\",\"Coffee 1 kg\"]"
+  },
+  "notes": {
+   "t": "str",
+   "v": "{\"dal\":\"Less chilli for Tessa\",\"carbonara\":\"Use guanciale\"}"
+  },
+  "custom": {
+   "t": "str",
+   "v": "[{\"id\": \"u_nonna_pasta\", \"name\": \"Nonna's pasta e fagioli\", \"meals\": \"LD\", \"time\": 40, \"pack\": \"W\", \"cuisine\": \"Italian\", \"items\": [[\"pasta\", 160], [\"borlotti\", 400], [\"exotic_thing_not_in_list\", 50]], \"steps\": [\"Soffriggi\", \"Cuoci 20 minuti\"]}, {\"id\": \"u_ready_lasagne\", \"name\": \"Coop lasagne\", \"meals\": \"D\", \"time\": 10, \"pack\": \"\", \"cuisine\": \"Ready meal\", \"items\": [[\"lasagne_ready\", 1]], \"steps\": [\"Heat for 8 minutes\"]}]"
+  },
+  "fridge": {
+   "t": "str",
+   "v": "{\"carrot\":[300,1765000000000],\"egg\":[4.0,1765100000000]}"
+  },
+  "freezer": {
+   "t": "str",
+   "v": "[[\"dal\",3,1765700000000]]"
+  },
+  "history": {
+   "t": "str",
+   "v": "[[\"dal\",1765700000000,4],[\"carbonara\",1765800000000]]"
+  },
+  "foodlog": {
+   "t": "str",
+   "v": "[[\"20261214\",\"L\",\"Dal\",\"plan:20261214:L\",1765700000000,520.5,22,80,12,14,6,1.2,300],[\"20261214\",\"S\",\"Apple\",\"\",1765700000000,52,0.3,14,0.2,2.4,10,0,150],[\"20261215\",\"B\",\"Oats\",\"\",1765790000000,350,12,60,6,8,9,0.1,80]]"
+  },
+  "water": {
+   "t": "str",
+   "v": "{\"20261214\":5,\"20261215\":7}"
+  },
+  "weights": {
+   "t": "str",
+   "v": "[[1765700000000,68.4],[1765790000000,68.1]]"
+  },
+  "ownPrices": {
+   "t": "str",
+   "v": "{\"coop:onion\":1.29,\"lidl:rice\":0.99}"
+  },
+  "aisleOrder": {
+   "t": "str",
+   "v": "[\"Produce\",\"Bakery\",\"Dairy\"]"
+  },
+  "shopsJson": {
+   "t": "str",
+   "v": "[{\"name\":\"Coop Firenze\",\"lat\":43.76,\"lon\":11.27}]"
+  },
+  "shopsLat": {
+   "t": "long",
+   "v": 4631356897174812099
+  },
+  "shopsLon": {
+   "t": "long",
+   "v": 4622522805030748160
+  },
+  "shopsTime": {
+   "t": "long",
+   "v": 1765700000000
+  },
+  "hc_days": {
+   "t": "str",
+   "v": "{\"20261214\":{\"steps\":8200,\"active\":420}}"
+  },
+  "theme_seen": {
+   "t": "bool",
+   "v": true
+  }
+ }
+}

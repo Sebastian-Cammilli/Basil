@@ -1,0 +1,224 @@
+{
+ "base": {
+  "plan": [
+   {
+    "slot": 0,
+    "rid": "r1"
+   },
+   {
+    "slot": 1,
+    "rid": "r2"
+   }
+  ],
+  "checked": [
+   {
+    "key": "pasta"
+   }
+  ],
+  "extras": [
+   {
+    "pos": 0,
+    "text": "Bin bags"
+   }
+  ],
+  "food_log": [
+   {
+    "id": 1,
+    "day": 20261220,
+    "meal": 0,
+    "name": "Oats",
+    "ref": "r9",
+    "time": 1000,
+    "kcal": 300
+   }
+  ],
+  "fridge": [
+   {
+    "id": "f1",
+    "ing": "milk",
+    "qty": 1,
+    "expires": 5
+   }
+  ],
+  "notes": [
+   {
+    "rid": "r1",
+    "text": "less salt"
+   }
+  ],
+  "meta": [
+   {
+    "key": "settings",
+    "value": "{\"theme\": \"light\", \"people\": 2, \"diet\": \"omni\"}"
+   },
+   {
+    "key": "syncEtag",
+    "value": "a"
+   }
+  ]
+ },
+ "local": {
+  "plan": [
+   {
+    "slot": 0,
+    "rid": "r1"
+   },
+   {
+    "slot": 1,
+    "rid": "r5"
+   }
+  ],
+  "checked": [
+   {
+    "key": "pasta"
+   },
+   {
+    "key": "rice"
+   }
+  ],
+  "extras": [
+   {
+    "pos": 0,
+    "text": "Bin bags"
+   },
+   {
+    "pos": 1,
+    "text": "Foil"
+   }
+  ],
+  "food_log": [
+   {
+    "id": 1,
+    "day": 20261220,
+    "meal": 0,
+    "name": "Oats",
+    "ref": "r9",
+    "time": 1000,
+    "kcal": 300
+   },
+   {
+    "id": 2,
+    "day": 20261221,
+    "meal": 1,
+    "name": "Soup",
+    "ref": "r3",
+    "time": 2000,
+    "kcal": 400
+   }
+  ],
+  "fridge": [],
+  "notes": [
+   {
+    "rid": "r1",
+    "text": "less salt, more lemon"
+   }
+  ],
+  "meta": [
+   {
+    "key": "settings",
+    "value": "{\"theme\": \"dark\", \"people\": 2, \"diet\": \"omni\"}"
+   },
+   {
+    "key": "syncEtag",
+    "value": "local-etag"
+   }
+  ]
+ },
+ "remote": {
+  "plan": [
+   {
+    "slot": 0,
+    "rid": "r7"
+   },
+   {
+    "slot": 1,
+    "rid": "r2"
+   }
+  ],
+  "checked": [],
+  "extras": [
+   {
+    "pos": 0,
+    "text": "Bin bags"
+   },
+   {
+    "pos": 1,
+    "text": "Candles"
+   }
+  ],
+  "food_log": [
+   {
+    "id": 7,
+    "day": 20261220,
+    "meal": 0,
+    "name": "Oats",
+    "ref": "r9",
+    "time": 1000,
+    "kcal": 300
+   },
+   {
+    "id": 8,
+    "day": 20261221,
+    "meal": 2,
+    "name": "Pizza",
+    "ref": "",
+    "time": 3000,
+    "kcal": 800
+   }
+  ],
+  "fridge": [
+   {
+    "id": "f1",
+    "ing": "milk",
+    "qty": 1,
+    "expires": 5
+   }
+  ],
+  "notes": [
+   {
+    "rid": "r1",
+    "text": "no salt"
+   }
+  ],
+  "meta": [
+   {
+    "key": "settings",
+    "value": "{\"theme\": \"light\", \"people\": 3, \"diet\": \"omni\"}"
+   },
+   {
+    "key": "syncEtag",
+    "value": "remote-etag"
+   }
+  ]
+ },
+ "expect": {
+  "plan": {
+   "0": "r7",
+   "1": "r5"
+  },
+  "checked": [
+   "rice"
+  ],
+  "extras": [
+   "Bin bags",
+   "Foil",
+   "Candles"
+  ],
+  "food_log_times": [
+   1000,
+   2000,
+   3000
+  ],
+  "fridge": 0,
+  "clashes": [
+   "notes:r1"
+  ],
+  "notes_r1": "less salt, more lemon",
+  "settings": {
+   "theme": "dark",
+   "people": 3,
+   "diet": "omni"
+  },
+  "syncEtag": "local-etag"
+ }
+}
