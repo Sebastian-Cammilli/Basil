@@ -1,0 +1,54 @@
+# Swaps that work in most recipes: from|to|grams of "to" per gram of "from"|why (English)|perché (italiano)
+# Basil only offers a swap that fits the user's allergies, diet and dislikes. Ratios follow common kitchen practice.
+butter|olive_oil|0.8|Dairy-free; use a little less oil than butter|Senza latticini; usa un po' meno olio che burro
+milk|plant_milk|1|Dairy-free; unsweetened works best in savoury dishes|Senza latticini; meglio non zuccherata nei piatti salati
+milk|soy_drink|1|Dairy-free with similar protein|Senza latticini, proteine simili
+cream|coconut_milk|1|Dairy-free; slightly sweet, good in curries and soups|Senza latticini; un po' dolce, ottimo in curry e zuppe
+yogurt|coconut_milk|0.8|Dairy-free for sauces and marinades|Senza latticini per salse e marinate
+parmesan|pecorino|1|Saltier and sharper: add a little less|Più sapido e deciso: mettine un po' meno
+pecorino|parmesan|1|Milder than pecorino|Più delicato del pecorino
+ricotta|tofu|1|Dairy-free; blend silken or soft tofu with lemon|Senza latticini; frulla tofu morbido con limone
+mozzarella|scamorza|1|Smoky and melts the same|Affumicata, si scioglie allo stesso modo
+feta|halloumi|1|Grill or fry it instead of crumbling|Grigliala o friggila invece di sbriciolarla
+egg|chickpeas|0.3|In fritters and batters, mash or blend chickpeas to bind|In frittelle e pastelle, schiaccia o frulla i ceci per legare
+chicken_breast|tofu|1|Vegetarian; press and brown it well|Vegetariano; strizzalo e rosolalo bene
+chicken_breast|turkey|1|Lean poultry, same cooking|Pollame magro, stessa cottura
+chicken_thigh|chicken_breast|1|Leaner; cook a little less so it stays juicy|Più magro; cuoci un po' meno perché resti morbido
+beef_mince|red_lentils|0.4|Vegetarian; dry lentils swell to about 2.5×|Vegetariano; le lenticchie secche crescono circa 2,5 volte
+beef_mince|turkey|1|Leaner mince|Macinato più magro
+pancetta|speck|1|Smoky; ready to eat, so brown it briefly|Affumicato; già pronto, rosolalo poco
+guanciale|pancetta|1|Easier to find; a little leaner|Più facile da trovare; un po' più magra
+pork_loin|chicken_breast|1|No pork; same cooking time per thickness|Senza maiale; stessi tempi a parità di spessore
+sausage|chickpeas|0.6|Vegetarian; add smoked paprika for the flavour|Vegetariano; aggiungi paprika affumicata per il sapore
+ham|turkey|1|No pork|Senza maiale
+prosciutto|bresaola|1|No pork, leaner|Senza maiale, più magra
+salmon|cod|1|Milder white fish, cooks faster|Pesce bianco più delicato, cuoce prima
+cod|sea_bream|1|Another white fish|Altro pesce bianco
+prawns|chickpeas|0.8|No shellfish; roast them with the same spices|Senza crostacei; arrostiscili con le stesse spezie
+tuna_tin|chickpeas|1|Vegetarian; mash a little with lemon|Vegetariano; schiacciali un po' con limone
+spaghetti|rice|0.8|Gluten-free; serve the sauce over rice|Senza glutine; servi il sugo sul riso
+penne|rice|0.8|Gluten-free; serve the sauce over rice|Senza glutine; servi il sugo sul riso
+couscous|quinoa|1|Gluten-free; cook 15 minutes|Senza glutine; cuoce in 15 minuti
+farro|rice|1|Gluten-free; shorter cooking|Senza glutine; cottura più breve
+breadcrumbs|oats|1|Blend oats for a crumb (check gluten-free oats)|Frulla l'avena per una panatura (verifica che sia senza glutine)
+flour|oats|1|Blend oats into flour for thickening and batters|Frulla l'avena in farina per addensare e pastelle
+soy_sauce|salt|0.15|No soy; add salt and a splash of vinegar|Senza soia; sale e un goccio d'aceto
+peanut_butter|tahini|1|No peanuts; sesame paste instead|Senza arachidi; pasta di sesamo
+tahini|peanut_butter|1|No sesame|Senza sesamo
+walnuts|pine_nuts|1|Another nut, more delicate|Altra frutta secca, più delicata
+pine_nuts|sesame_seeds|0.8|Nut-free crunch|Croccante senza frutta secca
+almonds|sesame_seeds|0.6|Nut-free crunch|Croccante senza frutta secca
+pesto|olive_oil|0.5|Nut- and dairy-free: oil with basil and lemon|Senza frutta secca e latticini: olio con basilico e limone
+honey|sugar|0.8|Vegan; a little less sugar|Vegano; un po' meno zucchero
+onion|leek|1|Milder; some people with an onion intolerance manage the green part|Più delicato; alcuni intolleranti alla cipolla tollerano la parte verde
+garlic|ginger|2|No garlic: grated ginger gives a different warmth|Senza aglio: lo zenzero grattugiato dà un calore diverso
+mushroom|aubergine|1|No mushrooms; similar meaty texture|Senza funghi; consistenza simile
+pepper_red|carrot|1|No nightshades; sweet and colourful|Senza solanacee; dolce e colorato
+tomato|pumpkin|1|No nightshades; roast it for sauces|Senza solanacee; arrostita per i sughi
+passata|pumpkin|1|No nightshades; blended roast pumpkin as a sauce|Senza solanacee; zucca arrostita frullata come sugo
+chilli_flakes|paprika|1|Milder heat|Piccante più delicato
+celery|fennel|1|No celery; similar crunch|Senza sedano; croccantezza simile
+spinach|chard|1|Same use, a little firmer|Stesso uso, un po' più consistente
+kale|cabbage|1|Same use|Stesso uso
+lime|lemon|1|Same acidity|Stessa acidità
+coriander|parsley|1|For people who find coriander soapy|Per chi trova il coriandolo saponoso

@@ -1,0 +1,1403 @@
+# Traduzioni italiane: R|id|nome  poi S|passo (stesso ordine dell'inglese)
+R|overnight_oats|Overnight oats ai frutti di bosco
+S|In due barattoli o ciotole mescola avena, latte e yogurt finché non resta avena asciutta.
+S|Aggiungi metà del miele, copri e lascia in frigo almeno 6 ore o tutta la notte: l'avena si ammorbidisce e si addensa.
+S|Al mattino mescola; se è troppo densa, allunga con un goccio di latte.
+S|Completa con i frutti di bosco e il miele rimasto. Si conserva 2 giorni in frigo.
+
+R|pb_banana_toast|Toast con burro di arachidi e banana
+S|Tosta il pane finché è dorato e croccante ai bordi.
+S|Ancora caldo, spalma il burro di arachidi così si ammorbidisce un po'.
+S|Taglia le banane a rondelle di circa 5 mm e disponile sul pane. Facoltativo: un pizzico di cannella o di sale.
+
+R|yogurt_bowl|Yogurt greco con mela e noci
+S|Trita grossolanamente le noci; tostale in padella senza olio a fuoco medio per 2–3 minuti finché profumano (facoltativo).
+S|Togli il torsolo alla mela e tagliala a cubetti.
+S|Dividi lo yogurt in due ciotole, aggiungi mela e noci e completa con un filo di miele.
+
+R|scrambled_eggs|Uova strapazzate su pane tostato
+S|Rompi le uova in una ciotola, aggiungi il sale e sbattile con una forchetta finché tuorli e albumi sono ben amalgamati.
+S|Metti il pane a tostare.
+S|Sciogli il burro in una padella antiaderente a fuoco medio-basso finché schiuma senza scurirsi.
+S|Versa le uova, aspetta 10 secondi, poi spingile lentamente dai bordi verso il centro con una spatola.
+S|Continua a mescolare delicatamente per 2–3 minuti; togli dal fuoco quando sembrano ancora leggermente umide: finiscono di cuocere da sole.
+S|Disponi sul pane tostato e completa con pepe nero.
+
+R|apple_porridge|Porridge d'avena con mela e cannella
+S|Grattugia la mela con la buccia sui fori larghi della grattugia.
+S|Metti in un pentolino l'avena e {400 ml} di bevanda all'avena con metà della cannella.
+S|Porta a leggero bollore a fuoco medio, poi abbassa e cuoci 5 minuti, mescolando spesso perché non si attacchi.
+S|Unisci la mela grattugiata e cuoci ancora 1 minuto. Aggiungi un goccio d'acqua se diventa troppo denso.
+S|Servi con la banana a fette e il resto della cannella.
+
+R|avocado_toast|Avocado toast con uovo all'occhio di bue
+S|Tosta il pane.
+S|Taglia a metà l'avocado, togli il nocciolo e mettine la polpa in una ciotola. Schiacciala con una forchetta con succo di limone e sale, lasciandola un po' grossolana.
+S|Scalda una padella antiaderente a fuoco medio con qualche goccia d'olio. Rompi le uova e cuocile 3 minuti finché l'albume è rappreso e il tuorlo ancora morbido; copri nell'ultimo minuto se preferisci il tuorlo più sodo.
+S|Spalma l'avocado sul pane, aggiungi un uovo per fetta e cospargi di peperoncino.
+
+R|ricotta_toast|Pane tostato con ricotta e marmellata
+S|Tosta il pane.
+S|Lavora la ricotta con una forchetta finché è cremosa (aggiungi un pizzico di sale o qualche goccia di latte se è asciutta).
+S|Spalma la ricotta in uno strato generoso e completa con un cucchiaio di marmellata per fetta.
+
+R|banana_pancakes|Pancake di avena e banana
+S|Frulla uova, banane e avena fino a ottenere un composto liscio. Lascia riposare la pastella 5 minuti perché l'avena assorba i liquidi e si addensi.
+S|Scalda una padella antiaderente a fuoco medio-basso e ungila con poco olio usando carta da cucina.
+S|Versa 2 cucchiai di pastella per pancake. Cuoci 2 minuti finché compaiono bollicine in superficie e i bordi sono rappresi.
+S|Gira con attenzione e cuoci altri 1–2 minuti. Tieni in caldo quelli pronti su un piatto coperto da un canovaccio.
+S|Servi con frutti di bosco e un filo di miele.
+
+R|feta_omelette|Omelette con spinaci e feta
+S|Sbatti le uova con il pepe nero (senza sale: la feta è già salata).
+S|Scalda l'olio in una padella antiaderente a fuoco medio e fai appassire gli spinaci per 1–2 minuti, mescolando.
+S|Distribuisci gli spinaci, versa le uova e inclina la padella perché coprano tutto il fondo.
+S|Cuoci 3 minuti, sollevando i bordi con una spatola perché l'uovo crudo scorra sotto, finché è quasi rappreso.
+S|Sbriciola la feta su una metà, richiudi l'omelette e cuoci ancora 1 minuto. Tagliala in due per servire.
+
+R|tofu_scramble|Tofu strapazzato su pane tostato
+S|Scola il tofu e asciugalo con carta da cucina, poi sbriciolalo con le dita in pezzetti irregolari.
+S|Scalda l'olio in padella a fuoco medio-alto. Aggiungi tofu, paprika e sale e cuoci 5 minuti, mescolando ogni tanto, finché è leggermente dorato.
+S|Aggiungi i pomodorini tagliati a metà e cuoci 2 minuti finché iniziano ad ammorbidirsi.
+S|Unisci gli spinaci e cuoci 1 minuto finché appassiscono. Intanto tosta il pane.
+S|Assaggia, regola di sale e servi sul pane tostato.
+
+R|spaghetti_pomodoro|Spaghetti al pomodoro
+S|Porta a bollore una pentola capiente d'acqua per la pasta.
+S|Sbuccia e affetta sottilmente l'aglio. Scalda l'olio in una padella larga a fuoco basso e cuoci l'aglio 2 minuti finché profuma, senza farlo scurire.
+S|Aggiungi la passata e un pizzico di sale. Cuoci a fuoco dolce per 12 minuti, mescolando ogni tanto, finché il sugo si addensa e perde il sapore di crudo.
+S|Sala l'acqua bollente e cuoci gli spaghetti 1 minuto in meno del tempo indicato. Tieni da parte una tazza d'acqua di cottura prima di scolare.
+S|Salta gli spaghetti nel sugo a fuoco medio per 1 minuto, aggiungendo un po' d'acqua di cottura finché sono lucidi.
+S|A fuoco spento aggiungi il basilico spezzettato e un filo d'olio a crudo.
+
+R|carbonara|Spaghetti alla carbonara
+S|Porta a bollore una pentola capiente d'acqua. Taglia il guanciale a listarelle di circa 1 cm.
+S|Metti il guanciale in padella fredda senza olio a fuoco medio-basso per 8–10 minuti, finché il grasso si è sciolto e le listarelle sono croccanti. Spegni il fuoco.
+S|In una ciotola sbatti 2 tuorli e 1 uovo intero con il pecorino grattugiato e molto pepe nero fino a ottenere una crema densa.
+S|Sala poco l'acqua (guanciale e pecorino sono salati) e cuoci gli spaghetti al dente. Tieni da parte una tazza d'acqua di cottura.
+S|Scola la pasta nella padella con il guanciale e mescola per insaporirla nel grasso. Lasciala intiepidire 30 secondi lontano dal fuoco.
+S|Versa le uova con 2–3 cucchiai d'acqua di cottura e mescola velocemente finché diventa cremosa. Se è troppo densa aggiungi altra acqua; non deve mai stracciarsi, quindi tienila lontano dal fuoco.
+
+R|arrabbiata|Penne all'arrabbiata
+S|Porta a bollore una pentola capiente d'acqua. Sbuccia e affetta l'aglio; trita il prezzemolo.
+S|Scalda l'olio in una padella larga a fuoco basso con aglio e peperoncino per 1–2 minuti, finché l'aglio è appena dorato.
+S|Aggiungi la polpa di pomodoro e un pizzico di sale, alza a fuoco medio e cuoci 10 minuti finché si addensa.
+S|Sala l'acqua e cuoci le penne al dente. Tieni da parte un po' d'acqua di cottura.
+S|Scola, salta le penne nel sugo per 1 minuto con un po' d'acqua di cottura, poi unisci il prezzemolo.
+
+R|pasta_ceci|Pasta e ceci
+S|Trita finemente cipolla e aglio. Stacca gli aghi di rosmarino e tritali finemente. Sciogli il dado in {700 ml} di acqua calda.
+S|Scalda l'olio in una pentola a fuoco medio-basso e cuoci la cipolla 5 minuti finché è morbida, poi aggiungi aglio e rosmarino per 1 minuto.
+S|Aggiungi i ceci scolati e la polpa di pomodoro e mescola per 2 minuti. Versa {600 ml} di brodo e cuoci 10 minuti.
+S|Preleva un terzo dei ceci, schiacciali o frullali e rimettili in pentola: così diventa cremosa.
+S|Aggiungi la pasta e cuocila nella zuppa per il tempo indicato, mescolando spesso. Aggiungi il brodo rimasto o acqua se si asciuga troppo: deve essere densa, non brodosa.
+S|Lascia riposare 2 minuti a fuoco spento e servi con un filo d'olio a crudo e pepe nero.
+
+R|pesto_pasta|Pasta al pesto con patate e fagiolini
+S|Porta a bollore una pentola capiente d'acqua salata. Sbuccia la patata e tagliala a cubetti di 1 cm; spunta i fagiolini e tagliali a pezzi di 3 cm.
+S|Metti patate e fagiolini nell'acqua bollente e cuoci 5 minuti.
+S|Aggiungi la pasta nella stessa pentola e cuoci per il tempo indicato, così tutto è pronto insieme.
+S|In una ciotola capiente allunga il pesto con 2–3 cucchiai dell'acqua di cottura calda.
+S|Scola tutto e mescola con il pesto finché è ben condito. Non scaldare il pesto in padella: diventa scuro e amaro.
+
+R|lasagne|Lasagne alla bolognese
+S|Trita finemente cipolla, carota e sedano. Scalda l'olio in un tegame a fuoco medio e cuocili 6–8 minuti finché sono morbidi.
+S|Alza la fiamma, aggiungi il macinato e sgranalo con un cucchiaio di legno. Cuoci 5 minuti finché è ben rosolato.
+S|Aggiungi la passata, {100 ml} d'acqua e un pizzico di sale. Copri parzialmente e cuoci a fuoco basso per 30 minuti, mescolando ogni tanto.
+S|Intanto prepara la besciamella: sciogli il burro in un pentolino, aggiungi la farina mescolando con una frusta e cuoci 1 minuto. Versa a filo {300 ml} di latte e mescola a fuoco medio per 5 minuti finché vela il cucchiaio. Regola di sale (e noce moscata se ce l'hai).
+S|Scalda il forno a 190°C. In una pirofila piccola stendi un cucchiaio di ragù, poi alterna sfoglie, ragù, besciamella e parmigiano; ripeti, finendo con ragù, besciamella e parmigiano.
+S|Copri con alluminio e inforna per 20 minuti, poi scopri e cuoci altri 10 minuti finché sobbolle ed è dorata.
+S|Lascia riposare 10 minuti prima di tagliare perché gli strati stiano insieme.
+
+R|penne_ragu|Penne al ragù
+S|Trita finemente cipolla, carota e sedano (oppure usa un mixer a impulsi).
+S|Scalda l'olio in un tegame a fuoco medio e cuoci le verdure 6–8 minuti finché sono morbide e dolci.
+S|Alza la fiamma, aggiungi il macinato e sgranalo. Cuoci 5 minuti finché non è più rosa e inizia a rosolare.
+S|Aggiungi la passata, {100 ml} d'acqua e un pizzico di sale. Cuoci semicoperto a fuoco basso per 30 minuti, mescolando ogni tanto; aggiungi acqua se si asciuga troppo.
+S|Negli ultimi 12 minuti cuoci le penne in acqua bollente salata al dente.
+S|Scola, salta le penne nel ragù per 1 minuto e servi con parmigiano grattugiato.
+
+R|risotto_funghi|Risotto ai funghi
+S|Sciogli i dadi in {1000 ml} d'acqua e tieni il brodo caldo su un fornello. Pulisci e affetta i funghi; trita finemente cipolla e prezzemolo.
+S|In una padella larga a fuoco alto rosola i funghi con metà dell'olio per 5–6 minuti senza mescolare troppo, finché sono dorati. Regola di sale e mettili da parte.
+S|Nella stessa padella cuoci la cipolla con l'olio rimasto a fuoco medio-basso per 4 minuti finché è trasparente.
+S|Aggiungi il riso e tostalo 1–2 minuti mescolando, finché i chicchi sono traslucidi ai bordi.
+S|Aggiungi un mestolo di brodo caldo e mescola finché è assorbito. Continua ad aggiungere un mestolo alla volta, mescolando spesso, per circa 17 minuti, finché il riso è cremoso ma ancora leggermente al dente.
+S|Rimetti i funghi negli ultimi 2 minuti.
+S|A fuoco spento manteca energicamente con burro e parmigiano, copri e lascia riposare 2 minuti. Cospargi di prezzemolo.
+
+R|risotto_zucca|Risotto alla zucca
+S|Sciogli i dadi in {1000 ml} d'acqua e tieni il brodo caldo. Sbuccia la zucca, elimina i semi e tagliala a cubetti di 1 cm. Trita finemente cipolla e rosmarino.
+S|Scalda l'olio in una padella larga a fuoco medio-basso e cuoci la cipolla 4 minuti finché è morbida.
+S|Aggiungi zucca e rosmarino con un mestolo di brodo, copri e cuoci 8 minuti finché la zucca inizia ad ammorbidirsi.
+S|Aggiungi il riso e mescola 1 minuto per insaporirlo.
+S|Aggiungi il brodo caldo un mestolo alla volta, mescolando spesso, per circa 18 minuti. La zucca si sfalda e rende il risotto arancione e cremoso.
+S|A fuoco spento manteca con burro e parmigiano, copri e lascia riposare 2 minuti prima di servire.
+
+R|gnocchi_sorrentina|Gnocchi alla sorrentina
+S|Porta a bollore una pentola d'acqua salata. Accendi il grill del forno se vuoi una superficie dorata.
+S|Fai soffriggere dolcemente lo spicchio d'aglio schiacciato nell'olio per 1 minuto, aggiungi la passata e un pizzico di sale e cuoci 10 minuti. Togli l'aglio.
+S|Taglia la mozzarella a cubetti e lasciala scolare su carta da cucina perché non annacqui il sugo.
+S|Butta gli gnocchi nell'acqua bollente. Appena vengono a galla (circa 2 minuti) scolali con una schiumarola direttamente nel sugo.
+S|Unisci la mozzarella e il basilico spezzettato finché il formaggio inizia a filare.
+S|Facoltativo: trasferisci in una pirofila e gratina 5 minuti finché sobbolle e si colora.
+
+R|minestrone|Minestrone
+S|Sciogli i dadi in {1000 ml} di acqua calda. Taglia a dadini cipolla, carota e sedano; taglia patata e zucchina a cubetti di 1 cm e i fagiolini a pezzi di 2 cm.
+S|Scalda l'olio in una pentola capiente a fuoco medio-basso e cuoci cipolla, carota e sedano per 8 minuti finché sono morbidi.
+S|Aggiungi patate, zucchine, fagiolini e polpa di pomodoro, mescola per 2 minuti, poi versa il brodo.
+S|Porta a bollore, abbassa la fiamma e cuoci semicoperto per 25 minuti finché tutte le verdure sono tenere.
+S|Aggiungi i cannellini scolati negli ultimi 5 minuti. Regola di sale e pepe.
+S|Servi con un filo d'olio a crudo. Il giorno dopo è ancora più buono.
+
+R|ribollita|Ribollita
+S|Sciogli il dado in {900 ml} di acqua calda. Trita cipolla, carota e sedano; affetta l'aglio. Stacca le foglie di cavolo nero dalle coste e tagliale a strisce.
+S|Scalda metà dell'olio in una pentola capiente a fuoco medio-basso e cuoci cipolla, carota, sedano e aglio per 8 minuti finché sono morbidi.
+S|Aggiungi cavolo nero e pomodori e mescola finché le foglie appassiscono, circa 3 minuti.
+S|Frulla metà dei fagioli con un po' di brodo fino a renderli cremosi. Aggiungi in pentola la crema, i fagioli interi e il brodo.
+S|Cuoci a fuoco dolce per 30 minuti, mescolando ogni tanto, finché è densa e il cavolo è molto tenero.
+S|Spezzetta il pane raffermo, alternalo nelle ciotole con la zuppa e lascia riposare 5 minuti perché si inzuppi. Completa con l'olio rimasto e pepe nero.
+
+R|pappa_pomodoro|Pappa al pomodoro
+S|Sciogli il dado in {400 ml} di acqua calda. Affetta l'aglio. Spezzetta il pane raffermo (togli le croste troppo dure).
+S|Scalda due terzi dell'olio in una pentola a fuoco basso e cuoci l'aglio 2 minuti senza farlo scurire.
+S|Aggiungi la passata, il brodo e metà delle foglie di basilico. Porta a bollore leggero e cuoci 10 minuti.
+S|Aggiungi il pane e cuoci altri 10 minuti, mescolando e schiacciando con una frusta finché si disfa in una pappa densa.
+S|Spegni, copri e lascia riposare 10 minuti. Servi tiepida o a temperatura ambiente con il basilico rimasto e olio a crudo.
+
+R|dal|Dal di lenticchie rosse con riso
+S|Sciacqua le lenticchie in un colino finché l'acqua è limpida. Trita finemente cipolla, aglio e zenzero.
+S|Prepara il riso: cuoci il basmati in abbondante acqua bollente salata per 10–12 minuti, poi scolalo.
+S|Scalda l'olio in una pentola a fuoco medio e cuoci la cipolla 5 minuti, poi aggiungi aglio, zenzero e curry per 1 minuto finché profumano.
+S|Aggiungi lenticchie, pomodori, latte di cocco e {500 ml} d'acqua. Porta a bollore, poi cuoci a fuoco dolce per 20 minuti, mescolando spesso, finché le lenticchie si disfano in una crema densa.
+S|Unisci gli spinaci finché appassiscono e regola di sale. Aggiungi un goccio d'acqua se è troppo denso.
+S|Servi sul riso.
+
+R|chickpea_curry|Curry di ceci e spinaci
+S|Trita finemente cipolla, aglio e zenzero. Metti a cuocere il basmati in acqua bollente salata (10–12 minuti).
+S|Scalda l'olio in un tegame a fuoco medio e cuoci la cipolla 6 minuti finché è dorata ai bordi.
+S|Aggiungi aglio, zenzero e curry e mescola per 1 minuto, senza far bruciare le spezie.
+S|Aggiungi i ceci scolati e il latte di cocco, porta a bollore leggero e cuoci 15 minuti finché si addensa. Schiaccia qualche cece per renderlo più denso.
+S|Unisci gli spinaci finché appassiscono, regola di sale e servi con il riso.
+
+R|chicken_curry|Curry di pollo con peperoni
+S|Taglia il pollo a bocconcini e salalo. Affetta il peperone; trita cipolla, aglio e zenzero.
+S|Metti a cuocere il basmati in acqua bollente salata (10–12 minuti).
+S|Scalda l'olio in un tegame a fuoco alto e rosola il pollo per 5 minuti girandolo, poi mettilo da parte su un piatto.
+S|Abbassa a fuoco medio, aggiungi cipolla e peperone e cuoci 5 minuti. Aggiungi aglio, zenzero e curry per 1 minuto.
+S|Rimetti il pollo, aggiungi il latte di cocco e {100 ml} d'acqua e cuoci a fuoco dolce per 15–20 minuti finché il pollo è cotto e la salsa vela il cucchiaio.
+S|Regola di sale e servi con il riso.
+
+R|lemon_chicken|Pollo al limone e rosmarino con patate
+S|Scalda il forno a 200°C (ventilato 180°C). Taglia le patate a pezzi di 3 cm; lascia gli spicchi d'aglio interi e leggermente schiacciati.
+S|Grattugia la scorza e spremi il limone. In una teglia ampia mescola pollo e patate con olio, scorza e succo di limone, aglio, rosmarino e sale.
+S|Distribuisci tutto in un solo strato, il pollo con la pelle (o il lato liscio) verso l'alto, così arrostisce invece di cuocere al vapore.
+S|Cuoci 20 minuti, gira le patate, poi altri 20 minuti finché il pollo è dorato e i succhi sono trasparenti.
+S|Irrora con il fondo di cottura prima di servire.
+
+R|chicken_stirfry|Spaghetti di riso con pollo e verdure
+S|Ammolla gli spaghetti di riso in acqua calda come da confezione, poi scolali. Taglia il pollo a listarelle sottili; dividi i broccoli in cimette piccole, il peperone a strisce e la carota a bastoncini. Grattugia zenzero e aglio.
+S|Scalda metà dell'olio in un wok o una padella larga a fuoco alto finché è ben caldo. Salta il pollo per 4 minuti finché è cotto, poi mettilo da parte.
+S|Aggiungi l'olio rimasto e le verdure con 2 cucchiai d'acqua. Salta per 4 minuti finché sono brillanti e appena tenere.
+S|Aggiungi aglio e zenzero per 30 secondi, poi rimetti il pollo con gli spaghetti di riso e la salsa di soia.
+S|Salta per 2 minuti finché tutto è caldo e ben condito. Servi subito.
+
+R|tofu_stirfry|Tofu e broccoli saltati con riso
+S|Cuoci il basmati in acqua bollente salata per 10–12 minuti e scolalo.
+S|Scola il tofu, pressalo tra fogli di carta da cucina per togliere l'acqua e taglialo a cubetti di 2 cm. Dividi i broccoli in cimette e il peperone a strisce; grattugia aglio e zenzero.
+S|Scalda l'olio in una padella larga a fuoco medio-alto. Rosola il tofu per 8 minuti, girandolo solo ogni paio di minuti, finché è dorato su più lati.
+S|Aggiungi broccoli, peperone e 3 cucchiai d'acqua e salta per 5 minuti finché sono appena teneri.
+S|Aggiungi aglio e zenzero per 30 secondi, poi la salsa di soia; salta finché è lucido. Servi sul riso.
+
+R|chicken_wraps|Piadine Caesar con pollo
+S|Se il petto di pollo è spesso, taglialo a metà orizzontalmente perché cuocia in modo uniforme. Ungilo con l'olio e un pizzico di sale.
+S|Cuocilo su una piastra o padella calda a fuoco medio-alto per 4–5 minuti per lato finché è cotto. Fallo riposare 3 minuti, poi affettalo.
+S|Mescola yogurt, succo di limone e parmigiano grattugiato fine con un pizzico di pepe per una salsa tipo Caesar.
+S|Taglia la lattuga a strisce. Scalda le piadine 20 secondi in padella senza olio.
+S|Spalma la salsa su ogni piadina, aggiungi lattuga e pollo e arrotola stretto. Se è un pranzo da portare, tieni la salsa a parte fino al momento di mangiare.
+
+R|fajitas|Fajitas di pollo
+S|Taglia pollo, peperoni e cipolla rossa a listarelle sottili.
+S|Mescolali in una ciotola con paprika, cumino, olio e un bel pizzico di sale.
+S|Scalda molto bene una padella larga o una piastra a fuoco alto. Aggiungi tutto in un solo strato (in due volte se la padella è piena).
+S|Cuoci 8–10 minuti, mescolando solo ogni tanto, finché il pollo è cotto e le verdure sono abbrustolite ai bordi.
+S|Scalda le tortillas in padella senza olio, farciscile con pollo e verdure e completa con lo yogurt.
+
+R|bean_tacos|Tortillas con fagioli neri e mais
+S|Trita finemente la cipolla rossa. Taglia i pomodorini in quattro. Scola e sciacqua fagioli e mais.
+S|Prepara la salsa: mescola pomodorini, mais, metà della cipolla, metà del succo di limone e un pizzico di sale.
+S|Scalda l'olio in padella a fuoco medio, aggiungi il resto della cipolla e il cumino per 1 minuto, poi i fagioli con 3 cucchiai d'acqua. Cuoci 5 minuti schiacciandoli grossolanamente con una forchetta.
+S|Schiaccia l'avocado con il succo di limone rimasto e un pizzico di sale.
+S|Scalda le tortillas, spalma i fagioli, poi aggiungi salsa e avocado. Chiudi e mangia.
+
+R|salmon_quinoa|Salmone con verdure al forno e quinoa
+S|Scalda il forno a 200°C. Sciacqua la quinoa in un colino (toglie l'amaro).
+S|Taglia le zucchine a mezzelune e mescolale con i pomodorini, due terzi dell'olio e il sale su una teglia. Cuoci 15 minuti.
+S|Intanto cuoci la quinoa in {300 ml} d'acqua bollente salata, coperta, a fuoco basso per 12–15 minuti finché l'acqua è assorbita. Lasciala riposare coperta 5 minuti, poi sgranala.
+S|Sposta le verdure, aggiungi il salmone, spennellalo con l'olio rimasto, sala e coprilo con fette di limone. Cuoci 10–12 minuti finché si sfalda facilmente.
+S|Servi il salmone sulla quinoa con le verdure e il loro sughetto.
+
+R|baked_cod|Merluzzo al forno con patate e olive
+S|Scalda il forno a 200°C. Taglia le patate a fette di 3–4 mm.
+S|Condisci le patate con due terzi dell'olio e il sale, stendile in una pirofila e cuoci 20 minuti finché iniziano a colorarsi.
+S|Asciuga il merluzzo e salalo poco (olive e capperi sono salati). Taglia a metà i pomodorini; sciacqua i capperi.
+S|Adagia il merluzzo sulle patate, distribuisci intorno pomodorini, olive e capperi e irrora con l'olio rimasto.
+S|Inforna 12–15 minuti finché il pesce è opaco e si sfalda. Completa con prezzemolo tritato.
+
+R|tuna_spaghetti|Spaghetti al tonno e pomodoro
+S|Porta a bollore una pentola capiente d'acqua. Affetta l'aglio; sciacqua i capperi; trita il prezzemolo; scola il tonno.
+S|Scalda l'olio in una padella larga a fuoco basso e cuoci l'aglio 1–2 minuti finché profuma.
+S|Aggiungi la polpa di pomodoro e i capperi e cuoci 10 minuti finché si addensa.
+S|Sala l'acqua e cuoci gli spaghetti al dente. Tieni da parte un po' d'acqua di cottura.
+S|Unisci il tonno al sugo solo nell'ultimo minuto, per scaldarlo: se cuoce troppo diventa asciutto.
+S|Salta gli spaghetti nel sugo con un po' d'acqua di cottura e il prezzemolo.
+
+R|prawn_linguine|Spaghetti con gamberi e zucchine
+S|Scongela i gamberi in acqua fredda per 10 minuti, poi scolali e asciugali. Porta a bollore una pentola capiente d'acqua.
+S|Taglia le zucchine a cubetti, affetta l'aglio, taglia a metà i pomodorini e trita il prezzemolo.
+S|Sala l'acqua e metti a cuocere gli spaghetti.
+S|Intanto scalda l'olio in una padella larga a fuoco medio-alto e rosola le zucchine per 5 minuti finché sono dorate. Aggiungi aglio e peperoncino per 1 minuto.
+S|Aggiungi pomodorini e gamberi e cuoci 2–3 minuti finché i gamberi diventano rosa, non di più o diventano gommosi.
+S|Scola la pasta 1 minuto prima e finisci la cottura in padella con un mestolo d'acqua di cottura, saltando finché è lucida. Aggiungi il prezzemolo.
+
+R|tuna_bean_salad|Insalata di tonno e cannellini
+S|Affetta la cipolla rossa molto sottile e mettila in acqua fredda per 10 minuti per renderla più delicata, poi scolala.
+S|Scola e sciacqua i cannellini. Taglia a metà i pomodorini. Scola il tonno e spezzettalo.
+S|Sbatti olio e aceto con un pizzico di sale e pepe.
+S|Mescola fagioli, pomodorini, cipolla e rucola con il condimento, poi aggiungi il tonno delicatamente. Se è un pranzo da portare, aggiungi la rucola al momento.
+
+R|caprese|Caprese con pane
+S|Togli la mozzarella dal frigo 20 minuti prima, così non è fredda. Scolala e asciugala.
+S|Affetta pomodori e mozzarella a circa 1 cm.
+S|Disponili alternati su un piatto con foglie di basilico in mezzo.
+S|Condisci con sale e un generoso filo d'olio appena prima di servire. Accompagna con il pane.
+
+R|greek_salad|Insalata greca
+S|Taglia il cetriolo a mezzelune spesse e i pomodori a spicchi.
+S|Affetta la cipolla rossa ad anelli sottili.
+S|Metti verdure e olive in una ciotola con un pizzico di sale e mescola.
+S|Adagia sopra la feta intera o a pezzi grandi, cospargi di origano e versa l'olio. Servi con pane per fare la scarpetta.
+
+R|couscous_salad|Insalata di cous cous e ceci
+S|Metti il cous cous in una ciotola con un pizzico di sale e 1 cucchiaio d'olio. Versa {180 ml} d'acqua bollente, copri con un piatto e lascia 5 minuti.
+S|Sgrana il cous cous con una forchetta e lascialo intiepidire qualche minuto.
+S|Taglia a cubetti il cetriolo, in quattro i pomodorini, trita il prezzemolo, scola e sciacqua i ceci.
+S|Mescola tutto con il succo di limone e l'olio rimasto. Regola di sale. Si conserva 2 giorni in frigo.
+
+R|farro_salad|Farro con verdure al forno
+S|Sciacqua il farro e lessalo in acqua salata per 25–30 minuti finché è tenero ma consistente. Scolalo e allargalo per farlo raffreddare.
+S|Intanto scalda il forno a 200°C. Taglia melanzana, peperone e zucchina a cubetti di 2 cm.
+S|Condisci le verdure con quasi tutto l'olio e un pizzico di sale e cuoci 25 minuti, mescolando a metà, finché sono morbide e colorite.
+S|Unisci farro, verdure, olive, aceto balsamico e l'olio rimasto. Aggiungi la rucola al momento di servire.
+
+R|quinoa_bowl|Bowl di quinoa, patate dolci e fagioli neri
+S|Scalda il forno a 200°C. Sbuccia la patata dolce e tagliala a cubetti di 2 cm.
+S|Condiscila con metà dell'olio, il cumino e un pizzico di sale e cuoci 25 minuti, girando una volta, finché è morbida e caramellata.
+S|Sciacqua la quinoa e cuocila in {300 ml} d'acqua salata, coperta, a fuoco basso per 12–15 minuti. Lasciala riposare 5 minuti e sgranala.
+S|Scalda i fagioli scolati in un pentolino con un pizzico di sale.
+S|Componi le bowl: spinaci, quinoa, patata dolce, fagioli e avocado a fette. Condisci con succo di limone e l'olio rimasto.
+
+R|frittata|Frittata di zucchine con insalata
+S|Taglia le zucchine a rondelle sottili e la cipolla a mezzelune sottili.
+S|Scalda l'olio in una padella antiaderente da 24 cm adatta al forno, a fuoco medio, e cuoci cipolla e zucchine con un pizzico di sale per 8 minuti finché sono morbide e leggermente dorate.
+S|Sbatti le uova con il parmigiano grattugiato, un pizzico di sale e pepe.
+S|Versa le uova sulle verdure, abbassa la fiamma e cuoci senza mescolare per 8–10 minuti finché i bordi sono rappresi e il centro è ancora leggermente morbido. Intanto accendi il grill.
+S|Metti la padella sotto il grill per 2–3 minuti finché è gonfia e dorata (oppure girala con un piatto).
+S|Lascia riposare 5 minuti, taglia a spicchi e servi con lattuga condita. Ottima anche fredda.
+
+R|pasta_forno|Pasta al forno con spinaci e ricotta
+S|Scalda il forno a 200°C. Scongela gli spinaci (microonde o padella per 5 minuti), poi strizzali bene.
+S|Cuoci le penne in acqua bollente salata per 3 minuti in meno del tempo indicato, poi scolale.
+S|In una ciotola capiente mescola la ricotta con gli spinaci, metà della passata, un pizzico di sale e pepe. Unisci la pasta.
+S|Stendi un po' di passata in una pirofila, aggiungi la pasta e versa sopra il resto della passata.
+S|Cospargi con mozzarella spezzettata e parmigiano grattugiato. Inforna 20 minuti finché sobbolle ed è dorata.
+
+R|parmigiana|Parmigiana di melanzane
+S|Scalda il forno a 200°C. Taglia le melanzane per il lungo a fette di circa 5 mm, salale e lasciale 20 minuti, poi asciugale.
+S|Spennella le fette d'olio su entrambi i lati e cuocile su teglie foderate per 20 minuti, girandole una volta, finché sono morbide e dorate.
+S|Condisci la passata con un pizzico di sale e qualche foglia di basilico spezzettata. Affetta la mozzarella e lasciala scolare.
+S|Abbassa il forno a 190°C. In una pirofila alterna passata, melanzane, mozzarella e parmigiano; ripeti fino a finire gli ingredienti, terminando con passata e parmigiano.
+S|Inforna per 30 minuti finché sobbolle ai bordi.
+S|Lascia riposare almeno 10 minuti prima di tagliarla: è ancora più buona tiepida.
+
+R|polenta_funghi|Polenta morbida con funghi
+S|Sciogli il dado in {650 ml} d'acqua in una pentola e porta a bollore.
+S|Pulisci e affetta i funghi; affetta l'aglio; trita il prezzemolo.
+S|Scalda l'olio in una padella larga a fuoco alto e rosola i funghi per 6–8 minuti finché l'acqua evapora e diventano dorati. Aggiungi l'aglio nell'ultimo minuto, poi sale e prezzemolo.
+S|Versa la polenta a pioggia nel brodo bollente, mescolando con la frusta per evitare grumi. Abbassa la fiamma e cuoci come da confezione (di solito 5–8 minuti), mescolando.
+S|A fuoco spento unisci burro e parmigiano finché è cremosa. Aggiungi un po' d'acqua calda se è troppo soda.
+S|Versa la polenta nelle ciotole e completa con i funghi.
+
+R|polenta_sausage|Polenta con ragù di salsiccia
+S|Togli il budello alla salsiccia e sbriciola la carne. Trita finemente la cipolla.
+S|Scalda l'olio in un tegame a fuoco medio e cuoci la cipolla 4 minuti, poi aggiungi la salsiccia e rosolala 5 minuti sgranandola.
+S|Aggiungi la passata e {50 ml} d'acqua e cuoci a fuoco basso per 20 minuti finché si addensa.
+S|Intanto porta a bollore {650 ml} d'acqua salata, versa la polenta a pioggia mescolando con la frusta e cuoci come da confezione, mescolando.
+S|Servi la polenta con il ragù di salsiccia e parmigiano grattugiato.
+
+R|pork_apples|Lonza di maiale con mele e patate
+S|Scalda il forno a 200°C. Taglia le patate a pezzi di 3 cm, condiscile con metà dell'olio, sale e rosmarino e cuoci 15 minuti.
+S|Taglia la lonza a fette di 2 cm e condiscila con sale e pepe. Togli il torsolo alle mele e tagliale a spicchi; affetta la cipolla.
+S|Scalda l'olio rimasto in padella a fuoco alto e rosola la lonza 2 minuti per lato finché è dorata.
+S|Aggiungi lonza, mele e cipolla nella teglia con le patate e cuoci 15–20 minuti finché la lonza è cotta (leggermente rosata dentro va bene) e le mele sono morbide.
+S|Lascia riposare la carne 5 minuti prima di servire.
+
+R|spezzatino|Spezzatino di manzo con patate
+S|Sciogli il dado in {500 ml} di acqua calda. Taglia la carne a cubi di 3–4 cm, asciugala e infarinala con un pizzico di sale.
+S|Scalda l'olio in una pentola dal fondo spesso a fuoco alto e rosola la carne in due volte, 4–5 minuti per volta, finché è ben colorita. Mettila da parte.
+S|Abbassa a fuoco medio, aggiungi cipolla tritata e carote a rondelle e cuoci 5 minuti, staccando il fondo dalla pentola.
+S|Rimetti la carne, aggiungi pomodoro, rosmarino e brodo. Porta a bollore leggero, copri e cuoci a fuoco basso per 60 minuti, mescolando ogni tanto.
+S|Aggiungi le patate a pezzi di 3 cm e un po' d'acqua se serve; cuoci altri 25 minuti scoperto, finché le patate sono tenere e il sugo è denso.
+S|Regola di sale e pepe. Togli il rametto di rosmarino prima di servire.
+
+R|polpette|Polpette al sugo
+S|Ammolla una fetta di pane (senza crosta) in acqua per 2 minuti, poi strizzala.
+S|In una ciotola impasta con le mani macinato, uovo, pane ammollato, pangrattato, parmigiano grattugiato, prezzemolo tritato e un pizzico di sale finché è omogeneo, senza lavorarlo troppo.
+S|Con le mani bagnate forma polpette grandi come una noce.
+S|In una padella larga scalda l'olio con l'aglio schiacciato per 1 minuto, aggiungi la passata, {100 ml} d'acqua e un pizzico di sale e porta a bollore leggero.
+S|Adagia le polpette nel sugo, copri e cuoci 20–25 minuti, girandole delicatamente a metà. Non mescolare con forza o si rompono.
+S|Servi con il resto del pane per fare la scarpetta.
+
+R|scaloppine|Scaloppine di tacchino al limone con fagiolini
+S|Spunta i fagiolini e lessali in acqua salata per 6–7 minuti finché sono teneri; scolali.
+S|Se le fette di tacchino sono spesse, battile tra due fogli di carta forno con un mattarello. Salale, poi infarinale su entrambi i lati scuotendo l'eccesso.
+S|Scalda l'olio e metà del burro in una padella larga a fuoco medio-alto finché schiuma. Cuoci il tacchino 2 minuti per lato finché è dorato; mettilo da parte su un piatto caldo.
+S|Abbassa la fiamma, aggiungi il succo di limone, il burro rimasto e 3 cucchiai d'acqua. Mescola staccando il fondo per 1 minuto finché diventa una salsa lucida.
+S|Rimetti il tacchino per 30 secondi per insaporirlo, poi servi con i fagiolini.
+
+R|chicken_soup|Zuppa di pollo e verdure
+S|Sciogli i dadi in {1000 ml} di acqua calda. Taglia a dadini cipolla, carota e sedano; taglia le patate a cubetti di 1,5 cm e il pollo a bocconcini.
+S|Scalda l'olio in una pentola a fuoco medio-basso e cuoci cipolla, carota e sedano per 6 minuti finché sono morbidi.
+S|Aggiungi il pollo e mescola per 2 minuti finché diventa bianco all'esterno.
+S|Aggiungi patate e brodo, porta a bollore, poi cuoci semicoperto per 25–30 minuti finché le patate sono tenere.
+S|Regola di sale e pepe e completa con prezzemolo tritato.
+
+R|lentil_soup|Zuppa di lenticchie con crostini
+S|Sciogli il dado in {700 ml} di acqua calda. Trita finemente cipolla, carota, sedano, aglio e rosmarino.
+S|Scalda l'olio in una pentola a fuoco medio-basso e cuoci il trito di verdure per 8 minuti finché è morbido.
+S|Aggiungi le lenticchie scolate e il pomodoro e mescola per 2 minuti, poi versa il brodo.
+S|Cuoci a fuoco dolce per 20 minuti. Per una zuppa più cremosa frullane un mestolo e rimettilo in pentola.
+S|Tosta il pane, strofinalo con uno spicchio d'aglio se ti piace e servi la zuppa sopra o accanto, con un filo d'olio a crudo.
+
+R|pumpkin_soup|Vellutata di zucca con crostini
+S|Sciogli i dadi in {900 ml} di acqua calda. Sbuccia la zucca ed elimina i semi; taglia zucca e patata a cubetti di 2 cm; trita la cipolla.
+S|Scalda metà dell'olio in una pentola a fuoco medio-basso e cuoci la cipolla 5 minuti finché è morbida.
+S|Aggiungi zucca e patata, mescola per 2 minuti, poi aggiungi il brodo. Cuoci 20 minuti finché tutto è molto morbido.
+S|Intanto taglia il pane a cubetti, condiscilo con l'olio rimasto e tostalo in padella a fuoco medio per 5 minuti finché è croccante.
+S|Frulla la zuppa fino a renderla liscia (attenzione, è bollente). Aggiungi acqua se è troppo densa e regola di sale e pepe.
+S|Servi con i crostini e un filo d'olio.
+
+R|shakshuka|Shakshuka
+S|Taglia cipolla e peperone a listarelle sottili; affetta l'aglio.
+S|Scalda l'olio in una padella larga con coperchio a fuoco medio. Cuoci cipolla e peperone per 8 minuti finché sono morbidi.
+S|Aggiungi aglio, cumino e paprika e mescola per 1 minuto finché profumano.
+S|Aggiungi il pomodoro e un pizzico di sale e cuoci 10 minuti finché è abbastanza denso da lasciare una scia con il cucchiaio.
+S|Fai 4 incavi con un cucchiaio e rompi un uovo in ciascuno. Copri e cuoci a fuoco basso per 6–8 minuti finché l'albume è rappreso ma il tuorlo ancora morbido.
+S|Cospargi di prezzemolo e servi nella padella con il pane.
+
+R|stuffed_peppers|Peperoni ripieni di carne e riso
+S|Scalda il forno a 190°C. Precuoci il riso in acqua salata per 8 minuti e scolalo.
+S|Taglia i peperoni a metà per il lungo ed elimina semi e filamenti bianchi.
+S|Scalda l'olio in padella a fuoco medio, cuoci la cipolla tritata 4 minuti, poi rosola il macinato per 5 minuti. Regola di sale.
+S|A fuoco spento unisci il riso e metà della passata.
+S|Riempi le metà di peperone, mettile in una pirofila, versa sopra la passata rimasta e aggiungi {100 ml} d'acqua sul fondo.
+S|Copri con alluminio e inforna 25 minuti, poi scopri, cospargi di parmigiano e cuoci altri 10 minuti finché i peperoni sono morbidi.
+
+R|pasta_broccoli|Pasta con broccoli, aglio e peperoncino
+S|Porta a bollore una pentola capiente d'acqua salata. Dividi i broccoli in cimette piccole; sbuccia il gambo e affettalo sottile. Affetta l'aglio.
+S|Tosta il pangrattato in padella senza olio a fuoco medio per 3 minuti, mescolando, finché è dorato. Mettilo da parte.
+S|Butta broccoli e pasta insieme nell'acqua bollente e cuoci per il tempo indicato sulla pasta.
+S|Intanto scalda l'olio in una padella larga a fuoco basso con aglio e peperoncino per 2 minuti.
+S|Scola pasta e broccoli (tieni una tazza d'acqua) direttamente nella padella. Salta a fuoco medio per 2 minuti con un po' d'acqua, schiacciando parte dei broccoli per creare una crema.
+S|Servi con il pangrattato tostato sopra.
+
+R|roast_cauliflower|Cavolfiore e ceci speziati al forno
+S|Scalda il forno a 210°C. Dividi il cavolfiore in cimette; scola, sciacqua e asciuga bene i ceci (asciutti diventano più croccanti).
+S|Condisci cavolfiore e ceci con olio, cumino, paprika e un bel pizzico di sale. Stendili su una teglia grande in un solo strato.
+S|Cuoci 25 minuti, mescolando a metà, finché il cavolfiore è abbrustolito ai bordi.
+S|Intanto metti il cous cous in una ciotola con un pizzico di sale, versa {150 ml} d'acqua bollente, copri per 5 minuti e sgrana con una forchetta.
+S|Mescola lo yogurt con metà del succo di limone e un pizzico di sale.
+S|Servi cavolfiore e ceci sul cous cous con lo yogurt e il resto del limone spremuto sopra.
+
+R|aubergine_tagine|Stufato di melanzane e ceci con cous cous
+S|Taglia la melanzana a cubetti di 2 cm e trita la cipolla.
+S|Scalda l'olio in una padella larga a fuoco medio-alto e rosola la melanzana per 8 minuti, mescolando, finché è dorata su tutti i lati. Aggiungi la cipolla negli ultimi 4 minuti.
+S|Aggiungi cumino e cannella e mescola per 30 secondi.
+S|Aggiungi pomodoro, ceci scolati, {200 ml} d'acqua e un pizzico di sale. Cuoci 20 minuti finché è denso e la melanzana è morbidissima.
+S|Intanto versa {180 ml} d'acqua bollente salata sul cous cous, copri 5 minuti e sgrana.
+S|Servi lo stufato sul cous cous.
+
+R|salmon_rice_bowl|Bowl di riso con salmone miele e soia
+S|Cuoci il basmati in acqua bollente salata per 10–12 minuti e scolalo.
+S|Dividi i broccoli in cimette e cuocili al vapore o lessali per 4 minuti finché sono verde brillante. Affetta il cetriolo.
+S|Mescola in una tazza salsa di soia, miele e zenzero grattugiato.
+S|Scalda una padella antiaderente a fuoco medio-alto e cuoci il salmone dal lato della pelle per 4 minuti, poi giralo e cuoci 2 minuti.
+S|Versa la salsa nella padella e lasciala sobbollire 1 minuto, irrorando il salmone finché è glassato.
+S|Servi il salmone sul riso con broccoli, cetriolo e il sughetto rimasto in padella.
+
+R|salmon_pasta|Pasta cremosa con salmone e spinaci
+S|Porta a bollore una pentola capiente d'acqua salata e cuoci le penne.
+S|Intanto cuoci il salmone in una padella antiaderente a fuoco medio per 3–4 minuti per lato. Togli la pelle e sbriciolalo a pezzi grossi.
+S|Nella stessa padella scalda la panna con la scorza di limone grattugiata a fuoco basso per 2 minuti.
+S|Aggiungi gli spinaci e mescola finché appassiscono, circa 1 minuto.
+S|Scola la pasta (tieni un po' d'acqua) e saltala nella salsa con il salmone e qualche goccia di limone, allungando con acqua di cottura se serve. Completa con pepe nero.
+
+R|stroganoff|Stroganoff di funghi con riso
+S|Cuoci il basmati in acqua bollente salata per 10–12 minuti e scolalo.
+S|Affetta la cipolla sottile e i funghi spessi.
+S|Sciogli il burro in una padella larga a fuoco medio e cuoci la cipolla 5 minuti finché è morbida.
+S|Alza la fiamma, aggiungi funghi e paprika e cuoci 8 minuti, mescolando, finché il liquido è evaporato e sono rosolati.
+S|Abbassa la fiamma, unisci la panna e cuoci 2–3 minuti finché si addensa leggermente. Regola di sale e pepe.
+S|Cospargi di prezzemolo e servi sul riso.
+
+R|peanut_noodles|Spaghetti di riso al burro di arachidi con tofu
+S|Ammolla o lessa gli spaghetti di riso come da confezione, sciacquali sotto l'acqua fredda e scolali.
+S|Asciuga il tofu pressandolo e taglialo a cubetti. Rosolalo nell'olio a fuoco medio-alto per 8 minuti, girandolo, finché è croccante.
+S|Sbatti burro di arachidi, salsa di soia, succo di limone e aglio grattugiato con 3–4 cucchiai d'acqua tiepida fino a ottenere una salsa liscia e fluida.
+S|Taglia carota e cetriolo a fiammiferi sottili.
+S|Condisci gli spaghetti con la salsa, poi aggiungi verdure e tofu. Buoni caldi o freddi.
+
+R|farro_chicken|Insalata di farro, pollo e rucola
+S|Sciacqua il farro e lessalo in acqua salata per 25 minuti finché è tenero; scolalo e lascialo raffreddare.
+S|Ungi il pollo con un po' d'olio e salalo. Cuocilo su piastra o padella calda per 4–5 minuti per lato finché è cotto. Fallo riposare 3 minuti e affettalo.
+S|Taglia a metà i pomodorini. Sbatti l'olio rimasto con il succo di limone e un pizzico di sale.
+S|Mescola farro, pomodorini e condimento; aggiungi sopra pollo, rucola e scaglie di parmigiano. Se lo porti al lavoro, aggiungi la rucola all'ultimo.
+
+R|piadina|Piadine con prosciutto, mozzarella e rucola
+S|Affetta sottilmente mozzarella e pomodoro e asciuga la mozzarella.
+S|Scalda una piadina in padella senza olio a fuoco medio per 1 minuto.
+S|Copri metà con prosciutto e mozzarella, chiudila a metà e cuoci 1–2 minuti per lato finché il formaggio si scioglie.
+S|Aprila, aggiungi pomodoro e rucola, richiudila e tagliala a metà. Ripeti con le altre.
+
+R|pasta_fagioli|Pasta e fagioli
+S|Sciogli il dado in {900 ml} di acqua calda. Trita finemente cipolla, sedano, carota e rosmarino.
+S|Scalda l'olio in una pentola a fuoco medio-basso e cuoci il trito di verdure per 8 minuti finché è morbido.
+S|Aggiungi i fagioli scolati e la passata e mescola per 2 minuti. Versa {800 ml} di brodo e cuoci 10 minuti.
+S|Schiaccia circa un terzo dei fagioli contro il bordo della pentola (o frullane un mestolo) per renderla cremosa.
+S|Aggiungi la pasta e cuocila nella zuppa per il tempo indicato, mescolando spesso; aggiungi il brodo rimasto se si addensa troppo.
+S|Lascia riposare 5 minuti e servi con olio a crudo e pepe nero.
+
+R|fried_rice|Riso saltato con uova e piselli
+S|Cuoci il basmati in acqua bollente salata per 10 minuti, scolalo e allargalo su un piatto perché si raffreddi e asciughi (o usa riso del giorno prima: si salta meglio).
+S|Taglia a dadini cipolla e carota; grattugia l'aglio. Sbatti le uova.
+S|Scalda l'olio in un wok o una padella larga a fuoco alto. Salta cipolla e carota per 3 minuti, poi piselli e aglio per 2 minuti.
+S|Sposta tutto da un lato, versa le uova nello spazio libero e strapazzale per 1 minuto finché sono appena rapprese.
+S|Aggiungi riso e salsa di soia e salta per 3 minuti finché tutto è caldo e il riso inizia a diventare croccante.
+
+R|spinach_chickpea_stew|Stufato di spinaci e ceci con riso
+S|Cuoci il basmati in acqua bollente salata per 10–12 minuti e scolalo.
+S|Affetta l'aglio. Scalda l'olio in un tegame a fuoco medio-basso e cuoci l'aglio con cumino e paprika per 1 minuto: tieni la fiamma bassa perché la paprika non bruci.
+S|Aggiungi pomodoro, ceci scolati e spinaci surgelati con un pizzico di sale.
+S|Cuoci a fuoco dolce per 15 minuti, mescolando, finché gli spinaci sono scongelati e lo stufato è denso. Schiaccia qualche cece per addensarlo.
+S|Regola di sale e servi con il riso.
+
+R|leek_potato_soup|Vellutata di porri e patate
+S|Sciogli i dadi in {900 ml} di acqua calda. Pulisci i porri, affettali e sciacquali bene in uno scolapasta per togliere la terra. Trita la cipolla; sbuccia le patate e tagliale a cubetti.
+S|Sciogli il burro in una pentola a fuoco medio-basso e cuoci porri e cipolla coperti per 8 minuti finché sono molto morbidi ma non coloriti.
+S|Aggiungi patate e brodo, porta a bollore e cuoci 20 minuti finché le patate si sfaldano.
+S|Frulla fino a renderla liscia, unisci la panna e riscalda dolcemente senza far bollire.
+S|Regola di sale e pepe e aggiungi acqua calda se è troppo densa.
+
+R|sausage_lentils|Salsiccia e lenticchie
+S|Buca le salsicce qualche volta con una forchetta. Trita finemente cipolla e carota.
+S|Scalda l'olio in un tegame a fuoco medio e rosola le salsicce per 6–8 minuti, girandole, finché sono colorite su tutti i lati. Mettile da parte.
+S|Nello stesso tegame cuoci cipolla e carota per 5 minuti nel grasso delle salsicce.
+S|Aggiungi lenticchie scolate, pomodoro, rosmarino e {150 ml} d'acqua. Mescola e porta a bollore leggero.
+S|Rimetti le salsicce, copri e cuoci a fuoco basso per 20 minuti finché le salsicce sono cotte e le lenticchie dense.
+
+R|smoothie_bowl|Smoothie bowl banana, frutti di bosco e arachidi
+S|Affetta le banane (con banane congelate la bowl viene più densa e fresca).
+S|Frulla banane, metà dei frutti di bosco e la bevanda di soia fino a ottenere un composto denso e liscio. Aggiungi la bevanda poco alla volta: deve mangiarsi col cucchiaio, non bersi.
+S|Versa in due ciotole e completa con i frutti di bosco rimasti e un cucchiaio di burro di arachidi.
+
+R|rice_cakes|Gallette di riso con avocado e pomodoro
+S|Taglia a metà l'avocado, togli il nocciolo e schiaccia la polpa con succo di limone e sale.
+S|Taglia i pomodorini a rondelle.
+S|Spalma l'avocado sulle gallette appena prima di mangiarle (così restano croccanti) e aggiungi i pomodorini.
+
+R|fruit_yogurt|Macedonia con yogurt
+S|Togli il torsolo alla mela e tagliala a cubetti; affetta la banana.
+S|Mescola la frutta con i frutti di bosco (qualche goccia di limone evita che la mela annerisca se la prepari in anticipo).
+S|Dividi lo yogurt in due ciotole e aggiungi la frutta sopra.
+
+R|traybake|Teglia di verdure e ceci al forno
+S|Scalda il forno a 210°C (ventilato 190°C).
+S|Taglia le patate a pezzi di 2–3 cm, peperoni e zucchine a pezzi simili e la cipolla rossa a spicchi. Scola e asciuga i ceci. Schiaccia leggermente gli spicchi d'aglio.
+S|Mescola tutto su una teglia grande con olio, sale e rosmarino. Distribuisci in un solo strato: usa due teglie se è troppo pieno, altrimenti cuoce al vapore invece di arrostire.
+S|Se il tuo forno è lento metti prima le patate; altrimenti cuoci tutto per 35–40 minuti, girando una volta a metà, finché è dorato e croccante ai bordi.
+
+R|bean_chilli|Chili di fagioli neri con riso
+S|Cuoci il basmati in acqua bollente salata per 10–12 minuti e scolalo.
+S|Trita cipolla e peperone; affetta l'aglio. Scola e sciacqua fagioli e mais.
+S|Scalda l'olio in una pentola a fuoco medio e cuoci cipolla e peperone per 6 minuti. Aggiungi aglio, cumino, paprika e peperoncino per 1 minuto.
+S|Aggiungi fagioli, pomodoro, mais, {100 ml} d'acqua e un pizzico di sale. Cuoci scoperto per 20 minuti, mescolando ogni tanto, finché è denso.
+S|Schiaccia leggermente un po' di fagioli per addensare. Regola di sale e piccante e servi con il riso.
+
+R|sweet_potato_curry|Curry di patate dolci e lenticchie
+S|Sbuccia la patata dolce e tagliala a cubetti di 2 cm. Sciacqua le lenticchie. Trita cipolla, aglio e zenzero.
+S|Metti a cuocere il basmati in acqua bollente salata (10–12 minuti).
+S|Scalda l'olio in una pentola a fuoco medio, cuoci la cipolla 5 minuti, poi aglio, zenzero e curry per 1 minuto.
+S|Aggiungi patata dolce, lenticchie, latte di cocco e {400 ml} d'acqua. Cuoci 20 minuti, mescolando, finché la patata dolce è tenera e le lenticchie si sono sciolte nel sugo.
+S|Unisci gli spinaci finché appassiscono, regola di sale e servi con il riso.
+
+R|veg_curry|Curry di verdure al cocco
+S|Dividi il cavolfiore in cimette piccole, taglia i fagiolini a pezzi di 3 cm e il peperone a strisce. Trita cipolla, aglio e zenzero.
+S|Metti a cuocere il basmati in acqua bollente salata (10–12 minuti).
+S|Scalda l'olio in un tegame a fuoco medio e cuoci la cipolla 5 minuti. Aggiungi aglio, zenzero e curry per 1 minuto.
+S|Aggiungi le verdure, il latte di cocco, {150 ml} d'acqua e un pizzico di sale. Copri e cuoci 12–15 minuti finché le verdure sono tenere ma non sfatte.
+S|Scopri e cuoci 2 minuti per addensare il sugo. Servi con il riso.
+
+R|rice_salad|Insalata di riso
+S|Lessa il basmati in abbondante acqua salata per 10–12 minuti, aggiungendo i piselli surgelati negli ultimi 3 minuti.
+S|Scola e sciacqua sotto l'acqua fredda finché è freddo, poi scola benissimo perché l'insalata non sia acquosa.
+S|Taglia a dadini il peperone, in quattro i pomodorini, a rondelle le olive e scola il mais.
+S|Mescola tutto con olio, succo di limone e un pizzico di sale. Se hai tempo lascia in frigo almeno 30 minuti: fredda è più buona.
+
+R|potato_bean_salad|Insalata di patate e fagiolini
+S|Sbuccia le patate e tagliale a cubetti di 2 cm. Spunta i fagiolini.
+S|Metti le patate in acqua fredda salata, porta a bollore e cuoci 12 minuti finché sono tenere. Aggiungi i fagiolini negli ultimi 6 minuti.
+S|Scola e lascia asciugare il vapore per qualche minuto.
+S|Affetta sottilmente la cipolla rossa, sciacqua i capperi e trita il prezzemolo.
+S|Mentre le patate sono ancora tiepide, condisci tutto con olio, aceto e un pizzico di sale: le patate tiepide assorbono meglio il condimento.
+
+R|tabbouleh|Tabbouleh di quinoa con ceci
+S|Sciacqua la quinoa e cuocila in {300 ml} d'acqua salata, coperta, a fuoco basso per 12–15 minuti. Allargala per farla raffreddare.
+S|Trita finemente il prezzemolo (foglie e gambi sottili): deve essercene tanto.
+S|Taglia a dadini piccoli cetriolo e pomodoro; scola e sciacqua i ceci.
+S|Mescola tutto con succo di limone, olio e sale. Lascia riposare 10 minuti perché i sapori si amalgamino, poi assaggia e aggiungi limone o sale se serve.
+
+R|ratatouille_polenta|Ratatouille con polenta morbida
+S|Taglia melanzana, zucchina e peperone a cubetti di 2 cm e trita la cipolla.
+S|Scalda l'olio in una padella larga a fuoco medio-alto. Rosola la melanzana per 5 minuti, poi aggiungi zucchina, peperone e cipolla e cuoci altri 5 minuti.
+S|Aggiungi il pomodoro e un pizzico di sale, abbassa la fiamma e cuoci 20 minuti finché le verdure sono morbide. Unisci il basilico spezzettato.
+S|Intanto sciogli il dado in {600 ml} d'acqua, porta a bollore e versa la polenta a pioggia mescolando con la frusta. Cuoci come da confezione, mescolando, finché è densa e cremosa.
+S|Servi la ratatouille sopra la polenta.
+
+R|mujaddara|Lenticchie e riso con cipolle croccanti
+S|Affetta le cipolle a mezzelune sottili.
+S|Scalda l'olio in una padella larga a fuoco medio e friggi le cipolle per 20 minuti, mescolando spesso, finché sono ben dorate. Alza la fiamma negli ultimi 2 minuti per renderle croccanti, poi mettile su carta da cucina e salale.
+S|Intanto cuoci il basmati con il cumino in acqua bollente salata per 10–12 minuti e scolalo.
+S|Scalda le lenticchie scolate in una padella con 1 cucchiaio dell'olio delle cipolle e un pizzico di sale.
+S|Mescola riso e lenticchie, metti sopra le cipolle croccanti e servi con rucola e spicchi di limone.
+
+R|tortilla|Tortilla di patate con insalata
+S|Sbuccia le patate e affettale molto sottili (2–3 mm). Affetta sottilmente la cipolla.
+S|Scalda l'olio in una padella antiaderente da 22–24 cm a fuoco medio-basso. Aggiungi patate, cipolla e metà del sale e cuoci dolcemente per 15–20 minuti, girando ogni tanto, finché sono completamente morbide ma non colorite.
+S|Sbatti le uova con il sale rimasto in una ciotola capiente. Scola le patate (tieni l'olio) e uniscile alle uova; lascia riposare 5 minuti.
+S|Pulisci la padella, scalda 1 cucchiaio dell'olio a fuoco medio-basso e versa il composto. Cuoci 5–6 minuti finché i bordi si rapprendono, scuotendo la padella.
+S|Metti un piatto sulla padella, capovolgi la tortilla sul piatto, poi falla scivolare di nuovo in padella e cuoci altri 3 minuti.
+S|Lascia riposare 5 minuti e servi tiepida o a temperatura ambiente con lattuga condita.
+
+R|stuffed_peppers_veg|Peperoni ripieni di riso e lenticchie
+S|Scalda il forno a 190°C. Precuoci il riso in acqua salata per 8 minuti e scolalo.
+S|Taglia i peperoni a metà per il lungo ed elimina semi e filamenti.
+S|Scalda l'olio in padella e cuoci cipolla e aglio tritati per 5 minuti. Aggiungi le lenticchie scolate, metà del pomodoro, l'origano e un pizzico di sale; cuoci 5 minuti.
+S|Unisci il riso, poi riempi le metà di peperone e mettile in una pirofila.
+S|Versa sopra il pomodoro rimasto, aggiungi {100 ml} d'acqua nella pirofila, copri con alluminio e inforna 25 minuti; scopri e cuoci altri 10 minuti finché sono morbidi.
+
+R|cod_tomato|Merluzzo al pomodoro con patate
+S|Sbuccia le patate, tagliale a pezzi e lessale in acqua salata per 15 minuti finché sono tenere. Scolale.
+S|Affetta l'aglio. Scalda l'olio in una padella larga con coperchio a fuoco basso e cuoci l'aglio per 1 minuto.
+S|Aggiungi pomodoro, olive e un pizzico di sale e cuoci 10 minuti finché si addensa un po'.
+S|Sala poco il merluzzo, adagialo nel sugo, copri e cuoci a fuoco basso per 8 minuti finché è opaco e si sfalda facilmente.
+S|Cospargi di prezzemolo e servi con le patate per raccogliere il sugo.
+
+R|fette_jam|Fette biscottate con burro e marmellata
+S|Togli il burro dal frigo qualche minuto prima, così si spalma senza rompere le fette.
+S|Spalma un velo di burro su ogni fetta, tenendola appoggiata sul palmo della mano.
+S|Aggiungi un cucchiaino di marmellata e servi con caffè, tè o latte.
+
+R|cocoa_porridge|Porridge d'avena al cacao
+S|Sbatti il cacao nei {400 ml} di latte freddo in un pentolino finché non ci sono grumi.
+S|Aggiungi l'avena e porta a leggero bollore a fuoco medio, mescolando.
+S|Cuoci a fuoco basso per 5 minuti, mescolando spesso, finché è denso e cremoso.
+S|Dolcifica con il miele e servi con banana a fette.
+
+R|ricotta_pear|Ricotta con pera, miele e noci
+S|Lavora la ricotta con una forchetta finché è liscia e dividila in due ciotole.
+S|Togli il torsolo alla pera e tagliala a fettine sottili o a cubetti.
+S|Completa la ricotta con la pera e le noci spezzettate, poi aggiungi un filo di miele.
+
+R|baked_eggs|Uova al forno con spinaci e parmigiano
+S|Scalda il forno a 190°C. Fai appassire gli spinaci in padella con l'olio per 1–2 minuti e sala leggermente.
+S|Dividi gli spinaci in due pirofiline e fai due incavi in ciascuna.
+S|Rompi un uovo in ogni incavo e cospargi con parmigiano e pepe nero.
+S|Inforna per 10–12 minuti finché l'albume è rappreso e il tuorlo ancora morbido. Servi con pane tostato da intingere.
+
+R|granola|Granola fatta in casa con yogurt
+S|Scalda il forno a 160°C e fodera una teglia con carta forno. Trita grossolanamente le mandorle.
+S|Scalda miele e olio per 20 secondi perché siano fluidi, poi mescolali bene con avena e mandorle.
+S|Stendi in uno strato sottile e inforna 20–25 minuti, mescolando a metà, finché è dorata. Diventa croccante raffreddandosi.
+S|Servi sullo yogurt con i frutti di bosco. Conserva la granola avanzata in un barattolo fino a 2 settimane.
+
+R|orange_yogurt|Yogurt con arancia e mandorle
+S|Pela l'arancia al vivo con un coltello, eliminando tutta la parte bianca, e tagliala a spicchi o fette.
+S|Tosta le mandorle in padella senza olio per 2–3 minuti, poi tritale grossolanamente.
+S|Versa lo yogurt nelle ciotole, aggiungi l'arancia con il suo succo, le mandorle e un filo di miele.
+
+R|cocoa_smoothie|Frullato di banana e cacao
+S|Sbuccia e affetta le banane (con fette congelate viene più denso e fresco).
+S|Frulla banane, bevanda di soia, cacao e burro di arachidi per 1 minuto finché è perfettamente liscio.
+S|Assaggia, aggiungi un po' di cacao o qualche cubetto di ghiaccio se ti piace e versa nei bicchieri.
+
+R|french_toast|French toast con frutti di bosco
+S|Sbatti uova, latte e cannella in un piatto fondo.
+S|Immergi le fette di pane nel composto per circa 10 secondi per lato, perché si inzuppino senza sfaldarsi.
+S|Sciogli metà del burro in una padella antiaderente a fuoco medio e cuoci le fette 2–3 minuti per lato finché sono dorate. Aggiungi il resto del burro per la seconda infornata.
+S|Servi calde con frutti di bosco e miele.
+
+R|pasta_norma|Pasta alla Norma
+S|Taglia la melanzana a cubetti di 2 cm. Porta a bollore una pentola capiente d'acqua.
+S|Scalda due terzi dell'olio in una padella larga a fuoco medio-alto e friggi la melanzana per 8–10 minuti, mescolando, finché è dorata e morbida. Salala e mettila da parte su carta da cucina.
+S|Nella stessa padella scalda l'olio rimasto con l'aglio schiacciato per 1 minuto, aggiungi la passata e cuoci 10 minuti. Togli l'aglio.
+S|Sala l'acqua e cuoci la pasta al dente.
+S|Unisci quasi tutta la melanzana al sugo, poi salta con la pasta scolata e il basilico spezzettato. Servi con la melanzana rimasta e pecorino grattugiato sopra.
+
+R|orecchiette_salsiccia|Orecchiette con salsiccia e broccoli
+S|Porta a bollore una pentola capiente d'acqua salata. Dividi i broccoli in cimette piccole. Togli il budello alla salsiccia e sbriciolala.
+S|Scalda l'olio in una padella larga a fuoco medio e rosola la salsiccia per 6–8 minuti, sgranandola. Aggiungi l'aglio a fette e il peperoncino nell'ultimo minuto.
+S|Cuoci orecchiette e broccoli insieme nell'acqua bollente per il tempo indicato sulla pasta.
+S|Scola (tieni una tazza d'acqua) direttamente nella padella con la salsiccia e salta a fuoco medio per 2 minuti con un po' d'acqua, finché i broccoli si sfaldano in una crema.
+S|Servi con pecorino grattugiato.
+
+R|puttanesca|Spaghetti alla puttanesca
+S|Porta a bollore una pentola capiente d'acqua. Affetta l'aglio, taglia a metà le olive, sciacqua i capperi e trita il prezzemolo.
+S|Scalda l'olio in una padella larga a fuoco basso con aglio, peperoncino e acciughe. Mescola per 2 minuti finché le acciughe si sciolgono.
+S|Aggiungi pomodoro, olive e capperi e cuoci 10 minuti finché si addensa. Assaggia prima di salare: è già saporito.
+S|Sala poco l'acqua e cuoci gli spaghetti al dente.
+S|Salta la pasta nel sugo con un po' d'acqua di cottura e il prezzemolo.
+
+R|aglio_olio|Spaghetti aglio, olio e peperoncino
+S|Porta a bollore una pentola capiente d'acqua salata e cuoci gli spaghetti.
+S|Intanto affetta sottilmente l'aglio e trita il prezzemolo.
+S|Metti olio, aglio e peperoncino in una padella larga fredda e scalda a fuoco basso per 3–4 minuti finché l'aglio è appena dorato. Non farlo scurire o diventa amaro.
+S|Aggiungi un mestolo d'acqua di cottura nella padella (sfrigolerà) e muovi la padella per creare un'emulsione.
+S|Scola gli spaghetti 1 minuto prima, saltali in padella a fuoco medio per 1 minuto finché sono lucidi, poi aggiungi il prezzemolo.
+
+R|cacio_pepe|Spaghetti cacio e pepe
+S|Grattugia finemente il pecorino. Porta a bollore una pentola con meno acqua del solito (circa 2 litri) perché diventi più amidosa; salala poco.
+S|Tosta il pepe nero in una padella larga senza olio a fuoco medio per 1 minuto, poi aggiungi un mestolo d'acqua di cottura.
+S|In una ciotola mescola il pecorino con qualche cucchiaio d'acqua di cottura tiepida (non bollente) fino a ottenere una crema liscia.
+S|Scola gli spaghetti 2 minuti prima e finisci la cottura nella padella con il pepe, aggiungendo acqua di cottura se serve.
+S|Spegni il fuoco, aspetta 30 secondi, poi aggiungi la crema di formaggio e mescola velocemente finché è cremosa. Se fa grumi, la padella era troppo calda: aggiungi un po' d'acqua e continua a mescolare.
+
+R|amatriciana|Spaghetti all'amatriciana
+S|Porta a bollore una pentola capiente d'acqua. Taglia il guanciale a listarelle di 1 cm.
+S|Cuoci il guanciale in padella senza olio a fuoco medio-basso per 8 minuti finché il grasso si scioglie ed è croccante ai bordi. Togli metà delle listarelle e tienile da parte perché restino croccanti.
+S|Aggiungi peperoncino e pomodoro nella padella e cuoci 10 minuti.
+S|Cuoci gli spaghetti in acqua poco salata al dente.
+S|Salta la pasta nel sugo a fuoco spento con quasi tutto il pecorino, poi completa con il guanciale tenuto da parte e il formaggio rimasto.
+
+R|pasta_zucchine|Pasta alle zucchine e parmigiano
+S|Porta a bollore una pentola capiente d'acqua salata. Taglia le zucchine a rondelle sottili.
+S|Scalda l'olio in una padella larga a fuoco medio con l'aglio schiacciato. Aggiungi le zucchine e un pizzico di sale e cuoci 10–12 minuti, mescolando ogni tanto, finché sono morbide e alcune dorate. Togli l'aglio.
+S|Cuoci la pasta al dente; tieni una tazza d'acqua di cottura.
+S|Salta la pasta con le zucchine, un po' d'acqua e il parmigiano finché è cremosa. Completa con il basilico spezzettato.
+
+R|pasta_salad|Insalata di pasta
+S|Cuoci la pasta in acqua salata 1 minuto in più del solito (raffreddandosi si indurisce).
+S|Scola, sciacqua brevemente sotto l'acqua fredda, scola bene e condisci con metà dell'olio perché non si attacchi.
+S|Taglia in quattro i pomodorini, a cubetti la mozzarella e lasciala scolare su carta da cucina, taglia a metà le olive.
+S|Mescola tutto con l'olio rimasto, un pizzico di sale e il basilico spezzettato. Se hai tempo, lascia in frigo 30 minuti.
+
+R|tagliatelle_funghi|Tagliatelle ai funghi
+S|Porta a bollore una pentola capiente d'acqua salata. Pulisci e affetta i funghi; trita aglio e prezzemolo.
+S|Scalda l'olio e metà del burro in una padella larga a fuoco alto. Aggiungi i funghi in un solo strato e cuoci 6–8 minuti senza mescolare troppo, finché sono dorati.
+S|Aggiungi l'aglio per 1 minuto, poi sale, pepe e prezzemolo.
+S|Cuoci le tagliatelle (la pasta all'uovo fresca richiede solo 2–4 minuti). Tieni una tazza d'acqua.
+S|Salta la pasta con i funghi, il burro rimasto, il parmigiano e un po' d'acqua finché è lucida.
+
+R|tagliatelle_speck|Tagliatelle con asparagi e speck
+S|Porta a bollore una pentola capiente d'acqua salata. Spezza la parte legnosa degli asparagi; taglia i gambi a pezzi di 3 cm tenendo da parte le punte. Taglia lo speck a listarelle.
+S|Rosola lo speck in una padella larga senza olio a fuoco medio per 3 minuti.
+S|Aggiungi i gambi degli asparagi e 3 cucchiai d'acqua, copri e cuoci 4 minuti; aggiungi le punte per altri 2 minuti.
+S|Versa la panna e scalda. Intanto cuoci le tagliatelle.
+S|Salta la pasta scolata nel sugo con il parmigiano e un po' d'acqua di cottura.
+
+R|gnocchi_gorgonzola|Gnocchi al gorgonzola e noci
+S|Porta a bollore una pentola d'acqua salata. Trita grossolanamente le noci.
+S|Sciogli il gorgonzola con il latte in una padella larga a fuoco basso, mescolando, finché è liscio (circa 3 minuti).
+S|Cuoci gli gnocchi; appena vengono a galla, scolali con una schiumarola direttamente nella salsa.
+S|Mescola delicatamente per 1 minuto, aggiungendo un po' d'acqua di cottura se è troppo densa. Servi con noci e pepe nero.
+
+R|risotto_radicchio|Risotto al radicchio e scamorza
+S|Sciogli i dadi in {1000 ml} d'acqua e tieni il brodo caldo. Taglia il radicchio a striscioline, la scamorza a dadini piccoli e trita finemente la cipolla.
+S|Cuoci la cipolla nell'olio a fuoco medio-basso per 4 minuti finché è morbida. Aggiungi due terzi del radicchio e cuoci 3 minuti finché appassisce.
+S|Aggiungi il riso e tostalo 1 minuto mescolando.
+S|Aggiungi il brodo caldo un mestolo alla volta, mescolando spesso, per circa 17 minuti finché è cremoso e appena al dente.
+S|A fuoco spento manteca con burro e scamorza finché fila. Lascia riposare 2 minuti e completa con il radicchio crudo rimasto.
+
+R|orzo_salad|Insalata di orzo con feta
+S|Sciacqua l'orzo e lessalo in acqua salata per 30–35 minuti finché è tenero ma ancora consistente.
+S|Scola, sciacqua sotto l'acqua fredda e scola benissimo.
+S|Taglia a cubetti il cetriolo, in quattro i pomodorini, sbriciola la feta e taglia a metà le olive.
+S|Mescola tutto con l'olio e il basilico spezzettato. Aggiungi pepe (la feta dà già sapidità). Si conserva 3 giorni in frigo.
+
+R|pasta_lenticchie|Pasta e lenticchie
+S|Sciogli il dado in {800 ml} di acqua calda. Trita finemente cipolla, carota, sedano e rosmarino.
+S|Scalda l'olio in una pentola a fuoco medio-basso e cuoci il trito di verdure per 8 minuti finché è morbido.
+S|Aggiungi lenticchie e pomodoro, mescola 2 minuti, poi aggiungi {600 ml} di brodo e cuoci 8 minuti.
+S|Aggiungi la pasta e cuocila in pentola per il tempo indicato, mescolando spesso e aggiungendo il brodo rimasto se si asciuga.
+S|Lascia riposare 3 minuti e servi con olio a crudo e pepe nero.
+
+R|pasta_patate|Pasta e patate con scamorza
+S|Sciogli il dado in {900 ml} di acqua calda. Sbuccia le patate e tagliale a cubetti di 1 cm. Trita finemente cipolla, sedano e carota; taglia a dadini la scamorza.
+S|Cuoci il trito di verdure nell'olio a fuoco medio-basso per 6 minuti.
+S|Aggiungi patate e pomodoro, mescola per 2 minuti, poi aggiungi brodo fino a coprire. Cuoci 15 minuti finché le patate iniziano a sfaldarsi.
+S|Aggiungi la pasta e cuocila in pentola, mescolando spesso e aggiungendo brodo poco alla volta, finché è al dente e cremosa.
+S|A fuoco spento unisci scamorza e parmigiano finché filano. Lascia riposare 2 minuti prima di servire.
+
+R|zucchini_carbonara|Carbonara di zucchine
+S|Porta a bollore una pentola capiente d'acqua salata. Taglia le zucchine a cubetti piccoli.
+S|Rosola le zucchine nell'olio a fuoco medio-alto per 8 minuti finché sono dorate; salale.
+S|Sbatti 2 tuorli e 1 uovo intero con il parmigiano e molto pepe.
+S|Cuoci gli spaghetti al dente, tenendo una tazza d'acqua. Scolali nella padella con le zucchine e mescola; togli dal fuoco per 30 secondi.
+S|Aggiungi le uova con 2–3 cucchiai d'acqua di cottura e mescola velocemente finché è cremosa, lontano dal fuoco perché le uova non si rapprendano.
+
+R|pizza_margherita|Pizza margherita fatta in casa
+S|Togli la pasta dal frigo 20 minuti prima. Scalda il forno al massimo (250°C o più) con una teglia dentro.
+S|Condisci la passata con sale e metà dell'olio. Spezzetta la mozzarella e lasciala scolare in un colino.
+S|Stendi la pasta su carta forno con la punta delle dita (non usare il mattarello: fa uscire l'aria). Spalma la passata lasciando un bordo di 1 cm.
+S|Fai scivolare la pizza con la carta sulla teglia calda e cuoci 8 minuti.
+S|Aggiungi la mozzarella e cuoci altri 4–6 minuti finché fila e il cornicione è dorato. Completa con basilico e l'olio rimasto.
+
+R|pizza_prosciutto|Pizza prosciutto e funghi
+S|Togli la pasta dal frigo 20 minuti prima e scalda il forno al massimo con una teglia dentro.
+S|Affetta sottilmente i funghi e saltali con metà dell'olio a fuoco alto per 4 minuti, così non bagnano la pizza. Sala leggermente.
+S|Stendi la pasta su carta forno con la punta delle dita e spalma la passata condita con sale e l'olio rimasto.
+S|Cuoci 8 minuti, poi aggiungi mozzarella scolata e funghi e cuoci altri 4–6 minuti.
+S|Adagia il prosciutto cotto appena la pizza esce dal forno.
+
+R|torta_salata|Torta salata ricotta e spinaci
+S|Scalda il forno a 200°C. Scongela gli spinaci in padella per 5 minuti, poi lasciali intiepidire e strizzali bene: così la base resta croccante.
+S|Trita gli spinaci e mescolali con ricotta, uovo, parmigiano, un pizzico di sale e pepe.
+S|Fodera una tortiera da 24 cm con la sfoglia e la sua carta; bucherella il fondo con una forchetta.
+S|Distribuisci il ripieno in modo uniforme e ripiega i bordi della sfoglia verso l'interno.
+S|Cuoci 30–35 minuti sul ripiano più basso finché la sfoglia è ben dorata. Lascia intiepidire 10 minuti prima di tagliare. Ottima fredda a pranzo.
+
+R|pollo_cacciatora|Pollo alla cacciatora
+S|Asciuga il pollo e salalo. Affetta cipolla e aglio.
+S|Scalda l'olio in un tegame largo con coperchio a fuoco medio-alto e rosola il pollo per 8–10 minuti, girandolo, finché è dorato su tutti i lati. Mettilo da parte.
+S|Abbassa la fiamma, aggiungi la cipolla e cuoci 5 minuti, poi aglio e rosmarino per 1 minuto.
+S|Aggiungi pomodoro, olive e {100 ml} d'acqua, rimetti il pollo, copri e cuoci a fuoco dolce per 30 minuti, girando una volta, finché la carne si stacca dall'osso.
+S|Scopri negli ultimi 5 minuti se il sugo va addensato. Servi con pane.
+
+R|tagliata|Tagliata di manzo con rucola e parmigiano
+S|Togli la carne dal frigo 20 minuti prima di cuocerla. Asciugala e ungila con poco olio.
+S|Scalda una piastra o una padella pesante a fuoco alto finché fuma. Cuoci la carne 2–3 minuti per lato per una cottura al sangue (di più se è spessa o la preferisci ben cotta).
+S|Lascia riposare la carne su un tagliere per 5 minuti, poi salala e tagliala a fette sottili contro fibra.
+S|Disponi le fette su rucola e pomodorini tagliati a metà, aggiungi scaglie di parmigiano e condisci con l'olio rimasto e l'aceto balsamico.
+
+R|bresaola_salad|Bresaola, rucola e grana
+S|Disponi le fette di bresaola su due piatti, leggermente sovrapposte.
+S|Sbatti il succo di limone con l'olio e un pizzico di pepe.
+S|Metti la rucola al centro, aggiungi scaglie di parmigiano e versa il condimento su tutto appena prima di mangiare. Servi con pane.
+
+R|saltimbocca|Saltimbocca di tacchino con spinaci
+S|Batti le fette di tacchino tra due fogli di carta forno se sono spesse. Appoggia una fetta di prosciutto su ciascuna e fissala con uno stuzzicadenti. Infarina leggermente il lato del tacchino.
+S|Fai appassire gli spinaci in padella con l'olio e un pizzico di sale per 3 minuti; tienili in caldo.
+S|Sciogli il burro in una padella larga a fuoco medio-alto. Cuoci i saltimbocca dal lato del prosciutto per 1 minuto, poi girali e cuoci altri 2 minuti.
+S|Aggiungi succo di limone e 3 cucchiai d'acqua nella padella e muovila per 30 secondi per formare la salsa. Niente sale: il prosciutto è già salato.
+S|Togli gli stuzzicadenti e servi con gli spinaci e il fondo di cottura.
+
+R|orata_forno|Orata al forno con patate e finocchi
+S|Scalda il forno a 200°C. Taglia le patate a fette di 3 mm e il finocchio a spicchi sottili.
+S|Condisci patate e finocchio con quasi tutto l'olio e il sale in una pirofila e cuoci 25 minuti finché sono teneri e iniziano a colorirsi.
+S|Adagia sopra i filetti con la pelle verso l'alto, spennellali con l'olio rimasto, aggiungi fette di limone e cuoci 10–12 minuti finché la carne è opaca.
+S|Cospargi di prezzemolo e qualche goccia di limone prima di servire.
+
+R|cozze|Cozze al pomodoro e aglio
+S|Sciacqua le cozze sotto l'acqua fredda, togli il bisso e scarta quelle con il guscio rotto o che restano aperte se picchiettate.
+S|Scalda l'olio in una pentola capiente con coperchio a fuoco medio con aglio a fette e peperoncino per 1 minuto.
+S|Aggiungi il pomodoro e cuoci 5 minuti.
+S|Alza la fiamma, aggiungi le cozze, copri e cuoci 4–6 minuti scuotendo la pentola, finché si aprono. Scarta quelle che restano chiuse.
+S|Cospargi di prezzemolo e servi nelle ciotole con pane tostato per il sughetto. Non serve sale.
+
+R|fagioli_uccelletto|Fagioli all'uccelletto
+S|Scola e sciacqua i fagioli. Schiaccia leggermente gli spicchi d'aglio.
+S|Scalda l'olio in un tegame a fuoco basso con aglio e rosmarino per 2–3 minuti finché profumano (tradizionalmente si usa la salvia: aggiungila se ce l'hai).
+S|Aggiungi i fagioli e mescola per 2 minuti perché si insaporiscano nell'olio.
+S|Aggiungi passata, {50 ml} d'acqua e sale. Cuoci a fuoco dolce per 15–20 minuti finché si addensa.
+S|Servi con pane tostato e un filo d'olio a crudo. Classici anche con salsicce alla griglia.
+
+R|pollo_peperoni|Pollo ai peperoni
+S|Taglia il pollo a pezzi grandi e salalo. Taglia i peperoni a strisce e affetta la cipolla.
+S|Rosola il pollo nell'olio a fuoco medio-alto per 6–8 minuti; mettilo da parte.
+S|Nella stessa padella cuoci peperoni e cipolla per 10 minuti, mescolando, finché sono morbidi. Aggiungi l'aglio a fette per 1 minuto.
+S|Aggiungi il pomodoro, rimetti il pollo, copri e cuoci 20 minuti finché è cotto e il sugo è denso.
+
+R|ceci_bietole|Zuppa di ceci e bietole
+S|Sciogli il dado in {800 ml} di acqua calda. Lava le bietole; taglia le coste a pezzetti e trita grossolanamente le foglie. Trita cipolla e aglio.
+S|Cuoci cipolla, aglio e coste delle bietole nell'olio a fuoco medio-basso per 6 minuti.
+S|Aggiungi ceci, pomodoro e brodo; cuoci 15 minuti. Frullane un mestolo e rimettilo in pentola per dare corpo.
+S|Aggiungi le foglie di bietola e cuoci altri 5 minuti finché sono tenere. Servi con pane tostato e olio a crudo.
+
+R|zuppa_farro|Zuppa di farro e fagioli
+S|Sciogli il dado in {1000 ml} di acqua calda. Sciacqua il farro. Trita finemente cipolla, carota, sedano e rosmarino.
+S|Cuoci il trito di verdure nell'olio a fuoco medio-basso per 8 minuti.
+S|Aggiungi farro e pomodoro, mescola 2 minuti, poi versa il brodo. Cuoci semicoperto per 25 minuti.
+S|Frulla metà dei fagioli con un po' di brodo e aggiungili con i fagioli interi. Cuoci altri 10 minuti finché il farro è tenero e la zuppa densa.
+S|Servi con un generoso filo d'olio a crudo e pepe nero.
+
+R|finocchi_arance|Insalata di finocchi, arance e olive
+S|Pulisci il finocchio e affettalo il più sottile possibile (aiuta una mandolina). Mettilo in acqua fredda per 5 minuti perché diventi croccante, poi scolalo bene.
+S|Pela le arance al vivo con un coltello, eliminando la parte bianca, e tagliale a rondelle. Conserva il succo.
+S|Affetta molto sottilmente la cipolla rossa.
+S|Disponi finocchio, arancia, cipolla e olive su un piatto. Sbatti il succo d'arancia con olio e sale e versalo sopra. Servi con pane.
+
+R|panzanella|Panzanella
+S|Spezzetta il pane raffermo. Bagnalo con poca acqua fredda e l'aceto perché si ammorbidisca senza diventare molliccio. (Tradizionalmente si ammolla e si strizza: vanno bene entrambi.)
+S|Taglia i pomodori a pezzi e mettili in una ciotola con il sale per 10 minuti, così rilasciano il loro succo.
+S|Affetta sottilmente cetriolo e cipolla rossa.
+S|Mescola il pane con i pomodori e il loro succo, cetriolo, cipolla, basilico spezzettato e olio. Lascia riposare 15 minuti perché il pane assorba i sapori.
+
+R|asparagi_uova|Asparagi alla Bismarck
+S|Spezza la parte legnosa degli asparagi. Lessali o cuocili al vapore per 4–6 minuti, a seconda dello spessore, finché sono appena teneri. Scolali e salali.
+S|Dividi gli asparagi su due piatti e cospargili con metà del parmigiano.
+S|Sciogli il burro in una padella antiaderente a fuoco medio e cuoci le uova 3 minuti finché l'albume è rappreso e il tuorlo morbido.
+S|Adagia le uova sugli asparagi, versa sopra il burro della padella, aggiungi il parmigiano rimasto e pepe. Servi con pane per il tuorlo.
+
+R|chili_carne|Chili con carne con riso
+S|Trita cipolla e peperone; affetta l'aglio.
+S|Scalda l'olio in una pentola dal fondo spesso a fuoco medio-alto e rosola il macinato per 6 minuti, sgranandolo, finché è ben colorito.
+S|Aggiungi cipolla e peperone e cuoci 5 minuti, poi aglio, cumino, paprika e peperoncino per 1 minuto.
+S|Aggiungi pomodoro, fagioli scolati, {150 ml} d'acqua e sale. Cuoci scoperto per 25 minuti, mescolando ogni tanto, finché è denso.
+S|Intanto cuoci il riso in acqua bollente salata per 10–12 minuti. Servi il chili sul riso.
+
+R|chicken_tikka|Pollo al curry cremoso stile tikka
+S|Taglia il pollo a bocconcini e mescolalo con lo yogurt, metà del curry e un pizzico di sale. Lascia marinare almeno 15 minuti (o tutta la notte in frigo).
+S|Sciogli il burro in un tegame a fuoco medio e cuoci la cipolla tritata 6 minuti finché è dorata. Aggiungi aglio e zenzero grattugiati e il resto del curry per 1 minuto.
+S|Aggiungi il pomodoro e cuoci 8 minuti finché si addensa, poi frulla se preferisci una salsa liscia.
+S|Aggiungi il pollo con la marinata e cuoci 15 minuti finché è cotto. Metti a cuocere il riso in acqua bollente salata.
+S|Unisci la panna, scalda senza far bollire e regola di sale. Servi con il riso.
+
+R|prawn_curry|Curry di gamberi al cocco
+S|Scongela i gamberi in acqua fredda per 10 minuti e asciugali. Metti a cuocere il riso in acqua bollente salata (10–12 minuti).
+S|Affetta il peperone; taglia i fagiolini a pezzi di 3 cm; grattugia aglio e zenzero.
+S|Scalda l'olio in un tegame a fuoco medio e cuoci aglio, zenzero e curry per 1 minuto.
+S|Aggiungi latte di cocco, fagiolini e peperone e cuoci 8 minuti finché le verdure sono appena tenere.
+S|Aggiungi i gamberi e cuoci 2–3 minuti finché diventano rosa. Completa con succo di limone e sale; servi sul riso.
+
+R|honey_soy_chicken|Pollo miele e soia con riso e broccoli
+S|Metti a cuocere il riso in acqua bollente salata (10–12 minuti). Dividi i broccoli in cimette.
+S|Mescola salsa di soia, miele, aglio e zenzero grattugiati con 2 cucchiai d'acqua.
+S|Taglia il pollo a strisce e rosolalo nell'olio a fuoco medio-alto per 6–7 minuti finché è dorato e cotto.
+S|Versa la salsa e lasciala sobbollire 2 minuti, mescolando, finché è densa e lucida.
+S|Cuoci i broccoli al vapore o lessali per 4 minuti. Servi il pollo sul riso con i broccoli.
+
+R|prawn_noodles|Spaghetti di riso con gamberi e uova
+S|Ammolla gli spaghetti di riso come da confezione e scolali. Scongela e asciuga i gamberi. Taglia la carota a bastoncini sottili, affetta cipolla e aglio.
+S|Scalda l'olio in un wok a fuoco alto; salta cipolla e carota per 3 minuti, poi l'aglio per 30 secondi.
+S|Aggiungi i gamberi e cuoci 2 minuti finché diventano rosa. Sposta tutto da un lato e strapazza le uova sbattute nello spazio libero.
+S|Aggiungi spaghetti, salsa di soia e metà del succo di limone e salta per 2 minuti. Servi con spicchi di limone.
+
+R|burrito_bowl|Burrito bowl di manzo
+S|Cuoci il riso in acqua bollente salata per 10–12 minuti; scolalo e condiscilo con metà del succo di limone.
+S|Rosola il macinato nell'olio a fuoco alto per 6 minuti, poi aggiungi cumino, paprika, sale e 3 cucchiai d'acqua. Cuoci 2 minuti.
+S|Scalda fagioli e mais scolati in un pentolino.
+S|Taglia a dadini pomodorini e avocado e condiscili con il succo di limone rimasto e un pizzico di sale.
+S|Componi le bowl: riso, manzo, fagioli e mais, poi pomodorini e avocado sopra. Se è un pranzo da portare, aggiungi l'avocado il giorno stesso.
+
+R|chickpea_patties|Polpette di ceci al forno con yogurt
+S|Scalda il forno a 200°C e fodera una teglia con carta forno. Scola i ceci e asciugali benissimo con un canovaccio.
+S|Frulla i ceci con uovo, aglio, cumino, prezzemolo e un pizzico di sale fino a ottenere un composto grossolano (non una crema). Unisci il pangrattato: il composto deve stare insieme se lo stringi.
+S|Forma 10–12 polpette schiacciate, mettile sulla teglia e spennellale d'olio.
+S|Cuoci 20–25 minuti, girandole a metà, finché sono dorate e sode.
+S|Mescola lo yogurt con succo di limone e sale. Servi le polpette nelle piadine calde con lattuga e la salsa allo yogurt.
+
+R|hummus_wraps|Piadine con hummus e verdure al forno
+S|Scalda il forno a 210°C. Taglia peperone e zucchina a strisce, condiscili con un terzo dell'olio e un pizzico di sale e cuoci 20 minuti.
+S|Per l'hummus frulla i ceci scolati con succo di limone, aglio, l'olio rimasto, sale e 3–4 cucchiai d'acqua fredda finché è molto liscio (frulla 2–3 minuti). Non serve la tahina.
+S|Spalma uno strato generoso di hummus su ogni piadina, aggiungi le verdure e la rucola e arrotola stretto.
+S|Avvolgile in alluminio o carta forno per portarle. L'hummus avanzato si conserva 4 giorni in frigo.
+
+R|souvlaki|Piadine greche con souvlaki di pollo
+S|Taglia il pollo a cubi di 3 cm. Mescolalo con metà dell'olio, metà del succo di limone, l'origano, 1 spicchio d'aglio grattugiato e sale. Lascia marinare 15 minuti.
+S|Prepara uno tzatziki veloce: grattugia metà del cetriolo, strizzalo e mescolalo con yogurt, l'altro spicchio d'aglio grattugiato e un pizzico di sale.
+S|Cuoci il pollo su piastra o padella calda con l'olio rimasto per 8–10 minuti, girandolo, finché è abbrustolito e cotto.
+S|Affetta pomodoro, il resto del cetriolo e la cipolla rossa.
+S|Scalda le piadine e farciscile con pollo, verdure e tzatziki. Spremi sopra il limone rimasto.
+
+R|lentil_pie|Pasticcio di lenticchie e purè
+S|Sbuccia le patate, tagliale a pezzi e lessale in acqua salata per 15–18 minuti finché sono molto morbide. Scalda il forno a 200°C.
+S|Intanto cuoci cipolla, carota e sedano tritati nell'olio a fuoco medio per 8 minuti.
+S|Aggiungi lenticchie, pomodoro, il dado sbriciolato e {150 ml} d'acqua. Cuoci 10 minuti finché si addensa. Regola di sale.
+S|Scola le patate e schiacciale con il burro e il latte caldo finché il purè è liscio. Regola di sale.
+S|Stendi le lenticchie in una pirofila, coprile con il purè e righe la superficie con una forchetta. Inforna 20 minuti finché è dorato ai bordi.
+
+R|zucchine_ripiene|Zucchine ripiene
+S|Scalda il forno a 190°C. Taglia le zucchine a metà per il lungo e svuotale con un cucchiaino lasciando un guscio di 5 mm. Trita la polpa tolta.
+S|Cuoci la polpa tritata con metà dell'olio per 5 minuti, poi lasciala intiepidire.
+S|Mescola macinato, polpa di zucchina cotta, pangrattato, quasi tutto il parmigiano, uovo e sale.
+S|Riempi i gusci di zucchina, mettili in una pirofila, versa intorno la passata con {50 ml} d'acqua e irrora con l'olio rimasto.
+S|Cospargi con il parmigiano rimasto e inforna 30 minuti finché il ripieno è cotto e dorato.
+
+R|salmon_lentils|Salmone con lenticchie e spinaci
+S|Scalda metà dell'olio in padella con l'aglio a fette per 1 minuto, aggiungi le lenticchie scolate e 3 cucchiai d'acqua e scalda 5 minuti. Unisci gli spinaci finché appassiscono; aggiungi metà del succo di limone e sale.
+S|Asciuga il salmone e salalo. Scalda l'olio rimasto in una padella antiaderente a fuoco medio-alto.
+S|Cuoci il salmone dal lato della pelle per 4 minuti senza muoverlo, finché la pelle è croccante, poi giralo e cuoci altri 2–3 minuti.
+S|Servi il salmone sulle lenticchie con il resto del limone spremuto sopra.
+
+R|orzo_soup|Minestra d'orzo e verdure
+S|Sciogli i dadi in {1200 ml} di acqua calda. Sciacqua l'orzo. Taglia a dadini cipolla, carota, sedano, patata e zucchina.
+S|Cuoci cipolla, carota e sedano nell'olio a fuoco medio-basso per 6 minuti.
+S|Aggiungi orzo, patata e brodo. Porta a bollore e cuoci semicoperto per 30 minuti.
+S|Aggiungi la zucchina e cuoci altri 10 minuti finché l'orzo è tenero. Aggiungi acqua se diventa troppo densa.
+S|Servi con parmigiano grattugiato e un filo d'olio.
+
+R|pork_stirfry|Maiale saltato con peperoni e riso
+S|Metti a cuocere il riso in acqua bollente salata (10–12 minuti).
+S|Taglia la lonza a listarelle sottili. Taglia il peperone a strisce e la cipolla a spicchi. Grattugia aglio e zenzero.
+S|Scalda l'olio in un wok a fuoco alto e salta il maiale per 3–4 minuti finché è rosolato; mettilo da parte.
+S|Salta peperone e cipolla per 4 minuti, aggiungi aglio e zenzero per 30 secondi, poi rimetti il maiale con salsa di soia e miele.
+S|Salta per 1 minuto finché è lucido e servi sul riso.
+
+R|gazpacho|Gazpacho
+S|Taglia grossolanamente i pomodori, due terzi del cetriolo e il peperone. Ammolla il pane in poca acqua per 2 minuti e strizzalo.
+S|Frulla tutto con aglio, olio, aceto e sale per 2 minuti finché è molto liscio. Per una zuppa più vellutata passala al colino.
+S|Lascia in frigo almeno 1 ora: va servito freddo. Aggiungi qualche cubetto di ghiaccio se hai fretta.
+S|Servi con il cetriolo rimasto tagliato a dadini fini e un filo d'olio.
+
+R|turkish_eggs|Uova alla turca (çılbır)
+S|Togli lo yogurt dal frigo. Grattugiaci l'aglio, aggiungi un pizzico di sale e mescola. Metti la ciotola su un pentolino d'acqua appena sobbollente per qualche minuto, così è tiepido, non caldo.
+S|Porta a leggero bollore un tegame largo d'acqua. Rompi ogni uovo in un colino per qualche secondo per far scolare la parte acquosa dell'albume: le uova in camicia restano più ordinate.
+S|Fai scivolare le uova nell'acqua e cuocile 3–4 minuti finché l'albume è rappreso e il tuorlo ancora morbido. Scolale con una schiumarola su carta da cucina.
+S|Intanto sciogli il burro in un pentolino finché schiuma e inizia a profumare di nocciola, poi fuori dal fuoco aggiungi paprika e peperoncino.
+S|Stendi lo yogurt tiepido su due piatti, adagia due uova su ciascuno e versa sopra il burro speziato. Servi con pane tostato da intingere.
+
+R|gyeran_bap|Gyeran bap (riso coreano con uova)
+S|Sciacqua il riso finché l'acqua è quasi limpida, poi cuocilo in {200 ml} d'acqua, coperto, a fuoco minimo per 15 minuti. Lascia riposare coperto 5 minuti. (Il riso a chicco tondo è il migliore; va bene anche riso avanzato riscaldato.)
+S|Sciogli il burro in una padella antiaderente a fuoco medio-alto. Rompi le uova e cuocile 2–3 minuti finché i bordi sono croccanti ma il tuorlo è ancora morbido.
+S|Dividi il riso caldo in due ciotole e adagia due uova su ciascuna.
+S|Condisci con salsa di soia e olio di sesamo, cospargi i semi di sesamo, poi rompi i tuorli e mescola tutto mentre mangi.
+
+R|kuku_sabzi|Kuku sabzi (frittata persiana alle erbe)
+S|Lava e asciuga benissimo erbe e verdure: le foglie bagnate rendono il kuku molle. Trita finemente prezzemolo e coriandolo (con i gambi sottili), bietole e spinaci. Deve venire una montagna di verde.
+S|Fai appassire bietole e spinaci con un terzo dell'olio per 4–5 minuti finché il liquido evapora. Lascia intiepidire.
+S|Sbatti le uova con il sale, poi unisci verdure, erbe e noci tritate grossolanamente. Deve sembrare una pastella verde densa, con appena l'uovo che basta a legarla.
+S|Scalda l'olio rimasto in una padella antiaderente da 22–24 cm a fuoco medio, versa il composto e livellalo. Copri e cuoci a fuoco basso per 12–15 minuti finché i bordi sono rappresi e il fondo ben dorato.
+S|Capovolgila su un piatto e rimettila in padella per 5 minuti (o finiscila sotto il grill). Servi tiepida o a temperatura ambiente con lo yogurt.
+
+R|green_shakshuka|Shakshuka verde
+S|Affetta il porro; separa le coste delle bietole dalle foglie e tritale entrambe; trita grossolanamente spinaci e prezzemolo; affetta l'aglio.
+S|Scalda l'olio in una padella larga con coperchio a fuoco medio. Cuoci porro e coste con il sale per 8 minuti finché sono morbidi, poi aggiungi aglio e cumino per 1 minuto.
+S|Aggiungi foglie di bietola, spinaci e quasi tutto il prezzemolo con 3 cucchiai d'acqua. Cuoci mescolando per 8–10 minuti finché tutto è verde scuro e morbido.
+S|Fai quattro incavi, rompi un uovo in ciascuno, sala, copri e cuoci a fuoco basso per 6–8 minuti finché l'albume è rappreso.
+S|Sbriciola sopra la feta e il prezzemolo rimasto e servi direttamente nella padella con il pane.
+
+R|chickpea_stew|“The Stew”: ceci speziati con cocco e curcuma
+S|Trita cipolla, aglio e zenzero. Scola i ceci e asciugali. Sciogli il dado in {400 ml} di acqua calda. Stacca le foglie di cavolo nero e tagliale a strisce.
+S|Scalda l'olio in una pentola dal fondo spesso a fuoco medio. Cuoci cipolla, aglio e zenzero con il sale per 5 minuti finché sono trasparenti, poi unisci curcuma e peperoncino per 1 minuto.
+S|Aggiungi i ceci e rosolali 8–10 minuti, mescolando ogni tanto, finché iniziano a diventare croccanti. Schiacciane circa un terzo con il dorso di un cucchiaio: è questo che rende lo stufato denso.
+S|Versa latte di cocco e brodo, porta a bollore leggero e cuoci 25–30 minuti, mescolando, finché è denso e cremoso. Regola di sale.
+S|Unisci il cavolo nero negli ultimi 4 minuti finché appassisce. Servi con yogurt e foglie di menta spezzettate.
+
+R|crispy_gnocchi|Gnocchi croccanti con pomodorini scoppiati e mozzarella
+S|Accendi il grill del forno. Separa gli gnocchi attaccati (non serve lessarli). Affetta l'aglio; spezzetta la mozzarella e asciugala.
+S|Scalda l'olio in una padella larga adatta al forno a fuoco medio-alto. Aggiungi gli gnocchi in un solo strato, copri e cuoci 2–3 minuti finché sono dorati sotto, poi mescola e cuoci scoperti altri 3–4 minuti finché sono croccanti. Mettili su un piatto.
+S|Nella stessa padella sciogli il burro finché profuma di nocciola, aggiungi aglio e peperoncino per 30 secondi, poi i pomodorini con il sale e 3 cucchiai d'acqua.
+S|Cuoci 4–6 minuti, scuotendo la padella e schiacciando i pomodorini quando scoppiano, finché diventano un sugo.
+S|Rimetti gli gnocchi con metà del basilico, distribuisci la mozzarella e passa sotto il grill per 2–4 minuti finché il formaggio fonde e si colora. Completa con il basilico rimasto.
+
+R|yogurt_pea_pasta|Pasta con yogurt, piselli e peperoncino
+S|Scongela un terzo dei piselli in acqua calda per un minuto e scolali. Frullali con lo yogurt, l'aglio e metà dell'olio fino a ottenere una salsa verde chiaro; versala in una ciotola capiente. (In origine si usano le conchiglie; le orecchiette vanno benissimo.)
+S|Cuoci la pasta in acqua bollente salata, aggiungendo i piselli rimasti negli ultimi 2 minuti.
+S|Intanto scalda l'olio rimasto in un padellino e tosta i pinoli con il peperoncino per 3–4 minuti finché sono dorati. Tienili d'occhio: bruciano in fretta.
+S|Scola bene pasta e piselli e aggiungili allo yogurt poco alla volta, mescolando, perché la pasta calda non faccia separare la salsa.
+S|Unisci basilico spezzettato e feta sbriciolata, poi versa sopra i pinoli al peperoncino con il loro olio. Buona anche fredda come insalata di pasta.
+
+R|baked_feta_pasta|Pasta con feta al forno
+S|Scalda il forno a 200°C. Metti pomodorini e aglio leggermente schiacciato in una pirofila e condisci con quasi tutto l'olio, il peperoncino e un pizzico di sale.
+S|Adagia il panetto di feta al centro, irroralo con l'olio rimasto e inforna 30–35 minuti finché i pomodorini sono scoppiati e la feta è morbida e dorata ai bordi.
+S|Intanto cuoci la pasta in acqua salata al dente; tieni una tazza d'acqua di cottura.
+S|Schiaccia feta e pomodorini nella pirofila fino a ottenere una salsa cremosa, allungando con un po' d'acqua di cottura.
+S|Unisci la pasta e il basilico spezzettato e mescola finché è ben condita. Gli avanzi sono buoni freddi a pranzo.
+
+R|tomato_egg|Uova e pomodori saltati alla cinese con riso
+S|Cuoci il riso in acqua bollente salata per 10–12 minuti e scolalo.
+S|Taglia i pomodori a spicchi piccoli e trita finemente la cipolla. Sbatti le uova con metà del sale e l'olio di sesamo.
+S|Scalda metà dell'olio in un wok a fuoco medio-alto. Versa le uova e strapazzale delicatamente per circa 1 minuto finché sono appena rapprese ma ancora morbide; toglile.
+S|Aggiungi l'olio rimasto, la cipolla e i pomodori con miele, soia e il sale rimasto. Copri e cuoci 1–2 minuti finché i pomodori si ammorbidiscono, poi salta finché fanno sugo.
+S|Rimetti le uova, scalda 30 secondi e servi sul riso.
+
+R|smashed_cucumber_bowl|Bowl di cetrioli schiacciati e tofu croccante
+S|Cuoci il riso in acqua bollente salata per 10–12 minuti, scolalo e lascialo intiepidire.
+S|Appoggia i cetrioli su un tagliere e schiacciali con il lato piatto di un coltello grande o battili con un mattarello finché si spaccano. Spezzali a bocconi, mescolali con il sale e lasciali 15 minuti perché perdano acqua. Scolali.
+S|Intanto asciuga il tofu pressandolo, taglialo a cubetti e rosolalo nell'olio a fuoco medio-alto per 8 minuti finché è croccante su più lati.
+S|Mescola soia, aceto (il balsamico sostituisce l'aceto nero cinese), aglio grattugiato, olio di sesamo, miele e peperoncino. Condisci i cetrioli con metà e il tofu con il resto.
+S|Componi le bowl con riso, cetrioli e tofu e cospargi di semi di sesamo.
+
+R|nasu_dengaku|Melanzane glassate al miso con riso
+S|Cuoci il riso in acqua bollente salata per 10–12 minuti e scolalo.
+S|Taglia le melanzane a metà per il lungo e incidi la polpa a rombi in profondità senza tagliare la buccia.
+S|Spennella la polpa con l'olio e cuoci con il lato tagliato verso il basso in una padella coperta a fuoco medio per 8 minuti, poi gira e cuoci altri 6–8 minuti finché sono completamente morbide.
+S|Mescola miso, miele, olio di sesamo e 1 cucchiaio d'acqua fino a ottenere una glassa liscia. (L'originale usa mirin e sake; miele e acqua sono una sostituzione semplice.)
+S|Spalma la glassa sulla polpa e passa sotto il grill per 2–3 minuti finché bolle e caramella: controlla, brucia in fretta. Cospargi di semi di sesamo e servi con il riso.
+
+R|okonomiyaki|Okonomiyaki (frittelle giapponesi di cavolo)
+S|Sciogli il mezzo dado in {120 ml} di acqua tiepida (sostituisce il dashi). Taglia il cavolo a striscioline sottilissime e poi a pezzetti corti.
+S|Sbatti la farina con il brodo fino a ottenere una pastella liscia, poi incorpora le uova. Unisci il cavolo perché ogni filo sia ben ricoperto.
+S|Scalda l'olio in una padella antiaderente a fuoco medio. Versa metà del composto formando una frittella spessa e rotonda e adagia sopra metà della pancetta. Copri e cuoci 5 minuti finché è dorata sotto.
+S|Gira con una spatola larga e cuoci altri 4–5 minuti, premendo leggermente una volta, finché è cotta all'interno. Ripeti con il resto.
+S|Prepara una salsa veloce mescolando passata, soia e miele. Spennellala sulle frittelle e completa con un filo di yogurt (al posto della maionese giapponese).
+
+R|three_cup_chicken|Pollo tre tazze (san bei ji)
+S|Metti a cuocere il riso in acqua bollente salata (10–12 minuti). Taglia il pollo a bocconi grandi. Sbuccia gli spicchi d'aglio lasciandoli interi; affetta lo zenzero a rondelle sottili.
+S|Scalda l'olio di sesamo nel wok a fuoco medio con aglio, zenzero e peperoncino per 2–3 minuti finché profumano e l'aglio è appena dorato.
+S|Alza la fiamma, aggiungi il pollo in un solo strato e rosolalo su entrambi i lati, circa 5 minuti.
+S|Aggiungi salsa di soia, miele e {60 ml} d'acqua (l'originale usa anche vino di riso Shaoxing: aggiungine un goccio se ce l'hai). Cuoci mescolando per 10–12 minuti finché il sugo si riduce a una glassa.
+S|Aggiungi le foglie di basilico (thai se lo trovi) finché appassiscono e servi con il riso.
+
+R|egg_curry|Curry di uova con cipolle caramellate
+S|Cuoci le uova 8 minuti, raffreddale in acqua fredda e sgusciale. Affetta sottilmente le cipolle; grattugia aglio e zenzero.
+S|Scalda l'olio in una padella larga a fuoco medio e cuoci le cipolle con un pizzico di sale per 15–20 minuti, mescolando spesso, finché sono morbide, appiccicose e ben dorate. Il sapore viene da qui: non avere fretta.
+S|Aggiungi aglio, zenzero, curcuma, curry e peperoncino e mescola per 1 minuto, poi il pomodoro. Cuoci 8 minuti finché si addensa. Metti ora a cuocere il riso (10–12 minuti).
+S|Versa il latte di cocco e il sale rimasto e cuoci 5 minuti.
+S|Taglia le uova a metà, adagiale nel sugo con il tuorlo verso l'alto e scalda per 3 minuti. Servi con il riso.
+
+R|sabich|Sabich (pita con melanzane, uova e tahina)
+S|Taglia la melanzana a rondelle di 1 cm, spennellale d'olio su entrambi i lati, sala e cuoci in forno a 220°C per 20–25 minuti, girandole una volta, finché sono morbide e dorate (la versione classica le frigge).
+S|Cuoci le uova 9 minuti, raffreddale in acqua fredda, sgusciale e affettale.
+S|Sbatti la tahina con metà del succo di limone, l'aglio grattugiato, un pizzico di sale e 3–4 cucchiai d'acqua fredda finché è liscia e fluida. Prima si addensa e poi si scioglie: continua a mescolare.
+S|Taglia a dadini pomodoro e cetriolo e mescolali con prezzemolo tritato, il resto del succo di limone e l'olio per un'insalatina veloce.
+S|Scalda le pite o le piadine, spalma la tahina, poi aggiungi melanzane, uova e insalata, finendo con altra tahina.
+
+R|gigantes|Gigantes plaki (fagioli al forno alla greca)
+S|Scalda il forno a 190°C. Scola e sciacqua i fagioli (i fagioli giganti greci sono difficili da trovare in Italia: vanno bene cannellini grossi o fagioli bianchi di Spagna).
+S|Scalda metà dell'olio in un tegame adatto al forno e cuoci la cipolla tritata 6 minuti finché è morbida, poi aggiungi l'aglio per 1 minuto.
+S|Aggiungi pomodoro, miele, sale e {100 ml} d'acqua e cuoci 5 minuti. Unisci i fagioli e quasi tutto il prezzemolo tritato (in Grecia si usa l'aneto, se ce l'hai).
+S|Irrora con l'olio rimasto e inforna scoperto per 30 minuti finché il sugo è denso e la superficie leggermente caramellata.
+S|Sbriciola sopra la feta, aggiungi il prezzemolo rimasto e servi con pane. Ottimi anche a temperatura ambiente.
+
+R|peanut_stew|Stufato di arachidi stile Africa occidentale con pollo
+S|Sciogli il dado in {400 ml} di acqua calda. Taglia il pollo a pezzi; la melanzana a cubetti; trita la cipolla; grattugia aglio e zenzero.
+S|Rosola il pollo nell'olio in una pentola dal fondo spesso a fuoco medio-alto per 6 minuti; mettilo da parte.
+S|Cuoci la cipolla 5 minuti, aggiungi aglio, zenzero e peperoncino per 1 minuto, poi melanzana e pomodoro. Cuoci 5 minuti.
+S|Sbatti il burro di arachidi nel brodo caldo finché è liscio, versalo in pentola, rimetti il pollo e cuoci semicoperto per 25 minuti, mescolando ogni tanto perché non si attacchi, finché è denso e saporito.
+S|Intanto cuoci il riso. Regola lo stufato di sale e piccante e servilo sul riso.
+
+R|cavolo_nero_pasta|Pasta con salsa di cavolo nero e olio
+S|Porta a bollore una pentola capiente d'acqua salata. Stacca le foglie di cavolo nero dalle coste dure.
+S|Lessa le foglie con gli spicchi d'aglio sbucciati per 4–5 minuti finché sono tenere e brillanti. Scolale con una pinza, tenendo l'acqua per la pasta.
+S|Frulla cavolo nero e aglio con un po' d'acqua di cottura, poi versa l'olio a filo continuando a frullare fino a ottenere una salsa verde scuro densa e lucida. Regola di sale.
+S|Cuoci la pasta nella stessa acqua al dente.
+S|Condisci la pasta scolata con la salsa e servi con parmigiano grattugiato e un filo del tuo olio migliore (l'olio nuovo è il senso di questo piatto).
+
+R|whole_cauliflower|Cavolfiore intero arrosto con tahina
+S|Scalda il forno a 220°C. Pareggia la base del cavolfiore perché stia dritto, lasciando qualche fogliolina.
+S|Immergilo in una pentola d'acqua bollente ben salata e lessalo 6 minuti. Scolalo capovolto in uno scolapasta per 10 minuti perché si asciughi.
+S|Sciogli il burro con l'olio, spennella tutto il cavolfiore, salalo e cuoci in una teglia piccola per 45–50 minuti, irrorandolo una o due volte, finché è ben dorato e un coltello entra facilmente.
+S|Sbatti la tahina con succo di limone, aglio grattugiato, prezzemolo tritato fine, sale e 3–4 cucchiai d'acqua fino a ottenere una salsa verde liscia.
+S|Prepara il cous cous con {150 ml} d'acqua bollente salata, coperto per 5 minuti. Taglia il cavolfiore a spicchi e servilo sul cous cous con la salsa.
+
+R|halloumi_traybake|Teglia di halloumi e ceci
+S|Scalda il forno a 200°C. Taglia le patate a pezzi di 2 cm, il peperone a strisce e la cipolla a spicchi.
+S|Condisci patate, cipolla e peperone con quasi tutto l'olio, l'origano e poco sale (l'halloumi è salato) e cuoci 30 minuti.
+S|Aggiungi i ceci scolati e i pomodorini, mescola e cuoci altri 15 minuti.
+S|Affetta l'halloumi, adagialo sopra, irroralo con l'olio rimasto e passa sotto il grill per 5–10 minuti finché è dorato e morbido.
+S|Cospargi di basilico e servi direttamente nella teglia.
+
+R|miso_pumpkin_pasta|Pasta con burro al miso e zucca arrosto
+S|Scalda il forno a 220°C. Sbuccia la zucca e tagliala a cubetti di 2 cm; lascia gli spicchi d'aglio interi con la buccia.
+S|Su una teglia schiaccia insieme metà del burro e metà del miso, poi mescola con zucca, aglio e olio. Cuoci 20–25 minuti, mescolando una volta, finché la zucca è caramellata e morbida.
+S|Cuoci la pasta in acqua poco salata (il miso è salato); tieni una tazza d'acqua di cottura.
+S|Spremi l'aglio arrosto fuori dalla buccia in una padella larga con il burro e il miso rimasti e un mestolo d'acqua di cottura. Mescola a fuoco basso fino a ottenere una salsa lucida.
+S|Unisci pasta e zucca, aggiungi scorza e succo di lime, parmigiano e peperoncino, allungando con altra acqua di cottura se serve.
+
+R|harissa_chicken|Pollo all'harissa con fagioli e arancia
+S|Scalda il forno a 200°C. Taglia le cipolle a spicchi. Grattugia la scorza e spremi l'arancia.
+S|Mescola l'harissa con olio, aceto, metà del succo d'arancia, la scorza, l'origano e il sale. Condisci il pollo con metà di questo.
+S|Mescola i fagioli scolati e le cipolle con il resto del condimento all'harissa e distribuiscili in una teglia. Adagia sopra il pollo.
+S|Cuoci 35–40 minuti finché il pollo è dorato e cotto e i fagioli croccanti ai bordi.
+S|Versa sopra il succo d'arancia rimasto e servi. Il piccante dell'harissa cambia molto da marca a marca: assaggia prima la tua.
+
+R|aloo_gobi|Aloo gobi (patate e cavolfiore speziati)
+S|Dividi il cavolfiore in cimette e taglia le patate a cubetti di 2 cm. Trita la cipolla; grattugia insieme aglio e zenzero fino a farne una pasta.
+S|Scalda l'olio in una padella larga con coperchio a fuoco medio. Tosta il cumino per 30 secondi, poi la cipolla per 6 minuti finché è dorata.
+S|Aggiungi la pasta di aglio e zenzero e la curcuma per 1 minuto, poi il pomodoro e il sale; cuoci 3 minuti.
+S|Aggiungi patate e cavolfiore con 4 cucchiai d'acqua, mescola per insaporire, copri e cuoci a fuoco basso per 20–25 minuti, mescolando delicatamente ogni tanto, finché sono teneri ma non sfatti. Intanto cuoci il riso.
+S|Scopri negli ultimi minuti per asciugarlo un po', poi cospargi di coriandolo e servi con il riso.
+
+R|snack_apple_walnuts|Mela e noci
+S|Lava le mele; affettale o mangiale intere.
+S|Servi con una piccola manciata di noci a testa: grassi e proteine saziano più a lungo della sola frutta.
+
+R|snack_yogurt_berries|Yogurt con frutti di bosco e miele
+S|Versa lo yogurt in due barattolini o ciotoline.
+S|Aggiungi i frutti di bosco e un filo di miele. Se lo porti al lavoro, tieni i frutti in un contenitore a parte così lo yogurt non diventa acquoso.
+
+R|snack_banana_pb|Banana con burro di arachidi
+S|Sbuccia e affetta le banane.
+S|Intingi le fette nel burro di arachidi o spalmane un velo sopra. Da portare via, metti il burro di arachidi in un vasetto.
+
+R|snack_ricotta_cakes|Gallette con ricotta e marmellata
+S|Lavora la ricotta finché è cremosa.
+S|Spalmala sulle gallette e aggiungi un po' di marmellata. Componi appena prima di mangiare perché restino croccanti.
+
+R|snack_hummus_veg|Hummus con bastoncini di verdure
+S|Frulla i ceci scolati con succo di limone, aglio, olio, sale e 2–3 cucchiai d'acqua fredda finché è molto liscio.
+S|Taglia carota e cetriolo a bastoncini.
+S|Metti l'hummus in vasetti con i bastoncini accanto. Si conserva 3–4 giorni in frigo.
+
+R|snack_pane_pomodoro|Pane e pomodoro
+S|Tosta o abbrustolisci leggermente il pane.
+S|Taglia il pomodoro a metà e strofina il lato tagliato sul pane perché la polpa lo impregni, oppure aggiungi pomodoro a pezzetti.
+S|Completa con olio, un pizzico di sale e origano.
+
+R|snack_orange_almonds|Arancia e mandorle
+S|Sbuccia le arance e dividile in spicchi (o portale intere al lavoro).
+S|Servi con una piccola manciata di mandorle a testa.
+
+R|snack_pear_parmesan|Pera e parmigiano
+S|Togli il torsolo alle pere e tagliale a spicchi.
+S|Spezza il parmigiano a scaglie con un coltello e servili insieme: un abbinamento classico italiano.
+
+R|snack_eggs_tomatoes|Uova sode e pomodorini
+S|Immergi le uova in acqua bollente e cuocile 9 minuti, poi raffreddale in acqua fredda e sgusciale.
+S|Servi con i pomodorini e un pizzico di sale e pepe. Le uova sgusciate si conservano 2 giorni in frigo.
+
+R|snack_smoothie|Frullato di banana e frutti di bosco
+S|Frulla banana, frutti di bosco e latte finché è liscio (con frutti di bosco surgelati viene più fresco e denso).
+S|Versa nei bicchieri e bevi subito.
+
+R|snack_bresaola_rolls|Involtini di bresaola e rucola
+S|Stendi le fette di bresaola.
+S|Metti su ciascuna qualche foglia di rucola e una scaglia di parmigiano, aggiungi una goccia di limone e arrotola stretto.
+
+R|snack_roasted_chickpeas|Ceci croccanti al forno
+S|Scalda il forno a 200°C. Scola, sciacqua e asciuga benissimo i ceci con un canovaccio: ceci asciutti diventano croccanti.
+S|Condiscili con olio, paprika e sale e stendili in un solo strato su una teglia foderata.
+S|Cuoci 25–30 minuti, scuotendo la teglia a metà, finché sono croccanti. Raffreddandosi lo diventano ancora di più. Si conservano in un barattolo per 3 giorni.
+
+R|snack_oat_cookies|Biscotti di avena e banana
+S|Scalda il forno a 180°C e fodera una teglia. Schiaccia bene la banana con una forchetta.
+S|Unisci avena e cannella e mescola bene; lascia riposare 5 minuti perché si rassodi.
+S|Forma 6 biscotti piccoli e piatti e cuoci 15–18 minuti finché sono dorati ai bordi. Lasciali raffreddare sulla teglia: si rassodano raffreddandosi.
+
+R|snack_mozzarella_tomatoes|Mozzarella e pomodorini
+S|Taglia la mozzarella a tocchetti e i pomodorini a metà.
+S|Condisci con basilico spezzettato, olio e un pizzico di sale. Al lavoro, condiscila appena prima di mangiare.
+
+R|snack_pane_cioccolato|Pane e cioccolato
+S|Taglia il pane in due pezzi e spezza il cioccolato a quadretti.
+S|Mangiali insieme, la classica merenda italiana; oppure scalda il pane perché il cioccolato si sciolga un po'.
+
+R|snack_avocado_cakes|Gallette con avocado
+S|Schiaccia l'avocado con succo di limone e sale.
+S|Spalmalo sulle gallette e cospargi con un pizzico di peperoncino.
+
+R|ready_pizza|Pizza surgelata con insalata
+S|Scalda il forno come indicato sulla confezione (di solito 220°C) e cuoci le pizze ancora surgelate, circa 10–12 minuti.
+S|Intanto condisci la lattuga con olio e un pizzico di sale.
+
+R|ready_tortellini|Tortellini freschi burro e parmigiano
+S|Lessa i tortellini in acqua salata per il tempo indicato (di solito 3–4 minuti).
+S|Condisci con burro fuso e parmigiano grattugiato.
+
+R|ready_lasagne|Lasagne pronte con insalata
+S|Scalda le lasagne come indicato sulla confezione, di solito 25–30 minuti a 200°C o pochi minuti al microonde.
+S|Servi con lattuga condita.
+
+R|ready_chicken|Pollo arrosto con insalata e pane
+S|Se si è raffreddato, scalda il pollo in forno a 180°C per 10 minuti, poi taglialo a pezzi.
+S|Servi con insalata condita e pane. La carne avanzata si conserva 2 giorni in frigo.
+
+R|ready_soup|Minestrone pronto con pane
+S|Scalda la zuppa in un pentolino per 5–6 minuti, mescolando.
+S|Servi con pane e parmigiano grattugiato.
+
+R|ready_sushi|Box di sushi del supermercato
+S|Conserva in frigo e consuma il giorno dell'acquisto.
+
+R|ready_salad|Insalatona pronta
+S|Conserva in frigo; aggiungi il condimento appena prima di mangiare.
+
+R|ready_burgers|Burger vegetali con insalata e pane
+S|Cuoci i burger ancora surgelati come indicato (in padella o in forno, circa 10–12 minuti).
+S|Servili nelle piadine calde o nei panini con lattuga e pomodoro.
+
+R|ready_fishfingers|Bastoncini di pesce con piselli
+S|Cuoci i bastoncini surgelati in forno come indicato (circa 12–15 minuti).
+S|Lessa i piselli per 3 minuti, scolali e condiscili con il burro.
+R|bircher_muesli|Bircher muesli con mela e yogurt
+S|La sera prima mescola i fiocchi d'avena con il latte, metà dello yogurt e la cannella in una ciotola o in due barattoli. Copri e metti in frigo.
+S|Al mattino grattugia la mela (con la buccia) direttamente nell'avena e mescola: rende il muesli fresco e dolce.
+S|Trita grossolanamente le mandorle. Completa ogni porzione con il resto dello yogurt, le mandorle e un filo di miele.
+R|savoury_oats|Avena salata con spinaci e uovo morbido
+S|Porta a bollore un pentolino d'acqua e cuoci le uova per 6 minuti e mezzo, poi raffreddale in acqua fredda e sgusciale.
+S|Intanto cuoci l'avena in {400 ml} d'acqua con un pizzico di sale per 4–5 minuti, mescolando, finché è cremosa.
+S|Unisci gli spinaci e mescola finché appassiscono, poi il parmigiano grattugiato.
+S|Dividi nelle ciotole, aggiungi le uova tagliate a metà e completa con olio e peperoncino.
+R|yogurt_pancakes|Pancake di avena e yogurt greco con frutti di bosco
+S|Frulla l'avena fino a ottenere una farina grossolana. Aggiungi uova, metà dello yogurt, la banana e un pizzico di sale e frulla fino a una pastella densa; lascia riposare 5 minuti.
+S|Scalda una padella antiaderente a fuoco medio con poche gocce d'olio. Versa piccoli dischi di pastella e cuoci 2 minuti finché compaiono le bolle, poi gira e cuoci ancora 1–2 minuti.
+S|Tieni in caldo i pancake mentre cuoci gli altri.
+S|Servi con il resto dello yogurt, i frutti di bosco e il miele.
+R|egg_muffins|Muffin di uova con spinaci, pomodorini e feta
+S|Scalda il forno a 190 °C e ungi 6 stampini da muffin (o usa pirottini di carta).
+S|Trita finemente gli spinaci, taglia in quattro i pomodorini e sbriciola la feta; dividi tutto negli stampini.
+S|Sbatti le uova con origano, poco sale e pepe e versale sul ripieno.
+S|Cuoci 18–20 minuti finché sono gonfi e appena rassodati. Si conservano 3 giorni in frigo: buoni freddi o tiepidi.
+R|pear_porridge|Porridge con pera, noci e cannella
+S|Metti in un pentolino avena, latte, cannella e un pizzico di sale a fuoco medio.
+S|Cuoci 5 minuti, mescolando spesso, finché è denso e cremoso; aggiungi un goccio d'acqua se si addensa troppo.
+S|Intanto elimina il torsolo della pera, tagliala a dadini e trita grossolanamente le noci.
+S|Versa nelle ciotole e completa con pera, noci e miele.
+R|snack_yogurt_cocoa|Yogurt greco con cacao e banana
+S|Mescola cacao e miele nello yogurt finché è liscio.
+S|Affetta la banana sopra e mangia subito, oppure porta la banana intera e tagliala al lavoro.
+R|snack_tuna_cakes|Gallette di riso con tonno, limone e cetriolo
+S|Scola il tonno e schiaccialo con una spruzzata di limone e abbondante pepe nero.
+S|Affetta sottilmente il cetriolo. Spalma il tonno sulle gallette e aggiungi il cetriolo appena prima di mangiarle, così restano croccanti.
+R|snack_energy_bites|Palline di avena, burro di arachidi e cioccolato
+S|Trita finemente il cioccolato. Mescolalo in una ciotola con avena, burro di arachidi, miele e un pizzico di sale finché l'impasto sta insieme.
+S|Se si sbriciola aggiungi un cucchiaino d'acqua; se è appiccicoso, ancora un po' d'avena.
+S|Forma 6 palline con le mani umide e metti in frigo 10 minuti. Si conservano una settimana in frigo.
+R|snack_ricotta_berries|Ricotta con frutti di bosco e mandorle
+S|Dividi la ricotta in due ciotoline o contenitori.
+S|Completa con i frutti di bosco, le mandorle tritate e un po' di miele.
+R|snack_baked_apple|Mela al forno con cannella, noci e yogurt
+S|Scalda il forno a 190 °C. Togli il torsolo alle mele e incidi la buccia tutt'intorno a metà altezza, così non si spaccano.
+S|Mescola noci tritate, cannella e miele e riempi i buchi.
+S|Cuoci in una pirofila piccola con 3 cucchiai d'acqua per 25 minuti finché sono morbide.
+S|Servi tiepide con un cucchiaio di yogurt.
+R|risotto_asparagi|Risotto agli asparagi e limone
+S|Elimina la parte legnosa degli asparagi. Fai sobbollire le estremità in {900 ml} d'acqua con il dado per 10 minuti per un brodo veloce; tienilo caldo. Taglia i gambi a pezzi di 2 cm, tenendo da parte le punte.
+S|Fai appassire la cipolla tritata nell'olio per 5 minuti, aggiungi il riso e tostalo 2 minuti finché i bordi diventano traslucidi.
+S|Aggiungi il brodo un mestolo alla volta, mescolando, lasciando assorbire ogni volta. Dopo 10 minuti unisci i gambi degli asparagi; dopo 15, le punte.
+S|Dopo circa 18 minuti, quando il riso è tenero ma al dente, togli dal fuoco. Manteca con burro, parmigiano e scorza di limone grattugiata; lascia riposare 1 minuto e servi.
+R|pasta_tonno_limone|Pasta al tonno e limone con rucola e capperi
+S|Cuoci la pasta in abbondante acqua bollente salata.
+S|Intanto scalda l'olio con l'aglio affettato e il peperoncino a fuoco basso per 2 minuti. Aggiungi il tonno scolato, i capperi sciacquati e la scorza grattugiata del limone.
+S|Scola la pasta tenendo da parte una tazza di acqua di cottura. Saltala in padella con il succo di limone e un goccio d'acqua finché è lucida.
+S|Unisci la rucola fuori dal fuoco, così appassisce appena. Buona anche fredda il giorno dopo.
+R|polpette_lenticchie|Polpette di lenticchie al sugo
+S|Scola bene le lenticchie e schiacciale grossolanamente con una forchetta. Mescola con uovo, pangrattato, parmigiano, sale e pepe; se l'impasto è umido aggiungi altro pangrattato.
+S|Forma 12 polpette e mettile in frigo 10 minuti così tengono la forma.
+S|Scalda l'olio con l'aglio schiacciato, aggiungi la passata, sale e qualche foglia di basilico e cuoci 10 minuti.
+S|Adagia le polpette nel sugo, copri e cuoci dolcemente 12 minuti, girandole una volta con delicatezza. Servi con il pane per la scarpetta.
+R|salmon_fennel|Salmone al forno con finocchi, arancia e cous cous
+S|Scalda il forno a 200 °C. Affetta sottilmente i finocchi, condiscili con metà dell'olio e sale su una teglia e cuoci 15 minuti.
+S|Sposta i finocchi, aggiungi il salmone, condisci, spargi olive e scorza d'arancia e cuoci 10–12 minuti finché il pesce si sfalda.
+S|Intanto versa {180 ml} d'acqua bollente sul cous cous con un pizzico di sale, copri per 5 minuti, poi sgrana con una forchetta e il resto dell'olio.
+S|Spremi il succo d'arancia sulla teglia, cospargi di prezzemolo e servi sul cous cous.
+R|cod_crumb|Merluzzo gratinato alle erbe con piselli e patate
+S|Scalda il forno a 200 °C. Taglia le patate a cubetti, condiscile con metà dell'olio e sale e cuoci 25 minuti, girandole una volta.
+S|Mescola il pangrattato con prezzemolo tritato, aglio grattugiato, scorza di limone e il resto dell'olio.
+S|Dopo 12 minuti di cottura delle patate, metti il merluzzo sulla teglia, premi sopra la panatura e cuoci 12–13 minuti finché è dorato e si sfalda.
+S|Lessa i piselli 3 minuti, scolali e condiscili con un filo d'olio. Servi con spicchi di limone.
+R|shawarma_bowl|Bowl di pollo shawarma con cous cous e yogurt
+S|Mescola cumino, paprika, cannella, 1 spicchio d'aglio grattugiato, metà del succo di limone, l'olio e sale. Condisci il pollo e lascia riposare 10 minuti (o tutta la notte).
+S|Cuoci il pollo in padella ben calda o al grill per 5–6 minuti per lato finché è abbrustolito e cotto; lascia riposare 5 minuti e affettalo.
+S|Versa {180 ml} d'acqua bollente sul cous cous, copri 5 minuti, poi sgrana. Taglia a dadini cetriolo e pomodorini; affetta sottilmente la cipolla.
+S|Unisci l'altro spicchio d'aglio e un pizzico di sale allo yogurt. Componi le bowl con cous cous, insalata e pollo e la salsa sopra (se la porti al lavoro, tienila a parte).
+R|pesto_traybake|Teglia di pollo, pesto e verdure
+S|Scalda il forno a 210 °C. Taglia le patate a pezzetti, condiscile con l'olio e sale e cuoci 15 minuti.
+S|Taglia zucchine e peperone a pezzi e il pollo a bocconi grandi; condisci con metà del pesto.
+S|Aggiungi tutto alla teglia con i pomodorini e cuoci 18–20 minuti finché il pollo è cotto e le verdure dorate.
+S|Completa con il resto del pesto e servi.
+R|teriyaki_tofu|Tofu in stile teriyaki con riso e broccoli
+S|Metti a cuocere il riso. Pressa il tofu tra fogli di carta da cucina per 10 minuti, taglialo a cubetti e passalo nella farina con un pizzico di sale.
+S|Mescola salsa di soia, miele, zenzero e aglio grattugiati con 3 cucchiai d'acqua.
+S|Rosola il tofu nell'olio di sesamo (più un po' d'olio d'oliva se serve) a fuoco medio-alto, girandolo, per 8 minuti finché è croccante. Cuoci i broccoli al vapore per 4 minuti.
+S|Versa la salsa e lascia sobbollire 1–2 minuti finché è densa. Servi sul riso con i broccoli e i semi di sesamo.
+R|bibimbap|Bowl di riso stile bibimbap con manzo e verdure
+S|Cuoci il riso. Taglia la carota a fiammiferi e affetta i funghi.
+S|In una padella calda con un po' d'olio di sesamo cuoci la carota 2 minuti, poi i funghi 3 minuti, poi fai appassire gli spinaci 1 minuto: sala leggermente ogni verdura e mettila da parte.
+S|Rosola il macinato a fuoco alto per 5 minuti, aggiungi aglio grattugiato, salsa di soia e miele e cuoci ancora 1 minuto. Friggi le uova.
+S|Disponi riso, verdure e manzo nelle ciotole, completa con l'uovo, il peperoncino e il resto dell'olio di sesamo; mescola a tavola.
+R|yakisoba|Noodles stile yakisoba con maiale e cavolo
+S|Cuoci i noodles come da confezione, scolali e sciacquali brevemente. Taglia il maiale a strisce sottili, il cavolo a listarelle, la carota a bastoncini e affetta la cipolla.
+S|Mescola salsa di soia, miele, aceto e 2 cucchiai d'acqua.
+S|Salta il maiale nell'olio a fuoco alto per 3 minuti, poi aggiungi cipolla, carota e cavolo e cuoci 4 minuti finché sono appena morbidi.
+S|Aggiungi noodles e salsa e salta per 2 minuti finché tutto è condito e caldo.
+R|keema_peas|Keema matar (macinato speziato con piselli) e riso
+S|Metti a cuocere il riso. Cuoci la cipolla tritata nell'olio per 7 minuti finché è dorata.
+S|Aggiungi aglio e zenzero grattugiati e il curry per 1 minuto, poi il macinato; sgranalo e rosolalo 5 minuti.
+S|Aggiungi il pomodoro, il sale e {100 ml} d'acqua e cuoci 10 minuti. Unisci i piselli e cuoci altri 4 minuti.
+S|Servi sul riso con un cucchiaio di yogurt e il coriandolo.
+R|harira|Harira (zuppa marocchina di lenticchie e ceci)
+S|Trita cipolla e sedano e falli appassire nell'olio per 6 minuti.
+S|Aggiungi zenzero grattugiato, cannella e curcuma per 1 minuto, poi il pomodoro, le lenticchie sciacquate, i ceci scolati e {1000 ml} d'acqua.
+S|Cuoci 25–30 minuti, mescolando ogni tanto, finché le lenticchie si sono disfatte e la zuppa è densa. Regola di sale e pepe.
+S|Unisci le erbe tritate e il succo di limone e servi con il pane.
+R|fasolakia|Fasolakia (fagiolini greci al pomodoro) con feta
+S|Spunta i fagiolini; taglia le patate a pezzi; affetta cipolla e aglio.
+S|Fai appassire la cipolla nell'olio in una pentola larga per 6 minuti, aggiungi l'aglio per 1 minuto.
+S|Aggiungi fagiolini, patate, pomodoro, sale e {200 ml} d'acqua. Copri e cuoci a fuoco dolce 35 minuti, finché i fagiolini sono molto teneri e il sugo è denso.
+S|Servi tiepido con la feta sbriciolata, la menta spezzettata e il pane. Ancora più buono il giorno dopo.
+R|spanakorizo|Spanakorizo (riso greco agli spinaci) con feta
+S|Fai appassire la cipolla tritata nell'olio per 5 minuti. Aggiungi il riso e mescola 1 minuto.
+S|Aggiungi gli spinaci a manciate lasciandoli appassire, poi {400 ml} d'acqua calda e sale. Copri e cuoci a fuoco basso per 15–18 minuti finché il riso è tenero.
+S|Intanto cuoci le uova per 8 minuti, poi raffreddale e tagliale a metà.
+S|Unisci il succo di limone e la menta tritata; servi con la feta e le uova.
+R|quesadillas|Quesadillas di fagioli neri e formaggio con insalata
+S|Scola i fagioli e schiacciane metà con il cumino e un pizzico di sale; unisci i fagioli interi, il mais e il peperone a dadini.
+S|Stendi il ripieno su metà di ogni piadina, aggiungi la mozzarella sfilacciata e chiudi a metà.
+S|Cuoci in una padella asciutta a fuoco medio per 3 minuti per lato, premendo, finché sono croccanti e il formaggio è fuso.
+S|Servi a spicchi con la lattuga, l'avocado a fette e il lime.
+R|tortilla_soup|Zuppa messicana di pollo e tortillas
+S|Fai appassire la cipolla tritata nell'olio per 5 minuti, aggiungi aglio, cumino e paprika per 1 minuto.
+S|Aggiungi il pomodoro, {700 ml} d'acqua, sale e il petto di pollo intero. Cuoci 15 minuti, poi togli il pollo e sfilaccialo con due forchette.
+S|Rimetti il pollo con i fagioli scolati e il mais e cuoci 5 minuti. Intanto taglia le piadine a strisce e tostale in padella asciutta o in forno finché sono croccanti.
+S|Aggiungi succo di lime a piacere e servi con le strisce croccanti e l'avocado a dadini.
+R|sheet_gnocchi|Gnocchi in teglia con salsiccia, peperoni e broccoli
+S|Scalda il forno a 220 °C. Taglia peperone e cipolla a pezzi e i broccoli a cimette piccole.
+S|Condisci gli gnocchi crudi e le verdure con olio, origano, sale e pepe su una teglia grande in un solo strato.
+S|Distribuisci sopra la salsiccia, sbriciolata a pezzetti senza budello.
+S|Cuoci 20–25 minuti, mescolando a metà, finché gli gnocchi sono dorati e croccanti ai bordi.
+R|stuffed_sweet_potato|Patate dolci ripiene con fagioli neri e yogurt
+S|Scalda il forno a 200 °C. Buca le patate dolci e cuocile 40–45 minuti finché sono morbide (o al microonde 8–10 minuti, girandole una volta).
+S|Scalda fagioli scolati e mais nell'olio con cumino, paprika e un pizzico di sale per 4 minuti.
+S|Mescola lo yogurt con metà del succo di lime e un pizzico di sale.
+S|Apri le patate, riempile con i fagioli, completa con yogurt e coriandolo e servi con rucola e lime.
+R|tahini_bowl|Bowl di quinoa con patata dolce, ceci e tahina
+S|Scalda il forno a 210 °C. Taglia a cubetti la patata dolce, condiscila con i ceci scolati, la paprika, quasi tutto l'olio e sale e cuoci 25 minuti.
+S|Sciacqua la quinoa e cuocila in {300 ml} d'acqua salata per 15 minuti; copri e lascia riposare 5 minuti.
+S|Togli le coste al cavolo nero, tritalo e massaggialo con l'olio rimasto e un pizzico di sale finché si ammorbidisce.
+S|Sbatti la tahina con il succo di limone, l'aglio grattugiato e acqua quanto basta per una salsa fluida. Componi le bowl e condisci.
+R|nicoise|Insalata nizzarda
+S|Lessa le patate in acqua salata per 15 minuti; aggiungi i fagiolini negli ultimi 4. Scola e lascia raffreddare.
+S|Cuoci le uova per 8 minuti, raffreddale e tagliale in quattro.
+S|Sbatti olio e aceto con sale e pepe.
+S|Disponi lattuga, patate a fette, fagiolini, pomodorini a metà, tonno, uova, olive e acciughe; condisci appena prima di mangiare (porta il condimento a parte).
+R|lasagne_verdure|Lasagne alle verdure con ricotta
+S|Fai appassire la cipolla tritata in metà dell'olio, aggiungi la passata, il basilico e il sale e cuoci 10 minuti.
+S|Taglia le zucchine a dadini e cuocile nel resto dell'olio per 6 minuti; aggiungi gli spinaci finché appassiscono. Mescola la ricotta con metà del parmigiano, sale, pepe e 3 cucchiai d'acqua.
+S|Scalda il forno a 190 °C. In una pirofila piccola alterna sugo, sfoglia, ricotta, verdure e mozzarella; ripeti, finendo con sugo e il resto del parmigiano.
+S|Copri con alluminio e cuoci 25 minuti, poi scopri e cuoci altri 10 minuti finché bolle. Lascia riposare 10 minuti prima di tagliare.
+R|peperonata_uova|Peperonata con uova e pane
+S|Taglia peperoni e cipolla a listarelle.
+S|Cuocili nell'olio in una padella larga coperta a fuoco medio-basso per 20 minuti, mescolando ogni tanto, finché sono morbidi e dolci.
+S|Aggiungi il pomodoro, l'aceto e il sale e cuoci scoperto 10 minuti finché si addensa.
+S|Fai 4 incavi, rompici dentro le uova, copri e cuoci 5–6 minuti finché gli albumi sono rappresi. Completa con il basilico e servi con il pane.
+R|pasta_piselli|Pasta e piselli
+S|Sciogli il dado in {700 ml} d'acqua calda. Cuoci la cipolla tritata e la pancetta a dadini nell'olio per 5 minuti.
+S|Aggiungi i piselli e un mestolo di brodo e cuoci 5 minuti.
+S|Aggiungi la pasta e il resto del brodo e cuoci, mescolando spesso, finché la pasta è al dente e il liquido cremoso: aggiungi acqua calda se si asciuga troppo.
+S|Fuori dal fuoco unisci il parmigiano e abbondante pepe nero; lascia riposare 2 minuti.
+R|acqua_pazza|Orata all'acqua pazza
+S|Sala il pesce dentro e fuori. Taglia a metà i pomodorini; affetta l'aglio.
+S|Scalda l'olio in una padella larga con coperchio, aggiungi aglio, peperoncino e pomodorini e cuoci 3 minuti finché iniziano ad aprirsi.
+S|Aggiungi il pesce, le olive, i capperi, i gambi di prezzemolo e {150 ml} d'acqua. Copri e cuoci dolcemente 12–15 minuti finché la polpa si stacca dalla lisca.
+S|Cospargi di prezzemolo tritato e servi con il pane per il brodetto.
+R|cod_chickpeas|Spezzatino di merluzzo e ceci alla spagnola
+S|Fai appassire la cipolla tritata nell'olio per 5 minuti, aggiungi l'aglio affettato e la paprika per 1 minuto.
+S|Aggiungi il pomodoro, i ceci scolati, {150 ml} d'acqua e sale e cuoci 10 minuti.
+S|Unisci gli spinaci, poi adagia il merluzzo a pezzi. Copri e cuoci 6–8 minuti finché il pesce è appena opaco.
+S|Servi nelle fondine con il pane.
+R|prawn_tacos|Tacos di gamberi con insalata di cavolo al lime
+S|Scongela e asciuga i gamberi; condiscili con paprika, cumino e un pizzico di sale.
+S|Taglia finemente il cavolo e mescolalo con metà del succo di lime e un pizzico di sale. Unisci il resto del succo di lime allo yogurt.
+S|Salta i gamberi nell'olio a fuoco alto per 2–3 minuti finché diventano rosa. Scalda le piadine in una padella asciutta.
+S|Farcisci le piadine con il cavolo, i gamberi, l'avocado a fette e lo yogurt al lime.
+R|lentil_bolognese|Bolognese di lenticchie
+S|Trita finemente cipolla, carota e sedano e falli appassire nell'olio per 8 minuti; aggiungi l'aglio per 1 minuto.
+S|Aggiungi le lenticchie sciacquate, la passata, l'origano, {300 ml} d'acqua e sale.
+S|Cuoci 25 minuti, mescolando ogni tanto e aggiungendo un goccio d'acqua se serve, finché le lenticchie sono morbide e il sugo denso.
+S|Cuoci la pasta, condiscila con il sugo e servi con il parmigiano.
+R|miso_noodle_soup|Zuppa di noodles al miso con tofu e verdure
+S|Porta {900 ml} d'acqua a sobbollire con lo zenzero e i funghi affettati e cuoci 5 minuti. In un altro pentolino cuoci le uova per 6 minuti e mezzo.
+S|Cuoci i noodles come da confezione e dividili nelle ciotole.
+S|Aggiungi il tofu a cubetti e gli spinaci al brodo per 2 minuti, poi spegni il fuoco. Stempera il miso in un mestolo di brodo e rimettilo nella pentola (senza farlo più bollire).
+S|Insaporisci con la salsa di soia, versa sui noodles, aggiungi le uova a metà e qualche goccia d'olio di sesamo.

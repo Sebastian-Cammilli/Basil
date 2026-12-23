@@ -1,0 +1,1652 @@
+# R|id|name|meals(B L D)|minutes|cuisine|pack(C cold-ok, W reheats)   I|ingredient qty|...   S|step    (all quantities serve 2)
+R|overnight_oats|Overnight oats with berries|B|5|Breakfast|
+S|In two jars or bowls, stir together the oats, milk and yogurt until no dry oats remain.
+S|Stir in half the honey, cover and refrigerate for at least 6 hours or overnight — the oats soften and thicken.
+S|In the morning, stir; if too thick, loosen with a splash of milk.
+S|Top with the berries and the remaining honey. Keeps 2 days in the fridge.
+I|oats 100|milk 250|yogurt 100|berries 125|honey 15
+
+R|pb_banana_toast|Peanut butter & banana toast|B|5|Breakfast|
+S|Toast the bread until golden and crisp at the edges.
+S|While it's still warm, spread the peanut butter so it softens slightly.
+S|Slice the bananas into rounds about 5 mm thick and lay them over the toast. Optional: a pinch of cinnamon or salt.
+I|bread 120|peanut_butter 40|banana 2
+
+R|yogurt_bowl|Greek yogurt, apple & walnuts|B|5|Breakfast|
+S|Roughly chop the walnuts; toast them in a dry pan over medium heat for 2–3 minutes until fragrant (optional).
+S|Core the apple and cut it into small cubes.
+S|Divide the yogurt between two bowls, top with apple and walnuts, then drizzle with honey.
+I|yogurt 300|walnuts 30|honey 20|apple 1
+
+R|scrambled_eggs|Scrambled eggs on toast|B|10|Breakfast|
+S|Crack the eggs into a bowl, add the salt and whisk with a fork until the yolks and whites are fully combined.
+S|Put the bread in the toaster.
+S|Melt the butter in a non-stick pan over low-medium heat until it foams but doesn't brown.
+S|Pour in the eggs, wait 10 seconds, then slowly push them from the edges to the centre with a spatula.
+S|Keep stirring gently for 2–3 minutes; take the pan off the heat while the eggs still look slightly wet — they finish cooking on their own.
+S|Spoon onto the toast and finish with black pepper.
+I|egg 4|butter 10|bread 120|salt 2|pepper 1
+
+R|apple_porridge|Oat porridge with apple & cinnamon|B|10|Breakfast|
+S|Grate the apple (skin on) on the large holes of a grater.
+S|Put the oats and {400 ml} oat drink in a small pan with half the cinnamon.
+S|Bring to a gentle simmer over medium heat, then lower the heat and cook for 5 minutes, stirring often so it doesn't stick.
+S|Stir in the grated apple and cook 1 more minute. Add a splash of water if it gets too thick.
+S|Serve topped with sliced banana and the rest of the cinnamon.
+I|oats 100|plant_milk 400|apple 1|banana 1|cinnamon 2
+
+R|avocado_toast|Avocado toast with fried egg|B|10|Breakfast|
+S|Toast the bread.
+S|Halve the avocado, remove the stone and scoop the flesh into a bowl. Mash with a fork with the lemon juice and salt, leaving it a little chunky.
+S|Heat a non-stick pan over medium heat with a few drops of oil. Crack in the eggs and fry for 3 minutes until the whites are set and the yolks still runny; cover for the last minute if you prefer firmer yolks.
+S|Spread the avocado on the toast, top each slice with an egg and sprinkle with chilli flakes.
+I|bread 120|avocado 1|egg 2|lemon 0.5|salt 1|chilli_flakes 0.5
+
+R|ricotta_toast|Ricotta & jam toast|B|5|Breakfast|
+S|Toast the bread.
+S|Stir the ricotta with a fork until creamy (add a pinch of salt or a few drops of milk if it's dry).
+S|Spread the ricotta thickly and finish with a spoonful of jam on each slice.
+I|bread 120|ricotta 125|jam 40
+
+R|banana_pancakes|Banana oat pancakes|B|15|Breakfast|
+S|Blend the eggs, bananas and oats until smooth. Let the batter rest for 5 minutes so the oats absorb liquid and it thickens.
+S|Heat a non-stick pan over medium-low heat and wipe it with a little oil on kitchen paper.
+S|Pour 2 tablespoons of batter per pancake. Cook for 2 minutes until bubbles appear on top and the edges look set.
+S|Flip carefully and cook 1–2 minutes more. Keep the cooked ones warm on a plate under a clean tea towel.
+S|Serve with berries and a drizzle of honey.
+I|egg 2|banana 2|oats 60|berries 100|honey 10|olive_oil 5
+
+R|feta_omelette|Spinach & feta omelette|B|10|Breakfast|
+S|Beat the eggs with black pepper (no salt — the feta is salty).
+S|Heat the oil in a non-stick pan over medium heat and wilt the spinach for 1–2 minutes, stirring.
+S|Spread the spinach out, pour in the eggs and tilt the pan so they cover the base.
+S|Cook for 3 minutes, lifting the edges with a spatula so raw egg runs underneath, until almost set.
+S|Crumble the feta over one half, fold the omelette over and cook 1 more minute. Cut in two to serve.
+I|egg 4|spinach 80|feta 60|olive_oil 10|pepper 1
+
+R|tofu_scramble|Tofu scramble on toast|B|15|Breakfast|
+S|Drain the tofu and pat it dry with kitchen paper, then crumble it with your fingers into small, uneven pieces.
+S|Heat the oil in a pan over medium-high heat. Add the tofu, paprika and salt and cook for 5 minutes, stirring now and then, until lightly golden.
+S|Add the halved cherry tomatoes and cook 2 minutes until they start to soften.
+S|Stir in the spinach and cook for 1 minute until just wilted. Meanwhile, toast the bread.
+S|Taste, adjust the salt and serve on the toast.
+I|tofu 200|spinach 80|cherry_tomato 120|paprika 1|olive_oil 10|bread 120|salt 1
+
+R|spaghetti_pomodoro|Spaghetti al pomodoro|LD|20|Italian|W
+S|Bring a large pot of water to the boil for the pasta.
+S|Peel and thinly slice the garlic. Warm the oil in a wide pan over low heat and cook the garlic for 2 minutes until fragrant but not browned.
+S|Add the passata and a pinch of salt. Simmer gently for 12 minutes, stirring occasionally, until the sauce thickens and loses its raw taste.
+S|Salt the boiling water and cook the spaghetti for 1 minute less than the packet time. Save a mug of pasta water before draining.
+S|Toss the spaghetti in the sauce over medium heat for 1 minute, adding a splash of pasta water until glossy.
+S|Off the heat, tear in the basil and add a drizzle of raw olive oil.
+I|spaghetti 180|passata 350|garlic 2|basil 0.3|olive_oil 20|salt 10
+
+R|carbonara|Spaghetti carbonara|LD|20|Italian|
+S|Bring a large pot of water to the boil. Cut the guanciale into strips about 1 cm wide.
+S|Cook the guanciale in a cold, dry pan over medium-low heat for 8–10 minutes until the fat has melted and the strips are crisp. Turn off the heat.
+S|In a bowl, whisk 2 yolks and 1 whole egg with the grated pecorino and plenty of black pepper into a thick cream.
+S|Salt the water lightly (guanciale and pecorino are salty) and cook the spaghetti until al dente. Save a mug of pasta water.
+S|Drain the pasta into the guanciale pan and toss to coat in the fat. Let it cool for 30 seconds off the heat.
+S|Pour in the egg mixture with 2–3 tablespoons of pasta water and stir quickly until creamy. If it's too thick add more water; it must never scramble — keep it off the heat.
+I|spaghetti 180|guanciale 100|egg 3|pecorino 40|pepper 2|salt 10
+
+R|arrabbiata|Penne all'arrabbiata|LD|20|Italian|W
+S|Bring a large pot of water to the boil. Peel and slice the garlic; chop the parsley.
+S|Warm the oil in a wide pan over low heat with the garlic and chilli flakes for 1–2 minutes, until the garlic is pale gold.
+S|Add the chopped tomatoes and a pinch of salt, turn up to medium and simmer for 10 minutes until thick.
+S|Salt the water and cook the penne until al dente. Save a little pasta water.
+S|Drain, toss the penne in the sauce for 1 minute with a splash of pasta water, then stir in the parsley.
+I|penne 180|chopped_tom 400|garlic 2|chilli_flakes 2|parsley 0.3|olive_oil 20|salt 10
+
+R|pasta_ceci|Pasta e ceci|LD|30|Italian|W
+S|Finely chop the onion and garlic. Strip the rosemary leaves and chop them finely. Dissolve the stock cube in {700 ml} hot water.
+S|Warm the oil in a pot over medium-low heat and cook the onion for 5 minutes until soft, then add garlic and rosemary for 1 minute.
+S|Add the drained chickpeas and chopped tomatoes and stir for 2 minutes. Pour in {600 ml} of the stock and simmer for 10 minutes.
+S|Scoop out a third of the chickpeas, mash or blend them and stir back in — this makes it creamy.
+S|Add the pasta and cook it in the soup, stirring often, for the packet time. Add the remaining stock or water if it gets too dry — it should be thick, not soupy.
+S|Rest 2 minutes off the heat and serve with a drizzle of raw olive oil and black pepper.
+I|penne 120|chickpeas 240|chopped_tom 200|garlic 1|rosemary 0.3|onion 80|olive_oil 20|veg_stock 1
+
+R|pesto_pasta|Pasta al pesto with potatoes & green beans|LD|25|Italian|CW
+S|Bring a large pot of salted water to the boil. Peel the potato and cut it into 1 cm cubes; trim the green beans and cut them into 3 cm pieces.
+S|Put the potato and beans into the boiling water and cook for 5 minutes.
+S|Add the pasta to the same pot and cook for the packet time, so everything is ready together.
+S|In a large bowl, loosen the pesto with 2–3 tablespoons of the hot cooking water.
+S|Drain everything and toss with the pesto until evenly coated. Don't heat the pesto in a pan — it turns dark and bitter.
+I|penne 180|pesto 90|green_beans 150|potato 150|salt 10
+
+R|lasagne|Lasagne alla bolognese|D|85|Italian|W
+S|Finely chop the onion, carrot and celery. Warm the oil in a pan over medium heat and cook them for 6–8 minutes until soft.
+S|Turn up the heat, add the mince and break it up with a wooden spoon. Cook for 5 minutes until browned all over.
+S|Add the passata, {100 ml} water and a pinch of salt. Cover partially and simmer on low for 30 minutes, stirring occasionally.
+S|Meanwhile make the béchamel: melt the butter in a pan, whisk in the flour and cook 1 minute. Gradually whisk in the {300 ml} milk and stir over medium heat for 5 minutes until it coats a spoon. Season with salt (and nutmeg if you have it).
+S|Heat the oven to 190°C. In a small baking dish spread a spoon of ragù, then layer sheets, ragù, béchamel and parmesan; repeat, finishing with ragù, béchamel and parmesan.
+S|Cover with foil and bake for 20 minutes, then uncover and bake 10 minutes more until bubbling and golden.
+S|Let it rest 10 minutes before cutting so the layers hold.
+I|lasagne_sheets 150|beef_mince 250|passata 400|onion 80|carrot 80|celery 50|milk 300|butter 30|flour 30|parmesan 40|olive_oil 15
+
+R|penne_ragu|Penne al ragù|LD|45|Italian|W
+S|Finely chop the onion, carrot and celery (or pulse them in a food processor).
+S|Warm the oil in a pan over medium heat and cook the vegetables for 6–8 minutes until soft and sweet.
+S|Turn up the heat, add the mince and break it up. Cook for 5 minutes until no longer pink and starting to brown.
+S|Add the passata, {100 ml} water and a pinch of salt. Simmer partly covered on low for 30 minutes, stirring now and then; add water if it gets too thick.
+S|In the last 12 minutes, cook the penne in salted boiling water until al dente.
+S|Drain, toss with the ragù for 1 minute and serve with grated parmesan.
+I|penne 180|beef_mince 200|passata 350|onion 60|carrot 60|celery 40|olive_oil 15|parmesan 20
+
+R|risotto_funghi|Mushroom risotto|LD|35|Italian|
+S|Dissolve the stock cubes in {1000 ml} water and keep it hot on a back burner. Clean and slice the mushrooms; finely chop the onion and parsley.
+S|In a wide pan over high heat, fry the mushrooms in half the oil for 5–6 minutes without stirring too much, until golden. Season and set aside.
+S|In the same pan, cook the onion in the remaining oil over medium-low heat for 4 minutes until translucent.
+S|Add the rice and toast it for 1–2 minutes, stirring, until the grains look glassy at the edges.
+S|Add a ladle of hot stock and stir until absorbed. Keep adding stock one ladle at a time, stirring often, for about 17 minutes until the rice is creamy but still has a slight bite.
+S|Stir the mushrooms back in for the last 2 minutes.
+S|Off the heat, beat in the butter and parmesan vigorously (mantecatura), cover and rest 2 minutes. Sprinkle with parsley.
+I|rice 160|mushroom 250|onion 60|veg_stock 2|butter 20|parmesan 30|parsley 0.3|olive_oil 10
+
+R|risotto_zucca|Pumpkin risotto|LD|40|Italian|
+S|Dissolve the stock cubes in {1000 ml} water and keep it hot. Peel and deseed the pumpkin and cut it into 1 cm cubes. Finely chop the onion and rosemary.
+S|Warm the oil in a wide pan over medium-low heat and cook the onion for 4 minutes until soft.
+S|Add the pumpkin and rosemary with a ladle of stock, cover and cook for 8 minutes until the pumpkin starts to soften.
+S|Add the rice and stir for 1 minute to coat.
+S|Add hot stock a ladle at a time, stirring often, for about 18 minutes. The pumpkin will break down and make the risotto orange and creamy.
+S|Off the heat, beat in the butter and parmesan, cover and rest 2 minutes before serving.
+I|rice 160|pumpkin 350|onion 60|veg_stock 2|parmesan 30|butter 15|rosemary 0.3|olive_oil 10
+
+R|gnocchi_sorrentina|Gnocchi alla sorrentina|LD|25|Italian|W
+S|Bring a pot of salted water to the boil. Heat the oven grill if you want a golden top.
+S|Gently fry the crushed garlic clove in the oil for 1 minute, add the passata and a pinch of salt and simmer for 10 minutes. Remove the garlic.
+S|Cut the mozzarella into small cubes and leave it to drain on kitchen paper so it doesn't water down the sauce.
+S|Drop the gnocchi into the boiling water. As soon as they float (about 2 minutes), lift them out with a slotted spoon into the sauce.
+S|Stir in the mozzarella and torn basil until the cheese starts to melt.
+S|Optional: transfer to an oven dish and grill for 5 minutes until bubbling and spotted brown.
+I|gnocchi 500|passata 350|mozzarella 125|basil 0.3|garlic 1|olive_oil 15
+
+R|minestrone|Minestrone|LD|45|Italian|W
+S|Dissolve the stock cubes in {1000 ml} hot water. Dice the onion, carrot and celery small; cut the potato and courgette into 1 cm cubes; cut the green beans into 2 cm pieces.
+S|Warm the oil in a large pot over medium-low heat and cook the onion, carrot and celery for 8 minutes until soft.
+S|Add the potato, courgette, green beans and chopped tomatoes, stir for 2 minutes, then pour in the stock.
+S|Bring to the boil, lower the heat and simmer partly covered for 25 minutes until all the vegetables are tender.
+S|Add the drained cannellini for the last 5 minutes. Taste for salt and pepper.
+S|Serve with a drizzle of raw olive oil. It tastes even better the next day.
+I|potato 200|carrot 120|celery 60|zucchini 150|green_beans 100|cannellini 240|chopped_tom 200|onion 80|veg_stock 2|olive_oil 20
+
+R|ribollita|Ribollita (Tuscan bean & cavolo nero soup)|LD|50|Italian|W
+S|Dissolve the stock cube in {900 ml} hot water. Chop the onion, carrot and celery; slice the garlic. Strip the cavolo nero leaves from the stalks and shred them.
+S|Warm half the oil in a large pot over medium-low heat and cook the onion, carrot, celery and garlic for 8 minutes until soft.
+S|Add the cavolo nero and tomatoes and stir until the leaves wilt, about 3 minutes.
+S|Blend half the beans with a little stock until smooth. Add the purée, the whole beans and the stock to the pot.
+S|Simmer gently for 30 minutes, stirring now and then, until thick and the cabbage is very tender.
+S|Tear the stale bread into chunks, layer it in bowls with the soup and leave 5 minutes to soak. Finish with the remaining olive oil and black pepper.
+I|cannellini 480|kale 250|carrot 100|celery 60|onion 80|chopped_tom 200|bread 150|garlic 2|olive_oil 25|veg_stock 1
+
+R|pappa_pomodoro|Pappa al pomodoro|LD|30|Italian|CW
+S|Dissolve the stock cube in {400 ml} hot water. Slice the garlic. Tear the stale bread into small pieces (remove very hard crusts).
+S|Warm two-thirds of the oil in a pot over low heat and cook the garlic for 2 minutes without browning.
+S|Add the passata, the stock and half the basil leaves. Bring to a simmer and cook for 10 minutes.
+S|Add the bread and cook for another 10 minutes, stirring and pressing with a whisk until it breaks down into a thick, porridge-like 'pappa'.
+S|Turn off the heat, cover and rest 10 minutes. Serve warm or at room temperature with the remaining basil and raw olive oil.
+I|bread 200|passata 500|garlic 2|basil 0.3|olive_oil 30|veg_stock 1
+
+R|dal|Red lentil dal with rice|LD|35|Indian|W
+S|Rinse the lentils in a sieve until the water runs clear. Finely chop the onion, garlic and ginger.
+S|Start the rice: cook the basmati in plenty of boiling salted water for 10–12 minutes, then drain.
+S|Warm the oil in a pot over medium heat and cook the onion for 5 minutes, then add garlic, ginger and curry powder for 1 minute until fragrant.
+S|Add the lentils, tomatoes, coconut milk and {500 ml} water. Bring to the boil, then simmer for 20 minutes, stirring often, until the lentils collapse into a thick purée.
+S|Stir in the spinach until wilted and season with salt. Add a splash of water if it's too thick.
+S|Serve over the rice.
+I|red_lentils 160|coconut_milk 200|onion 80|garlic 2|ginger 15|curry_powder 6|chopped_tom 200|basmati 150|spinach 80|olive_oil 15
+
+R|chickpea_curry|Chickpea & spinach curry|LD|30|Indian|W
+S|Finely chop the onion, garlic and ginger. Start the basmati in boiling salted water (10–12 minutes).
+S|Warm the oil in a pan over medium heat and cook the onion for 6 minutes until golden at the edges.
+S|Add the garlic, ginger and curry powder and stir for 1 minute — don't let the spices burn.
+S|Add the drained chickpeas and coconut milk, bring to a simmer and cook for 15 minutes until thickened. Lightly crush a few chickpeas to thicken it more.
+S|Stir in the spinach until wilted, season with salt and serve with the rice.
+I|chickpeas 400|coconut_milk 250|onion 100|garlic 2|ginger 15|curry_powder 8|spinach 100|basmati 150|olive_oil 15
+
+R|chicken_curry|Chicken curry with peppers|LD|35|Indian|W
+S|Cut the chicken into bite-size pieces and season with salt. Slice the pepper; chop the onion, garlic and ginger.
+S|Start the basmati in boiling salted water (10–12 minutes).
+S|Heat the oil in a pan over high heat and brown the chicken for 5 minutes, turning, then lift it onto a plate.
+S|Lower to medium, add the onion and pepper and cook for 5 minutes. Add the garlic, ginger and curry powder for 1 minute.
+S|Return the chicken, add the coconut milk and {100 ml} water, and simmer for 15–20 minutes until the chicken is cooked through and the sauce coats a spoon.
+S|Taste for salt and serve with the rice.
+I|chicken_thigh 350|coconut_milk 200|onion 100|garlic 2|ginger 15|curry_powder 8|basmati 150|pepper_red 150|olive_oil 15
+
+R|lemon_chicken|Lemon & rosemary chicken with potatoes|D|50|Italian|W
+S|Heat the oven to 200°C (fan 180°C). Cut the potatoes into 3 cm chunks; leave the garlic cloves whole and lightly crushed.
+S|Zest and juice the lemon. In a large roasting tin, toss the chicken and potatoes with the oil, lemon zest and juice, garlic, rosemary sprigs and salt.
+S|Spread everything in a single layer, chicken skin-side (or smooth side) up, so it roasts instead of steaming.
+S|Roast for 20 minutes, turn the potatoes, then roast another 20 minutes until the chicken is golden and the juices run clear.
+S|Spoon the pan juices over before serving.
+I|chicken_thigh 450|potato 500|lemon 1|rosemary 0.3|garlic 3|olive_oil 25|salt 4
+
+R|chicken_stirfry|Chicken & veg rice noodles|LD|25|Asian|W
+S|Soak the rice noodles in hot water as the packet says, then drain. Slice the chicken into thin strips; cut the broccoli into small florets, the pepper into strips and the carrot into thin sticks. Grate the ginger and garlic.
+S|Heat half the oil in a wok or large pan over high heat until shimmering. Stir-fry the chicken for 4 minutes until cooked, then set aside.
+S|Add the rest of the oil and the vegetables with 2 tablespoons of water. Stir-fry for 4 minutes until bright and just tender.
+S|Add the garlic and ginger for 30 seconds, then return the chicken with the noodles and soy sauce.
+S|Toss for 2 minutes until everything is hot and coated. Serve immediately.
+I|chicken_breast 300|noodles 150|pepper_red 150|broccoli 200|carrot 100|soy_sauce 30|ginger 10|garlic 2|olive_oil 15
+
+R|tofu_stirfry|Tofu & broccoli stir-fry with rice|LD|25|Asian|W
+S|Cook the basmati in boiling salted water for 10–12 minutes and drain.
+S|Drain the tofu, press it between kitchen paper to remove water and cut it into 2 cm cubes. Cut the broccoli into florets and the pepper into strips; grate the garlic and ginger.
+S|Heat the oil in a large pan over medium-high heat. Fry the tofu for 8 minutes, turning only every couple of minutes, until golden on several sides.
+S|Add the broccoli, pepper and 3 tablespoons of water and stir-fry for 5 minutes until just tender.
+S|Add garlic and ginger for 30 seconds, then the soy sauce; toss until glossy. Serve over the rice.
+I|tofu 400|basmati 150|broccoli 200|pepper_red 150|soy_sauce 30|ginger 10|garlic 2|olive_oil 15
+
+R|chicken_wraps|Chicken Caesar wraps|L|20|Snack|C
+S|If the chicken breast is thick, slice it in half horizontally so it cooks evenly. Rub with the oil and a pinch of salt.
+S|Cook in a hot griddle or pan over medium-high heat for 4–5 minutes per side until cooked through. Rest 3 minutes, then slice.
+S|Mix the yogurt, lemon juice and finely grated parmesan with a pinch of pepper to make a Caesar-style dressing.
+S|Shred the lettuce. Warm the wraps for 20 seconds in a dry pan.
+S|Spread dressing on each wrap, add lettuce and chicken and roll up tightly. For a packed lunch, keep the dressing separate until eating.
+I|wraps 4|chicken_breast 250|lettuce 1|parmesan 20|yogurt 60|lemon 0.5|olive_oil 10
+
+R|fajitas|Chicken fajita wraps|LD|25|Mexican|CW
+S|Slice the chicken, peppers and red onion into thin strips.
+S|Toss them in a bowl with the paprika, cumin, oil and a good pinch of salt.
+S|Heat a large pan or griddle over high heat until very hot. Add everything in one layer (cook in two batches if crowded).
+S|Cook for 8–10 minutes, stirring only occasionally, until the chicken is cooked and the vegetables are charred at the edges.
+S|Warm the wraps in a dry pan, fill with the chicken and vegetables and top with yogurt.
+I|wraps 4|chicken_breast 300|pepper_red 200|red_onion 100|paprika 3|cumin 2|yogurt 80|olive_oil 15
+
+R|bean_tacos|Black bean & corn wraps|LD|20|Mexican|C
+S|Finely chop the red onion. Quarter the cherry tomatoes. Drain and rinse the beans and corn.
+S|Make the salsa: mix tomatoes, corn, half the onion, half the lemon juice and a pinch of salt.
+S|Warm the oil in a pan over medium heat, add the rest of the onion and the cumin for 1 minute, then the beans with 3 tablespoons of water. Cook 5 minutes, mashing roughly with a fork.
+S|Mash the avocado with the remaining lemon juice and a pinch of salt.
+S|Warm the wraps, spread with beans, then add salsa and avocado. Fold and eat.
+I|wraps 4|black_beans 240|corn 150|avocado 1|red_onion 50|lemon 1|cumin 2|cherry_tomato 150|olive_oil 10
+
+R|salmon_quinoa|Salmon with roasted veg & quinoa|LD|30|Mediterranean|CW
+S|Heat the oven to 200°C. Rinse the quinoa in a sieve (removes bitterness).
+S|Slice the courgettes into half-moons and toss with the cherry tomatoes, two-thirds of the oil and the salt on a baking tray. Roast for 15 minutes.
+S|Meanwhile cook the quinoa in {300 ml} boiling salted water, covered, on low for 12–15 minutes until the water is absorbed. Rest covered 5 minutes, then fluff.
+S|Push the vegetables aside, add the salmon, brush with the remaining oil, season and top with lemon slices. Roast 10–12 minutes until it flakes easily.
+S|Serve the salmon on the quinoa with the vegetables and their juices.
+I|salmon 250|quinoa 120|zucchini 200|cherry_tomato 200|lemon 1|olive_oil 20|salt 3
+
+R|baked_cod|Baked cod with potatoes & olives|D|40|Italian|
+S|Heat the oven to 200°C. Slice the potatoes 3–4 mm thick.
+S|Toss the potatoes with two-thirds of the oil and the salt, spread them in a baking dish and roast for 20 minutes until starting to colour.
+S|Pat the cod dry and season lightly (olives and capers are salty). Halve the cherry tomatoes; rinse the capers.
+S|Lay the cod on the potatoes, scatter tomatoes, olives and capers around, drizzle with the rest of the oil.
+S|Bake 12–15 minutes until the fish is opaque and flakes. Finish with chopped parsley.
+I|cod 400|potato 400|cherry_tomato 200|olives 50|capers 15|parsley 0.3|olive_oil 25|salt 3
+
+R|tuna_spaghetti|Spaghetti with tuna & tomato|LD|20|Italian|W
+S|Bring a large pot of water to the boil. Slice the garlic; rinse the capers; chop the parsley; drain the tuna.
+S|Warm the oil in a wide pan over low heat and cook the garlic for 1–2 minutes until fragrant.
+S|Add the chopped tomatoes and capers and simmer for 10 minutes until thickened.
+S|Salt the water and cook the spaghetti until al dente. Save a little pasta water.
+S|Stir the tuna into the sauce for the last minute, just to warm it — overcooking makes it dry.
+S|Toss the spaghetti in the sauce with a splash of pasta water and the parsley.
+I|spaghetti 180|tuna_tin 160|chopped_tom 400|garlic 2|capers 15|parsley 0.3|olive_oil 15|salt 10
+
+R|prawn_linguine|Prawn & courgette spaghetti|LD|25|Italian|
+S|Thaw the prawns in cold water for 10 minutes, then drain and pat dry. Bring a large pot of water to the boil.
+S|Dice the courgettes into small cubes, slice the garlic, halve the cherry tomatoes and chop the parsley.
+S|Salt the water and start the spaghetti.
+S|Meanwhile heat the oil in a wide pan over medium-high heat and fry the courgettes for 5 minutes until golden. Add the garlic and chilli for 1 minute.
+S|Add the tomatoes and prawns and cook 2–3 minutes until the prawns turn pink — no longer, or they go rubbery.
+S|Drain the pasta 1 minute early and finish it in the pan with a ladle of pasta water, tossing until glossy. Add parsley.
+I|spaghetti 180|prawns 250|zucchini 250|garlic 2|cherry_tomato 150|chilli_flakes 1|olive_oil 25|parsley 0.3|salt 10
+
+R|tuna_bean_salad|Tuna & cannellini salad|L|15|Italian|C
+S|Slice the red onion very thinly and soak it in cold water for 10 minutes to soften its bite, then drain.
+S|Drain and rinse the cannellini. Halve the cherry tomatoes. Drain the tuna and break it into chunks.
+S|Whisk the oil and vinegar with a pinch of salt and pepper.
+S|Toss the beans, tomatoes, onion and rocket with the dressing, then fold in the tuna gently. For a packed lunch, add the rocket just before eating.
+I|tuna_tin 160|cannellini 240|red_onion 60|cherry_tomato 200|rocket 60|olive_oil 20|vinegar 10
+
+R|caprese|Caprese salad with bread|L|10|Italian|C
+S|Take the mozzarella out of the fridge 20 minutes before, so it's not cold. Drain and pat dry.
+S|Slice the tomatoes and mozzarella about 1 cm thick.
+S|Arrange them alternating on a plate with basil leaves between.
+S|Season with salt and a generous drizzle of olive oil just before serving. Serve with bread.
+I|mozzarella 250|tomato 400|basil 0.3|olive_oil 20|bread 120|salt 2
+
+R|greek_salad|Greek salad|L|10|Mediterranean|C
+S|Cut the cucumber into thick half-moons and the tomatoes into wedges.
+S|Slice the red onion into thin rings.
+S|Put the vegetables and olives in a bowl with a pinch of salt and toss.
+S|Lay the feta on top in one piece or large chunks, sprinkle with oregano and pour over the oil. Serve with bread to mop up the juices.
+I|cucumber 1|tomato 300|feta 150|olives 60|red_onion 50|oregano 1|olive_oil 25|bread 100
+
+R|couscous_salad|Chickpea couscous salad|L|15|Mediterranean|C
+S|Put the couscous in a bowl with a pinch of salt and 1 tablespoon of the oil. Pour over {180 ml} boiling water, cover with a plate and leave 5 minutes.
+S|Fluff the grains with a fork and let them cool for a few minutes.
+S|Dice the cucumber, quarter the cherry tomatoes, chop the parsley, drain and rinse the chickpeas.
+S|Mix everything with the lemon juice and the remaining oil. Taste for salt. Keeps 2 days in the fridge.
+I|couscous 150|chickpeas 240|cucumber 1|cherry_tomato 200|parsley 0.3|lemon 1|olive_oil 25|salt 2
+
+R|farro_salad|Farro with roasted vegetables|LD|40|Italian|CW
+S|Rinse the farro and boil it in salted water for 25–30 minutes until tender but chewy. Drain and spread out to cool.
+S|Meanwhile heat the oven to 200°C. Cut the aubergine, pepper and courgette into 2 cm cubes.
+S|Toss the vegetables with most of the oil and a pinch of salt and roast for 25 minutes, stirring halfway, until soft and browned.
+S|Combine farro, vegetables, olives, balsamic vinegar and the remaining oil. Fold in the rocket when serving.
+I|farro 160|aubergine 200|pepper_red 200|zucchini 150|rocket 40|olives 40|vinegar 10|olive_oil 25
+
+R|quinoa_bowl|Sweet potato & black bean quinoa bowl|LD|35|Mexican|CW
+S|Heat the oven to 200°C. Peel the sweet potato and cut it into 2 cm cubes.
+S|Toss with half the oil, the cumin and a pinch of salt and roast for 25 minutes, turning once, until soft and caramelised.
+S|Rinse the quinoa and cook it in {300 ml} salted water, covered on low heat for 12–15 minutes. Rest 5 minutes and fluff.
+S|Warm the drained beans in a small pan with a pinch of salt.
+S|Build the bowls: spinach, quinoa, sweet potato, beans and sliced avocado. Dress with lemon juice and the remaining oil.
+I|quinoa 120|sweet_potato 400|black_beans 240|avocado 1|spinach 60|lemon 1|cumin 2|olive_oil 20
+
+R|frittata|Courgette frittata with salad|LD|25|Italian|CW
+S|Slice the courgettes into thin rounds and the onion into thin half-moons.
+S|Warm the oil in a 24 cm non-stick, ovenproof pan over medium heat and cook the onion and courgettes with a pinch of salt for 8 minutes until soft and lightly golden.
+S|Beat the eggs with the grated parmesan, a pinch of salt and pepper.
+S|Pour the eggs over the vegetables, lower the heat and cook without stirring for 8–10 minutes until the edges are set and the centre is still slightly runny. Meanwhile heat the grill.
+S|Put the pan under the grill for 2–3 minutes until puffed and golden (or flip it with a plate).
+S|Rest 5 minutes, cut into wedges and serve with dressed lettuce. Also good cold.
+I|egg 6|zucchini 300|onion 60|parmesan 30|olive_oil 15|lettuce 1
+
+R|pasta_forno|Baked pasta with spinach & ricotta|D|40|Italian|W
+S|Heat the oven to 200°C. Thaw the spinach (microwave or a pan for 5 minutes), then squeeze out as much water as you can.
+S|Cook the penne in salted boiling water for 3 minutes less than the packet time, then drain.
+S|In a large bowl mix the ricotta with the spinach, half the passata, a pinch of salt and pepper. Stir in the pasta.
+S|Spread a little passata in a baking dish, add the pasta and pour the rest of the passata on top.
+S|Scatter with torn mozzarella and grated parmesan. Bake 20 minutes until bubbling and golden.
+I|penne 200|spinach_frozen 300|ricotta 250|passata 300|mozzarella 125|parmesan 20
+
+R|parmigiana|Parmigiana di melanzane|D|80|Italian|CW
+S|Heat the oven to 200°C. Slice the aubergines lengthways about 5 mm thick, sprinkle with salt and leave 20 minutes, then pat dry.
+S|Brush the slices with the oil on both sides and roast on lined trays for 20 minutes, turning once, until soft and golden.
+S|Season the passata with a pinch of salt and a few torn basil leaves. Slice the mozzarella and leave it to drain.
+S|Lower the oven to 190°C. In a baking dish layer passata, aubergine, mozzarella and parmesan; repeat until everything is used, finishing with passata and parmesan.
+S|Bake for 30 minutes until bubbling at the edges.
+S|Rest at least 10 minutes before cutting — it's even better warm than hot.
+I|aubergine 600|passata 500|mozzarella 250|parmesan 50|basil 0.3|olive_oil 30
+
+R|polenta_funghi|Creamy polenta with mushrooms|LD|25|Italian|
+S|Dissolve the stock cube in {650 ml} water in a pot and bring to the boil.
+S|Clean and slice the mushrooms; slice the garlic; chop the parsley.
+S|Heat the oil in a wide pan over high heat and fry the mushrooms for 6–8 minutes until the water evaporates and they turn golden. Add the garlic for the last minute, then salt and parsley.
+S|Pour the polenta into the boiling stock in a thin stream, whisking constantly to avoid lumps. Lower the heat and cook as the packet says (usually 5–8 minutes), stirring.
+S|Off the heat, stir in the butter and parmesan until creamy. Add a splash of hot water if it's too stiff.
+S|Spoon the polenta into bowls and top with the mushrooms.
+I|polenta 160|mushroom 350|garlic 2|parsley 0.3|butter 20|parmesan 30|veg_stock 1|olive_oil 10
+
+R|polenta_sausage|Polenta with sausage ragù|D|35|Italian|
+S|Remove the sausage skin and crumble the meat. Finely chop the onion.
+S|Heat the oil in a pan over medium heat and cook the onion for 4 minutes, then add the sausage and brown for 5 minutes, breaking it up.
+S|Add the passata and {50 ml} water and simmer on low for 20 minutes until thick.
+S|Meanwhile bring {650 ml} salted water to the boil, whisk in the polenta in a thin stream and cook as the packet says, stirring.
+S|Serve the polenta topped with the sausage ragù and grated parmesan.
+I|polenta 160|sausage 300|passata 350|onion 60|parmesan 20|olive_oil 10
+
+R|pork_apples|Pork loin with apples & potatoes|D|45|Italian|W
+S|Heat the oven to 200°C. Cut the potatoes into 3 cm chunks, toss with half the oil, salt and rosemary and roast for 15 minutes.
+S|Cut the pork loin into 2 cm slices and season with salt and pepper. Core the apples and cut into wedges; slice the onion.
+S|Heat the remaining oil in a pan over high heat and sear the pork for 2 minutes per side until browned.
+S|Add the pork, apples and onion to the tray with the potatoes and roast 15–20 minutes until the pork is cooked (slightly pink inside is fine) and the apples are soft.
+S|Rest the pork 5 minutes before serving.
+I|pork_loin 400|apple 2|potato 400|rosemary 0.3|olive_oil 20|onion 80|salt 3
+
+R|spezzatino|Beef stew with potatoes (spezzatino)|D|100|Italian|W
+S|Dissolve the stock cube in {500 ml} hot water. Cut the beef into 3–4 cm cubes, pat dry and toss with the flour and a pinch of salt.
+S|Heat the oil in a heavy pot over high heat and brown the beef in two batches, 4–5 minutes each, until well coloured. Set aside.
+S|Lower to medium, add the chopped onion and sliced carrot and cook 5 minutes, scraping up the brown bits.
+S|Return the beef, add the tomatoes, rosemary and stock. Bring to a simmer, cover and cook on low for 60 minutes, stirring now and then.
+S|Add the potatoes in 3 cm chunks and a little water if needed; cook 25 minutes more, uncovered, until the potatoes are tender and the sauce is thick.
+S|Taste for salt and pepper. Remove the rosemary sprig before serving.
+I|beef_stew 450|potato 400|carrot 150|onion 100|chopped_tom 200|rosemary 0.3|veg_stock 1|olive_oil 20|flour 15
+
+R|polpette|Meatballs in tomato sauce|D|45|Italian|W
+S|Soak a slice of the bread (crust removed) in water for 2 minutes, then squeeze it dry.
+S|In a bowl mix the mince, egg, soaked bread, breadcrumbs, grated parmesan, chopped parsley and a pinch of salt with your hands until even — don't overwork it.
+S|With wet hands, roll into balls the size of a walnut.
+S|In a wide pan warm the oil with the crushed garlic for 1 minute, add the passata, {100 ml} water and a pinch of salt and bring to a simmer.
+S|Lower the meatballs into the sauce, cover and simmer 20–25 minutes, turning them gently halfway. Don't stir hard or they break.
+S|Serve with the rest of the bread for the sauce.
+I|beef_mince 350|egg 1|breadcrumbs 40|parmesan 30|parsley 0.3|passata 500|garlic 1|olive_oil 15|bread 120
+
+R|scaloppine|Turkey scaloppine al limone with green beans|D|25|Italian|W
+S|Trim the green beans and boil them in salted water for 6–7 minutes until tender; drain.
+S|If the turkey slices are thick, flatten them between baking paper with a rolling pin. Season with salt, then dust both sides with flour and shake off the excess.
+S|Heat the oil and half the butter in a large pan over medium-high heat until foaming. Cook the turkey 2 minutes per side until golden; set aside on a warm plate.
+S|Lower the heat, add the lemon juice, the rest of the butter and 3 tablespoons of water. Stir, scraping the pan, for 1 minute until it becomes a glossy sauce.
+S|Return the turkey for 30 seconds to coat, then serve with the green beans.
+I|turkey 350|flour 20|lemon 1|butter 20|green_beans 300|olive_oil 10
+
+R|chicken_soup|Chicken & vegetable soup|LD|45|Italian|W
+S|Dissolve the stock cubes in {1000 ml} hot water. Dice the onion, carrot and celery; cut the potatoes into 1.5 cm cubes and the chicken into bite-size pieces.
+S|Warm the oil in a pot over medium-low heat and cook the onion, carrot and celery for 6 minutes until soft.
+S|Add the chicken and stir for 2 minutes until it turns white on the outside.
+S|Add the potatoes and stock, bring to the boil, then simmer partly covered for 25–30 minutes until the potatoes are tender.
+S|Taste for salt and pepper and finish with chopped parsley.
+I|chicken_breast 250|carrot 150|celery 80|potato 250|onion 80|veg_stock 2|parsley 0.3|olive_oil 10
+
+R|lentil_soup|Lentil soup with toast|LD|35|Italian|W
+S|Dissolve the stock cube in {700 ml} hot water. Finely chop the onion, carrot, celery, garlic and rosemary.
+S|Warm the oil in a pot over medium-low heat and cook the chopped vegetables for 8 minutes until soft.
+S|Add the drained lentils and tomatoes and stir for 2 minutes, then pour in the stock.
+S|Simmer for 20 minutes. For a creamier soup, blend a ladleful and stir it back in.
+S|Toast the bread, rub it with a cut garlic clove if you like, and serve the soup over or alongside it with raw olive oil.
+I|lentils_tin 480|carrot 100|celery 60|onion 80|chopped_tom 200|garlic 1|rosemary 0.3|veg_stock 1|olive_oil 20|bread 100
+
+R|pumpkin_soup|Pumpkin soup with croutons|LD|35|Italian|W
+S|Dissolve the stock cubes in {900 ml} hot water. Peel and deseed the pumpkin; cut pumpkin and potato into 2 cm cubes; chop the onion.
+S|Warm half the oil in a pot over medium-low heat and cook the onion for 5 minutes until soft.
+S|Add the pumpkin and potato, stir for 2 minutes, then add the stock. Simmer for 20 minutes until everything is very soft.
+S|Meanwhile cut the bread into cubes, toss with the remaining oil and toast in a pan over medium heat for 5 minutes until crisp.
+S|Blend the soup until smooth (careful — it's hot). Add water if too thick and season with salt and pepper.
+S|Serve topped with the croutons and a drizzle of oil.
+I|pumpkin 700|potato 200|onion 80|veg_stock 2|olive_oil 20|bread 100
+
+R|shakshuka|Shakshuka|LD|30|Middle Eastern|
+S|Slice the onion and pepper into thin strips; slice the garlic.
+S|Heat the oil in a wide pan with a lid over medium heat. Cook the onion and pepper for 8 minutes until soft.
+S|Add the garlic, cumin and paprika and stir for 1 minute until fragrant.
+S|Add the tomatoes and a pinch of salt and simmer 10 minutes until thick enough that a spoon leaves a trail.
+S|Make 4 hollows with a spoon and crack an egg into each. Cover and cook on low for 6–8 minutes until the whites are set but the yolks still soft.
+S|Sprinkle with parsley and serve from the pan with bread.
+I|egg 4|chopped_tom 800|pepper_red 200|onion 100|garlic 2|cumin 2|paprika 2|bread 150|parsley 0.3|olive_oil 15
+
+R|stuffed_peppers|Stuffed peppers with beef & rice|D|55|Italian|W
+S|Heat the oven to 190°C. Par-boil the rice in salted water for 8 minutes and drain.
+S|Halve the peppers lengthways and remove the seeds and white ribs.
+S|Heat the oil in a pan over medium heat, cook the chopped onion for 4 minutes, then brown the mince for 5 minutes. Season with salt.
+S|Off the heat, mix in the rice and half the passata.
+S|Fill the pepper halves, place them in a baking dish, spoon over the remaining passata and add {100 ml} water to the bottom of the dish.
+S|Cover with foil and bake 25 minutes, then uncover, sprinkle with parmesan and bake 10 minutes more until the peppers are soft.
+I|pepper_red 600|beef_mince 250|rice 80|passata 200|onion 60|parmesan 20|olive_oil 10
+
+R|pasta_broccoli|Pasta with broccoli, garlic & chilli|LD|25|Italian|W
+S|Bring a large pot of salted water to the boil. Cut the broccoli into small florets; peel and slice the stalk thinly. Slice the garlic.
+S|Toast the breadcrumbs in a dry pan over medium heat for 3 minutes, stirring, until golden. Set aside.
+S|Add the broccoli and pasta to the boiling water together and cook for the pasta's packet time.
+S|Meanwhile warm the oil in a large pan over low heat with the garlic and chilli for 2 minutes.
+S|Drain pasta and broccoli (keep a mug of water) into the pan. Toss over medium heat for 2 minutes with a splash of water, crushing some of the broccoli into a creamy sauce.
+S|Serve topped with the toasted breadcrumbs.
+I|penne 180|broccoli 400|garlic 2|chilli_flakes 1|olive_oil 30|breadcrumbs 20|salt 10
+
+R|roast_cauliflower|Spiced roast cauliflower & chickpeas|LD|40|Middle Eastern|CW
+S|Heat the oven to 210°C. Cut the cauliflower into florets; drain, rinse and dry the chickpeas well (dry chickpeas get crispier).
+S|Toss cauliflower and chickpeas with the oil, cumin, paprika and a good pinch of salt. Spread on a large tray in one layer.
+S|Roast for 25 minutes, stirring halfway, until the cauliflower is charred at the edges.
+S|Meanwhile put the couscous in a bowl with a pinch of salt, pour over {150 ml} boiling water, cover for 5 minutes and fluff with a fork.
+S|Mix the yogurt with half the lemon juice and a pinch of salt.
+S|Serve the cauliflower and chickpeas over couscous with the yogurt and the rest of the lemon squeezed over.
+I|cauliflower 1|chickpeas 240|cumin 2|paprika 2|yogurt 150|lemon 1|couscous 120|olive_oil 25
+
+R|aubergine_tagine|Aubergine & chickpea stew with couscous|LD|40|Moroccan|W
+S|Cut the aubergine into 2 cm cubes and chop the onion.
+S|Heat the oil in a wide pan over medium-high heat and fry the aubergine for 8 minutes, stirring, until golden on all sides. Add the onion for the last 4 minutes.
+S|Add the cumin and cinnamon and stir for 30 seconds.
+S|Add the tomatoes, drained chickpeas, {200 ml} water and a pinch of salt. Simmer 20 minutes until thick and the aubergine is silky.
+S|Meanwhile pour {180 ml} boiling salted water over the couscous, cover 5 minutes and fluff.
+S|Serve the stew over the couscous.
+I|aubergine 300|chickpeas 240|chopped_tom 400|onion 100|cumin 2|cinnamon 1|couscous 150|olive_oil 20
+
+R|salmon_rice_bowl|Honey-soy salmon rice bowl|LD|25|Asian|CW
+S|Cook the basmati in boiling salted water for 10–12 minutes and drain.
+S|Cut the broccoli into florets and steam or boil for 4 minutes until bright green. Slice the cucumber.
+S|Mix the soy sauce, honey and grated ginger in a cup.
+S|Heat a non-stick pan over medium-high heat and cook the salmon skin-side down for 4 minutes, then flip and cook 2 minutes.
+S|Pour the sauce into the pan and let it bubble for 1 minute, spooning it over the salmon until sticky.
+S|Serve the salmon over the rice with broccoli, cucumber and any sauce left in the pan.
+I|salmon 250|basmati 150|soy_sauce 30|honey 15|ginger 10|broccoli 200|cucumber 1
+
+R|salmon_pasta|Creamy salmon & spinach pasta|LD|25|Italian|
+S|Bring a large pot of salted water to the boil and cook the penne.
+S|Meanwhile cook the salmon in a non-stick pan over medium heat for 3–4 minutes per side. Remove the skin and flake into large pieces.
+S|In the same pan, warm the cream with the grated lemon zest over low heat for 2 minutes.
+S|Add the spinach and stir until wilted, about 1 minute.
+S|Drain the pasta (keep some water) and toss it in the sauce with the salmon and a squeeze of lemon juice, loosening with pasta water if needed. Finish with black pepper.
+I|penne 180|salmon 200|spinach 100|cream 150|lemon 0.5|salt 10
+
+R|stroganoff|Mushroom stroganoff with rice|LD|30|Eastern European|W
+S|Cook the basmati in boiling salted water for 10–12 minutes and drain.
+S|Slice the onion thinly and the mushrooms thickly.
+S|Melt the butter in a wide pan over medium heat and cook the onion for 5 minutes until soft.
+S|Turn up the heat, add the mushrooms and paprika and cook 8 minutes, stirring, until the liquid has evaporated and they are browned.
+S|Lower the heat, stir in the cream and simmer 2–3 minutes until it thickens slightly. Season with salt and pepper.
+S|Sprinkle with parsley and serve over the rice.
+I|mushroom 400|onion 100|paprika 3|cream 150|parsley 0.3|basmati 150|butter 15
+
+R|peanut_noodles|Peanut noodles with tofu|LD|20|Asian|C
+S|Soak or boil the rice noodles as the packet says, rinse under cold water and drain.
+S|Press the tofu dry and cut into cubes. Fry in the oil over medium-high heat for 8 minutes, turning, until crisp.
+S|Whisk the peanut butter, soy sauce, lemon juice and grated garlic with 3–4 tablespoons of warm water into a smooth, pourable sauce.
+S|Cut the carrot and cucumber into thin matchsticks.
+S|Toss the noodles with the sauce, then top with the vegetables and tofu. Good warm or cold.
+I|noodles 150|tofu 200|peanut_butter 40|soy_sauce 25|carrot 100|cucumber 1|lemon 1|garlic 1|olive_oil 10
+
+R|farro_chicken|Chicken, rocket & farro salad|L|35|Italian|C
+S|Rinse the farro and boil in salted water for 25 minutes until tender; drain and cool.
+S|Rub the chicken with a little of the oil and salt. Cook on a hot griddle or pan for 4–5 minutes per side until cooked through. Rest 3 minutes and slice.
+S|Halve the cherry tomatoes. Whisk the remaining oil with the lemon juice and a pinch of salt.
+S|Toss farro, tomatoes and dressing; top with chicken, rocket and shaved parmesan. Add the rocket at the last moment if packing it.
+I|farro 140|chicken_breast 250|rocket 60|cherry_tomato 200|parmesan 20|lemon 1|olive_oil 25
+
+R|piadina|Ham, mozzarella & rocket piadine|L|10|Italian|C
+S|Slice the mozzarella and tomato thinly and pat the mozzarella dry.
+S|Warm a piadina in a dry pan over medium heat for 1 minute.
+S|Cover half of it with ham and mozzarella, fold it over and cook 1–2 minutes per side until the cheese melts.
+S|Open it, add tomato and rocket, close and cut in half. Repeat with the others.
+I|wraps 4|ham 120|mozzarella 125|rocket 40|tomato 150
+
+R|pasta_fagioli|Pasta e fagioli|LD|35|Italian|W
+S|Dissolve the stock cube in {900 ml} hot water. Finely chop the onion, celery, carrot and rosemary.
+S|Warm the oil in a pot over medium-low heat and cook the chopped vegetables for 8 minutes until soft.
+S|Add the drained beans and passata and stir for 2 minutes. Pour in {800 ml} stock and simmer 10 minutes.
+S|Mash about a third of the beans against the side of the pot (or blend a ladleful) to make it creamy.
+S|Add the pasta and cook it in the soup for the packet time, stirring often; add the remaining stock if it thickens too much.
+S|Rest 5 minutes and serve with raw olive oil and black pepper.
+I|penne 120|cannellini 480|passata 200|onion 60|celery 50|carrot 60|rosemary 0.3|veg_stock 1|olive_oil 20
+
+R|fried_rice|Egg fried rice with peas|LD|20|Asian|W
+S|Cook the basmati in boiling salted water for 10 minutes, drain and spread on a plate to cool and dry (or use rice cooked the day before — it fries better).
+S|Finely dice the onion and carrot; grate the garlic. Beat the eggs.
+S|Heat the oil in a wok or large pan over high heat. Stir-fry the onion and carrot for 3 minutes, then the peas and garlic for 2 minutes.
+S|Push everything to one side, pour the eggs into the empty space and scramble for 1 minute until just set.
+S|Add the rice and soy sauce and toss for 3 minutes until everything is hot and the rice starts to crisp.
+I|basmati 160|egg 3|peas_frozen 150|carrot 100|soy_sauce 25|onion 60|garlic 1|olive_oil 15
+
+R|spinach_chickpea_stew|Spinach & chickpea stew with rice|LD|25|Spanish|W
+S|Cook the basmati in boiling salted water for 10–12 minutes and drain.
+S|Slice the garlic. Warm the oil in a pan over medium-low heat and cook the garlic with the cumin and paprika for 1 minute — keep the heat low so the paprika doesn't burn.
+S|Add the tomatoes, drained chickpeas and frozen spinach with a pinch of salt.
+S|Simmer for 15 minutes, stirring, until the spinach has thawed and the stew is thick. Crush a few chickpeas to thicken it.
+S|Taste for salt and serve with the rice.
+I|chickpeas 480|spinach_frozen 300|chopped_tom 400|garlic 2|cumin 2|paprika 2|basmati 140|olive_oil 20
+
+R|leek_potato_soup|Leek & potato soup|LD|35|French|W
+S|Dissolve the stock cubes in {900 ml} hot water. Trim the leeks, slice them, and rinse well in a colander to remove grit. Chop the onion; peel and dice the potatoes.
+S|Melt the butter in a pot over medium-low heat and cook the leeks and onion for 8 minutes, covered, until very soft but not browned.
+S|Add the potatoes and stock, bring to the boil and simmer 20 minutes until the potatoes fall apart.
+S|Blend until smooth, stir in the cream and reheat gently without boiling.
+S|Season with salt and pepper and add hot water if it's too thick.
+I|leek 400|potato 400|onion 60|veg_stock 2|butter 15|cream 100
+
+R|sausage_lentils|Sausage with lentils|D|35|Italian|W
+S|Prick the sausages a few times with a fork. Finely chop the onion and carrot.
+S|Heat the oil in a pan over medium heat and brown the sausages for 6–8 minutes, turning, until coloured all over. Set aside.
+S|In the same pan, cook the onion and carrot for 5 minutes in the sausage fat.
+S|Add the drained lentils, tomatoes, rosemary and {150 ml} water. Stir and bring to a simmer.
+S|Nestle the sausages back in, cover and cook on low for 20 minutes until the sausages are cooked through and the lentils are thick.
+I|sausage 300|lentils_tin 480|onion 60|carrot 60|chopped_tom 200|rosemary 0.3|olive_oil 10
+
+R|smoothie_bowl|Banana, berry & peanut smoothie bowl|B|5|Breakfast|
+S|Slice the bananas (frozen banana slices give a thicker, colder bowl).
+S|Blend the bananas, half the berries and the soy drink until thick and smooth. Add the drink a little at a time — it should be spoonable, not drinkable.
+S|Pour into two bowls and top with the remaining berries and a spoonful of peanut butter.
+I|banana 2|berries 150|soy_drink 250|peanut_butter 30
+
+R|rice_cakes|Rice cakes with avocado & tomato|B|5|Breakfast|
+S|Halve the avocado, remove the stone and mash the flesh with the lemon juice and salt.
+S|Slice the cherry tomatoes into rounds.
+S|Spread the avocado on the rice cakes just before eating (so they stay crisp) and top with the tomatoes.
+I|rice_cakes 8|avocado 1|cherry_tomato 150|lemon 0.5|salt 1
+
+R|fruit_yogurt|Fruit salad with yogurt|B|10|Breakfast|
+S|Core the apple and cut it into small cubes; slice the banana.
+S|Mix the fruit with the berries (a squeeze of lemon stops the apple browning if you prepare it ahead).
+S|Divide the yogurt between two bowls and spoon the fruit over the top.
+I|apple 1|banana 1|berries 125|yogurt 250
+
+R|traybake|Roast vegetable & chickpea traybake|LD|45|Mediterranean|CW
+S|Heat the oven to 210°C (fan 190°C).
+S|Cut the potatoes into 2–3 cm chunks, the peppers and courgettes into similar pieces, and the red onion into wedges. Drain and dry the chickpeas. Lightly crush the garlic cloves.
+S|Toss everything on a large tray with the oil, salt and rosemary. Spread in one layer — use two trays if crowded, or it will steam instead of roast.
+S|Put the potatoes in first if your oven is slow; otherwise roast everything for 35–40 minutes, turning once halfway, until golden and crisp at the edges.
+I|potato 400|pepper_red 200|red_onion 150|zucchini 200|chickpeas 240|rosemary 0.3|garlic 3|olive_oil 30|salt 3
+
+R|bean_chilli|Black bean chilli with rice|LD|35|Mexican|W
+S|Cook the basmati in boiling salted water for 10–12 minutes and drain.
+S|Chop the onion and pepper; slice the garlic. Drain and rinse the beans and corn.
+S|Heat the oil in a pot over medium heat and cook the onion and pepper for 6 minutes. Add the garlic, cumin, paprika and chilli for 1 minute.
+S|Add the beans, tomatoes, corn, {100 ml} water and a pinch of salt. Simmer uncovered for 20 minutes, stirring now and then, until thick.
+S|Lightly mash some of the beans to thicken. Taste for salt and heat, and serve with the rice.
+I|black_beans 480|chopped_tom 400|onion 100|pepper_red 150|garlic 2|cumin 3|paprika 3|chilli_flakes 1|corn 150|basmati 150|olive_oil 15
+
+R|sweet_potato_curry|Sweet potato & lentil curry|LD|35|Indian|W
+S|Peel the sweet potato and cut into 2 cm cubes. Rinse the lentils. Chop the onion, garlic and ginger.
+S|Start the basmati in boiling salted water (10–12 minutes).
+S|Heat the oil in a pot over medium heat, cook the onion 5 minutes, then the garlic, ginger and curry powder for 1 minute.
+S|Add the sweet potato, lentils, coconut milk and {400 ml} water. Simmer 20 minutes, stirring, until the sweet potato is tender and the lentils have melted into the sauce.
+S|Stir in the spinach until wilted, season with salt and serve with the rice.
+I|sweet_potato 400|red_lentils 100|coconut_milk 200|onion 80|garlic 2|ginger 10|curry_powder 6|spinach 80|basmati 140|olive_oil 15
+
+R|veg_curry|Coconut vegetable curry|LD|30|Asian|W
+S|Cut the cauliflower into small florets, the green beans into 3 cm pieces and the pepper into strips. Chop the onion, garlic and ginger.
+S|Start the basmati in boiling salted water (10–12 minutes).
+S|Heat the oil in a pan over medium heat and cook the onion for 5 minutes. Add the garlic, ginger and curry powder for 1 minute.
+S|Add the vegetables, coconut milk, {150 ml} water and a pinch of salt. Cover and simmer for 12–15 minutes until the vegetables are tender but not mushy.
+S|Uncover and simmer 2 minutes to thicken the sauce. Serve with the rice.
+I|coconut_milk 250|cauliflower 0.5|green_beans 150|pepper_red 150|onion 80|ginger 10|garlic 2|curry_powder 6|basmati 150|olive_oil 15
+
+R|rice_salad|Italian rice salad|L|25|Italian|C
+S|Boil the basmati in plenty of salted water for 10–12 minutes, adding the frozen peas for the last 3 minutes.
+S|Drain and rinse under cold water until cool, then drain very well so the salad isn't watery.
+S|Dice the pepper, quarter the cherry tomatoes, slice the olives and drain the corn.
+S|Mix everything with the oil, lemon juice and a pinch of salt. Chill for at least 30 minutes if you have time — it tastes better cold.
+I|basmati 160|peas_frozen 100|corn 150|pepper_red 150|olives 40|cherry_tomato 150|olive_oil 25|lemon 0.5
+
+R|potato_bean_salad|Potato & green bean salad|L|25|Italian|C
+S|Peel the potatoes and cut into 2 cm cubes. Trim the green beans.
+S|Put the potatoes in cold salted water, bring to the boil and cook 12 minutes until tender. Add the beans for the last 6 minutes.
+S|Drain and let them steam dry for a few minutes.
+S|Thinly slice the red onion, rinse the capers and chop the parsley.
+S|While the potatoes are still warm, toss everything with the oil, vinegar and a pinch of salt — warm potatoes absorb the dressing better.
+I|potato 500|green_beans 250|red_onion 50|capers 15|parsley 0.3|olive_oil 25|vinegar 10
+
+R|tabbouleh|Quinoa tabbouleh with chickpeas|L|20|Middle Eastern|C
+S|Rinse the quinoa and cook it in {300 ml} salted water, covered on low heat for 12–15 minutes. Spread it out to cool.
+S|Finely chop the parsley (leaves and thin stalks) — there should be a lot.
+S|Dice the cucumber and tomato small; drain and rinse the chickpeas.
+S|Mix everything with the lemon juice, oil and salt. Let it sit 10 minutes for the flavours to blend, then taste and add more lemon or salt if needed.
+I|quinoa 120|chickpeas 240|cucumber 1|tomato 250|parsley 0.6|lemon 1|olive_oil 25|salt 2
+
+R|ratatouille_polenta|Ratatouille with soft polenta|LD|40|Mediterranean|W
+S|Cut the aubergine, courgette and pepper into 2 cm cubes and chop the onion.
+S|Heat the oil in a wide pan over medium-high heat. Fry the aubergine for 5 minutes, then add the courgette, pepper and onion and cook 5 minutes more.
+S|Add the tomatoes and a pinch of salt, lower the heat and simmer 20 minutes until the vegetables are soft. Stir in torn basil.
+S|Meanwhile dissolve the stock cube in {600 ml} water, bring to the boil and whisk in the polenta in a thin stream. Cook as the packet says, stirring, until thick and creamy.
+S|Serve the ratatouille spooned over the polenta.
+I|aubergine 250|zucchini 200|pepper_red 200|onion 100|chopped_tom 400|polenta 150|basil 0.3|olive_oil 30|veg_stock 1
+
+R|mujaddara|Lentils & rice with crispy onions|LD|30|Middle Eastern|CW
+S|Slice the onions into thin half-moons.
+S|Heat the oil in a wide pan over medium heat and fry the onions for 20 minutes, stirring often, until deep golden brown. Turn the heat up for the last 2 minutes to crisp them, then lift onto kitchen paper and salt.
+S|Meanwhile cook the basmati with the cumin in boiling salted water for 10–12 minutes and drain.
+S|Warm the drained lentils in a pan with 1 tablespoon of the onion oil and a pinch of salt.
+S|Mix rice and lentils, pile the crispy onions on top and serve with rocket and lemon wedges.
+I|lentils_tin 480|basmati 140|onion 250|cumin 3|lemon 1|rocket 60|olive_oil 30
+
+R|tortilla|Spanish potato omelette with salad|LD|35|Spanish|CW
+S|Peel the potatoes and slice them very thinly (2–3 mm). Slice the onion thinly.
+S|Heat the oil in a 22–24 cm non-stick pan over medium-low heat. Add potatoes, onion and half the salt and cook gently for 15–20 minutes, turning occasionally, until completely soft but not browned.
+S|Beat the eggs with the rest of the salt in a large bowl. Drain the potatoes (keep the oil) and stir them into the eggs; leave 5 minutes.
+S|Wipe the pan, heat 1 tablespoon of the oil over medium-low and pour in the mixture. Cook 5–6 minutes until the edges set, shaking the pan.
+S|Put a plate over the pan, flip the tortilla onto it, then slide it back in and cook 3 minutes more.
+S|Rest 5 minutes and serve warm or at room temperature with dressed lettuce.
+I|egg 5|potato 400|onion 100|olive_oil 40|lettuce 1|salt 3
+
+R|stuffed_peppers_veg|Peppers stuffed with rice & lentils|D|50|Mediterranean|W
+S|Heat the oven to 190°C. Par-boil the rice in salted water for 8 minutes and drain.
+S|Halve the peppers lengthways and remove seeds and ribs.
+S|Heat the oil in a pan and cook the chopped onion and garlic for 5 minutes. Add the drained lentils, half the tomatoes, the oregano and a pinch of salt; cook 5 minutes.
+S|Stir in the rice, then fill the pepper halves and put them in a baking dish.
+S|Spoon the remaining tomatoes on top, add {100 ml} water to the dish, cover with foil and bake 25 minutes; uncover and bake 10 minutes more until soft.
+I|pepper_red 600|basmati 100|lentils_tin 240|chopped_tom 300|onion 60|garlic 1|oregano 1|olive_oil 20
+
+R|cod_tomato|Cod in tomato sauce with potatoes|D|35|Italian|
+S|Peel the potatoes, cut into chunks and boil in salted water for 15 minutes until tender. Drain.
+S|Slice the garlic. Warm the oil in a wide pan with a lid over low heat and cook the garlic for 1 minute.
+S|Add the tomatoes, olives and a pinch of salt and simmer 10 minutes until slightly thickened.
+S|Season the cod lightly, nestle it into the sauce, cover and cook on low for 8 minutes until it's opaque and flakes easily.
+S|Sprinkle with parsley and serve with the potatoes to soak up the sauce.
+I|cod 400|chopped_tom 400|potato 400|garlic 2|olives 40|parsley 0.3|olive_oil 20
+
+R|fette_jam|Rusks with butter & jam|B|5|Breakfast|
+I|fette 8|butter 20|jam 40
+S|Take the butter out of the fridge a few minutes early so it spreads without breaking the rusks.
+S|Spread a thin layer of butter on each rusk, holding it flat on the palm of your hand.
+S|Add a spoonful of jam and serve with coffee, tea or milk.
+
+R|cocoa_porridge|Chocolate oat porridge|B|10|Breakfast|
+I|oats 100|milk 400|cocoa 10|banana 1|honey 10
+S|Whisk the cocoa into the {400 ml} cold milk in a small pan until there are no lumps.
+S|Add the oats and bring to a gentle simmer over medium heat, stirring.
+S|Cook on low for 5 minutes, stirring often, until thick and creamy.
+S|Sweeten with the honey and serve topped with sliced banana.
+
+R|ricotta_pear|Ricotta with pear, honey & walnuts|B|5|Breakfast|
+I|ricotta 200|pear 1|honey 15|walnuts 20
+S|Stir the ricotta with a fork until smooth and divide between two bowls.
+S|Core the pear and cut it into thin slices or small cubes.
+S|Top the ricotta with pear and roughly broken walnuts, then drizzle with honey.
+
+R|baked_eggs|Baked eggs with spinach & parmesan|B|20|Breakfast|
+I|egg 4|spinach 100|parmesan 20|bread 100|olive_oil 5
+S|Heat the oven to 190°C. Wilt the spinach in a pan with the oil for 1–2 minutes and season with a pinch of salt.
+S|Divide the spinach between two small oven dishes and make two hollows in each.
+S|Crack an egg into each hollow and sprinkle with parmesan and black pepper.
+S|Bake for 10–12 minutes until the whites are set and the yolks still soft. Serve with toasted bread for dipping.
+
+R|granola|Homemade granola with yogurt|B|30|Breakfast|
+I|oats 120|almonds 30|honey 30|olive_oil 15|yogurt 300|berries 100
+S|Heat the oven to 160°C and line a tray with baking paper. Roughly chop the almonds.
+S|Warm the honey and oil together for 20 seconds so they're runny, then mix thoroughly with the oats and almonds.
+S|Spread thinly on the tray and bake 20–25 minutes, stirring halfway, until golden. It crisps up as it cools.
+S|Serve over yogurt with berries. Store leftover granola in a jar for up to 2 weeks.
+
+R|orange_yogurt|Yogurt with orange & almonds|B|5|Breakfast|
+I|yogurt 300|orange 1|almonds 20|honey 10
+S|Peel the orange with a knife, removing all the white pith, and cut it into segments or slices.
+S|Toast the almonds in a dry pan for 2–3 minutes, then chop them roughly.
+S|Spoon the yogurt into bowls, add the orange and its juice, the almonds and a drizzle of honey.
+
+R|cocoa_smoothie|Chocolate banana smoothie|B|5|Breakfast|
+I|banana 2|soy_drink 400|cocoa 10|peanut_butter 20
+S|Peel and slice the bananas (frozen slices make it thicker and colder).
+S|Blend the bananas, soy drink, cocoa and peanut butter for 1 minute until completely smooth.
+S|Taste — add a little more cocoa or a few ice cubes if you like — and pour into glasses.
+
+R|french_toast|French toast with berries|B|15|Breakfast|
+I|bread 150|egg 2|milk 100|cinnamon 1|butter 15|berries 100|honey 15
+S|Whisk the eggs, milk and cinnamon in a shallow dish.
+S|Dip the bread slices in the mixture for about 10 seconds per side so they soak but don't fall apart.
+S|Melt half the butter in a non-stick pan over medium heat and cook the slices for 2–3 minutes per side until golden. Add the rest of the butter for the second batch.
+S|Serve hot with berries and honey.
+
+R|pasta_norma|Pasta alla Norma|LD|35|Italian|W
+I|penne 180|aubergine 300|passata 350|garlic 1|basil 0.3|olive_oil 35|pecorino 20|salt 10
+S|Cut the aubergine into 2 cm cubes. Bring a large pot of water to the boil.
+S|Heat two-thirds of the oil in a wide pan over medium-high heat and fry the aubergine for 8–10 minutes, stirring, until golden and soft. Season with salt and set aside on kitchen paper.
+S|In the same pan, warm the remaining oil with the crushed garlic for 1 minute, add the passata and simmer 10 minutes. Remove the garlic.
+S|Salt the water and cook the pasta until al dente.
+S|Stir most of the aubergine into the sauce, then toss with the drained pasta and torn basil. Serve topped with the rest of the aubergine and grated pecorino.
+
+R|orecchiette_salsiccia|Orecchiette with sausage & broccoli|LD|30|Italian|W
+I|orecchiette 180|sausage 200|broccoli 300|garlic 1|chilli_flakes 1|olive_oil 15|pecorino 20|salt 10
+S|Bring a large pot of salted water to the boil. Cut the broccoli into small florets. Remove the sausage skin and crumble the meat.
+S|Heat the oil in a wide pan over medium heat and brown the sausage for 6–8 minutes, breaking it up. Add the sliced garlic and chilli for the last minute.
+S|Cook the orecchiette and broccoli together in the boiling water for the pasta's packet time.
+S|Drain (keep a mug of water) into the sausage pan and toss over medium heat for 2 minutes with a splash of water, until the broccoli breaks down into a sauce.
+S|Serve with grated pecorino.
+
+R|puttanesca|Spaghetti alla puttanesca|LD|20|Italian|W
+I|spaghetti 180|chopped_tom 400|olives 50|capers 15|anchovies 15|garlic 2|chilli_flakes 1|parsley 0.3|olive_oil 20|salt 8
+S|Bring a large pot of water to the boil. Slice the garlic, halve the olives, rinse the capers and chop the parsley.
+S|Warm the oil in a wide pan over low heat with the garlic, chilli and anchovies. Stir for 2 minutes until the anchovies melt.
+S|Add the tomatoes, olives and capers and simmer for 10 minutes until thick. Taste before salting — it's already savoury.
+S|Salt the water lightly and cook the spaghetti until al dente.
+S|Toss the pasta in the sauce with a splash of pasta water and the parsley.
+
+R|aglio_olio|Spaghetti aglio, olio e peperoncino|LD|15|Italian|
+I|spaghetti 180|garlic 3|chilli_flakes 1|parsley 0.3|olive_oil 40|salt 10
+S|Bring a large pot of salted water to the boil and cook the spaghetti.
+S|Meanwhile slice the garlic thinly and chop the parsley.
+S|Put the oil, garlic and chilli in a cold wide pan and warm over low heat for 3–4 minutes until the garlic is pale gold. Don't let it brown or it turns bitter.
+S|Add a ladle of pasta water to the pan (it will sizzle) and swirl to make an emulsion.
+S|Drain the spaghetti 1 minute early, toss in the pan over medium heat for 1 minute until glossy, then add the parsley.
+
+R|cacio_pepe|Spaghetti cacio e pepe|LD|15|Italian|
+I|spaghetti 180|pecorino 80|pepper 3|salt 5
+S|Finely grate the pecorino. Bring a pot of water to the boil using less water than usual (about 2 litres) so it gets starchier; salt it lightly.
+S|Toast the black pepper in a dry wide pan over medium heat for 1 minute, then add a ladle of pasta water.
+S|In a bowl, mix the pecorino with a few tablespoons of warm (not boiling) pasta water into a smooth paste.
+S|Drain the spaghetti 2 minutes early and finish cooking it in the pepper pan, adding pasta water as needed.
+S|Turn off the heat, wait 30 seconds, then add the cheese paste and toss quickly until creamy. If it clumps, the pan was too hot — add a little more water and keep tossing.
+
+R|amatriciana|Spaghetti all'amatriciana|LD|25|Italian|W
+I|spaghetti 180|guanciale 100|chopped_tom 400|pecorino 30|chilli_flakes 0.5|salt 8
+S|Bring a large pot of water to the boil. Cut the guanciale into strips 1 cm wide.
+S|Cook the guanciale in a dry pan over medium-low heat for 8 minutes until the fat melts and it's crisp at the edges. Lift out half the strips and keep them aside to stay crisp.
+S|Add the chilli and tomatoes to the pan and simmer 10 minutes.
+S|Cook the spaghetti in lightly salted water until al dente.
+S|Toss the pasta in the sauce off the heat with most of the pecorino, then top with the reserved guanciale and remaining cheese.
+
+R|pasta_zucchine|Pasta with courgettes & parmesan|LD|20|Italian|CW
+I|penne 180|zucchini 400|garlic 1|parmesan 30|basil 0.3|olive_oil 25|salt 10
+S|Bring a large pot of salted water to the boil. Slice the courgettes into thin rounds.
+S|Heat the oil in a wide pan over medium heat with the crushed garlic. Add the courgettes and a pinch of salt and cook 10–12 minutes, stirring now and then, until soft and some are golden. Remove the garlic.
+S|Cook the pasta until al dente; keep a mug of pasta water.
+S|Toss the pasta with the courgettes, a splash of water and the parmesan until creamy. Finish with torn basil.
+
+R|pasta_salad|Italian pasta salad|L|20|Italian|C
+I|penne 180|cherry_tomato 250|mozzarella 125|olives 40|basil 0.3|olive_oil 25|salt 10
+S|Cook the pasta in salted water for 1 minute longer than usual (it firms up as it cools).
+S|Drain, rinse briefly under cold water, drain well and toss with half the oil so it doesn't stick.
+S|Quarter the tomatoes, cube the mozzarella and drain it on kitchen paper, halve the olives.
+S|Mix everything with the rest of the oil, a pinch of salt and the torn basil. Chill for 30 minutes if you have time.
+
+R|tagliatelle_funghi|Tagliatelle with mushrooms|LD|25|Italian|
+I|tagliatelle 250|mushroom 300|garlic 1|parsley 0.3|butter 20|parmesan 20|olive_oil 10|salt 10
+S|Bring a large pot of salted water to the boil. Clean and slice the mushrooms; chop the garlic and parsley.
+S|Heat the oil and half the butter in a wide pan over high heat. Add the mushrooms in one layer and cook 6–8 minutes without stirring too often, until golden.
+S|Add the garlic for 1 minute, then salt, pepper and parsley.
+S|Cook the tagliatelle (fresh egg pasta takes only 2–4 minutes). Keep a mug of water.
+S|Toss the pasta with the mushrooms, the rest of the butter, the parmesan and a splash of water until glossy.
+
+R|tagliatelle_speck|Tagliatelle with asparagus & speck|LD|25|Italian|
+I|tagliatelle 250|asparagus 300|speck 70|cream 100|parmesan 20|salt 10
+S|Bring a large pot of salted water to the boil. Snap off the woody ends of the asparagus; cut the stalks into 3 cm pieces, keeping the tips separate. Cut the speck into strips.
+S|Crisp the speck in a dry wide pan over medium heat for 3 minutes.
+S|Add the asparagus stalks and 3 tablespoons of water, cover and cook 4 minutes; add the tips for 2 more minutes.
+S|Pour in the cream and warm through. Cook the tagliatelle meanwhile.
+S|Toss the drained pasta in the sauce with the parmesan and a splash of pasta water.
+
+R|gnocchi_gorgonzola|Gnocchi with gorgonzola & walnuts|LD|15|Italian|
+I|gnocchi 500|gorgonzola 100|milk 60|walnuts 20|pepper 1
+S|Bring a pot of salted water to the boil. Roughly chop the walnuts.
+S|Melt the gorgonzola with the milk in a wide pan over low heat, stirring, until smooth (about 3 minutes).
+S|Cook the gnocchi; as soon as they float, lift them with a slotted spoon into the sauce.
+S|Toss gently for 1 minute, adding a little cooking water if too thick. Serve with walnuts and black pepper.
+
+R|risotto_radicchio|Radicchio & smoked scamorza risotto|LD|35|Italian|
+I|rice 160|radicchio 200|scamorza 80|onion 60|veg_stock 2|butter 15|olive_oil 10
+S|Dissolve the stock cubes in {1000 ml} water and keep it hot. Shred the radicchio, dice the scamorza small and finely chop the onion.
+S|Cook the onion in the oil over medium-low heat for 4 minutes until soft. Add two-thirds of the radicchio and cook 3 minutes until wilted.
+S|Add the rice and toast 1 minute, stirring.
+S|Add hot stock a ladle at a time, stirring often, for about 17 minutes until creamy and just al dente.
+S|Off the heat, stir in the butter and scamorza until melting. Rest 2 minutes and top with the remaining raw radicchio.
+
+R|orzo_salad|Pearl barley salad with feta|L|40|Mediterranean|C
+I|orzo 160|cherry_tomato 200|cucumber 1|feta 100|olives 40|basil 0.3|olive_oil 25
+S|Rinse the barley and boil it in salted water for 30–35 minutes until tender but still chewy.
+S|Drain, rinse under cold water and drain very well.
+S|Dice the cucumber, quarter the tomatoes, crumble the feta and halve the olives.
+S|Mix everything with the oil and torn basil. Season with pepper (the feta adds salt). Keeps 3 days in the fridge.
+
+R|pasta_lenticchie|Pasta e lenticchie|LD|30|Italian|W
+I|penne 120|lentils_tin 240|carrot 60|celery 40|onion 60|chopped_tom 150|veg_stock 1|rosemary 0.3|olive_oil 20
+S|Dissolve the stock cube in {800 ml} hot water. Finely chop the onion, carrot, celery and rosemary.
+S|Warm the oil in a pot over medium-low heat and cook the chopped vegetables for 8 minutes until soft.
+S|Add the lentils and tomatoes, stir 2 minutes, then add {600 ml} stock and simmer 8 minutes.
+S|Add the pasta and cook it in the pot for the packet time, stirring often and adding the remaining stock if it dries out.
+S|Rest 3 minutes and serve with raw olive oil and black pepper.
+
+R|pasta_patate|Pasta e patate with scamorza|LD|35|Italian|W
+I|penne 140|potato 400|onion 60|celery 40|carrot 50|chopped_tom 100|scamorza 60|parmesan 20|veg_stock 1|olive_oil 20
+S|Dissolve the stock cube in {900 ml} hot water. Peel the potatoes and cut into 1 cm cubes. Finely chop the onion, celery and carrot; dice the scamorza.
+S|Cook the chopped vegetables in the oil over medium-low heat for 6 minutes.
+S|Add the potatoes and tomatoes, stir for 2 minutes, then add stock to just cover. Simmer 15 minutes until the potatoes start to break down.
+S|Add the pasta and cook it in the pot, stirring often and adding stock a little at a time, until al dente and creamy.
+S|Off the heat, stir in the scamorza and parmesan until stringy. Rest 2 minutes before serving.
+
+R|zucchini_carbonara|Courgette carbonara|LD|20|Italian|
+I|spaghetti 180|zucchini 300|egg 3|parmesan 40|olive_oil 15|pepper 2|salt 10
+S|Bring a large pot of salted water to the boil. Cut the courgettes into small cubes.
+S|Fry the courgettes in the oil over medium-high heat for 8 minutes until golden; season with salt.
+S|Whisk 2 yolks and 1 whole egg with the parmesan and plenty of pepper.
+S|Cook the spaghetti until al dente, keeping a mug of water. Drain into the courgette pan and toss; take off the heat for 30 seconds.
+S|Add the egg mixture with 2–3 tablespoons of pasta water and toss quickly until creamy — keep it off the heat so the eggs don't scramble.
+
+R|pizza_margherita|Homemade pizza margherita|D|40|Italian|C
+I|pizza_dough 400|passata 150|mozzarella 250|basil 0.3|olive_oil 15|salt 2
+S|Take the dough out of the fridge 20 minutes ahead. Heat the oven to its maximum (250°C or more) with a tray inside.
+S|Season the passata with salt and half the oil. Tear the mozzarella and leave it to drain in a sieve.
+S|Stretch the dough on baking paper with your fingertips (don't use a rolling pin — it squeezes out the air). Spread the passata, leaving a 1 cm border.
+S|Slide the pizza on its paper onto the hot tray and bake 8 minutes.
+S|Add the mozzarella and bake 4–6 minutes more until it melts and the crust is browned. Finish with basil and the remaining oil.
+
+R|pizza_prosciutto|Pizza with ham & mushrooms|D|40|Italian|C
+I|pizza_dough 400|passata 150|mozzarella 200|ham 100|mushroom 150|olive_oil 15|salt 2
+S|Take the dough out of the fridge 20 minutes ahead and heat the oven to maximum with a tray inside.
+S|Slice the mushrooms thinly and sauté them in half the oil over high heat for 4 minutes so they don't water the pizza. Salt lightly.
+S|Stretch the dough on baking paper with your fingertips and spread with passata seasoned with salt and the remaining oil.
+S|Bake 8 minutes, then add the drained mozzarella and mushrooms and bake 4–6 minutes more.
+S|Lay the ham on top as soon as it comes out of the oven.
+
+R|torta_salata|Spinach & ricotta savoury pie|LD|45|Italian|CW
+I|puff_pastry 1|spinach_frozen 400|ricotta 250|egg 1|parmesan 30
+S|Heat the oven to 200°C. Thaw the spinach in a pan for 5 minutes, then let it cool and squeeze out all the water — this keeps the base crisp.
+S|Chop the spinach and mix with the ricotta, egg, parmesan, a pinch of salt and pepper.
+S|Line a 24 cm tin with the pastry and its paper; prick the base with a fork.
+S|Spread the filling evenly and fold the pastry edges over the top.
+S|Bake 30–35 minutes on the lowest shelf until the pastry is deep golden. Cool 10 minutes before cutting. Good cold for lunch.
+
+R|pollo_cacciatora|Chicken cacciatore|D|50|Italian|W
+I|drumsticks 800|chopped_tom 400|onion 100|olives 40|rosemary 0.3|garlic 2|olive_oil 20|salt 4
+S|Pat the chicken dry and season with salt. Slice the onion and garlic.
+S|Heat the oil in a wide pan with a lid over medium-high heat and brown the chicken for 8–10 minutes, turning, until golden all over. Set aside.
+S|Lower the heat, add the onion and cook 5 minutes, then the garlic and rosemary for 1 minute.
+S|Add the tomatoes, olives and {100 ml} water, return the chicken, cover and simmer 30 minutes, turning once, until the meat comes away from the bone.
+S|Uncover for the last 5 minutes if the sauce needs thickening. Serve with bread.
+
+R|tagliata|Beef tagliata with rocket & parmesan|D|15|Italian|
+I|beef_steak 400|rocket 80|parmesan 30|cherry_tomato 150|olive_oil 20|vinegar 10|salt 3
+S|Take the steak out of the fridge 20 minutes before cooking. Pat it dry and rub with a little oil.
+S|Heat a griddle or heavy pan over high heat until smoking. Cook the steak 2–3 minutes per side for medium-rare (longer if thick or if you prefer it well done).
+S|Rest the steak on a board for 5 minutes, then season with salt and slice thinly against the grain.
+S|Lay the slices over rocket and halved tomatoes, add shaved parmesan and dress with the remaining oil and the balsamic vinegar.
+
+R|bresaola_salad|Bresaola with rocket, parmesan & lemon|L|10|Italian|C
+I|bresaola 120|rocket 60|parmesan 30|lemon 1|olive_oil 20|bread 100
+S|Arrange the bresaola slices on two plates, slightly overlapping.
+S|Whisk the lemon juice with the oil and a pinch of pepper.
+S|Pile the rocket in the middle, add parmesan shavings and spoon the dressing over everything just before eating. Serve with bread.
+
+R|saltimbocca|Turkey saltimbocca with spinach|D|20|Italian|
+I|turkey 350|prosciutto 80|butter 20|flour 15|lemon 0.5|spinach 300|olive_oil 10
+S|Flatten the turkey slices between baking paper if thick. Lay a slice of prosciutto on each and secure with a toothpick. Dust the turkey side lightly with flour.
+S|Wilt the spinach in a pan with the oil and a pinch of salt for 3 minutes; keep warm.
+S|Melt the butter in a large pan over medium-high heat. Cook the saltimbocca prosciutto-side down for 1 minute, then turn and cook 2 minutes more.
+S|Add the lemon juice and 3 tablespoons of water to the pan and swirl for 30 seconds to make a sauce. No extra salt — the prosciutto is salty.
+S|Remove the toothpicks and serve with the spinach and the pan sauce.
+
+R|orata_forno|Baked sea bream with potatoes & fennel|D|40|Italian|
+I|sea_bream 300|potato 400|fennel 300|lemon 1|olive_oil 25|parsley 0.3|salt 3
+S|Heat the oven to 200°C. Slice the potatoes 3 mm thick and the fennel into thin wedges.
+S|Toss potatoes and fennel with most of the oil and the salt in a baking dish and roast 25 minutes until tender and starting to brown.
+S|Lay the fish fillets skin-side up on top, brush with the remaining oil, add lemon slices and bake 10–12 minutes until the flesh is opaque.
+S|Sprinkle with parsley and a squeeze of lemon before serving.
+
+R|cozze|Mussels in tomato & garlic|D|30|Italian|
+I|mussels 1000|chopped_tom 200|garlic 2|parsley 0.3|chilli_flakes 0.5|olive_oil 20|bread 150
+S|Rinse the mussels under cold water, pull off any beards and throw away any with broken shells or that stay open when tapped.
+S|Warm the oil in a large pot with a lid over medium heat with the sliced garlic and chilli for 1 minute.
+S|Add the tomatoes and simmer 5 minutes.
+S|Turn up the heat, add the mussels, cover and cook 4–6 minutes, shaking the pot, until they open. Throw away any that stay closed.
+S|Sprinkle with parsley and serve in bowls with toasted bread for the juices. No salt needed.
+
+R|fagioli_uccelletto|Fagioli all'uccelletto (Tuscan beans in tomato)|LD|30|Italian|W
+I|cannellini 480|passata 250|garlic 2|rosemary 0.3|olive_oil 30|bread 100|salt 2
+S|Drain and rinse the beans. Lightly crush the garlic cloves.
+S|Warm the oil in a pan over low heat with the garlic and rosemary for 2–3 minutes until fragrant (traditionally sage is used — add some if you have it).
+S|Add the beans and stir for 2 minutes to coat in the oil.
+S|Add the passata, {50 ml} water and salt. Simmer gently for 15–20 minutes until thick.
+S|Serve with toasted bread and a drizzle of raw oil. Classic with grilled sausages, too.
+
+R|pollo_peperoni|Chicken with peppers|D|45|Italian|W
+I|chicken_thigh 400|pepper_red 400|onion 100|chopped_tom 200|garlic 1|olive_oil 20|salt 3
+S|Cut the chicken into large pieces and season with salt. Cut the peppers into strips and slice the onion.
+S|Brown the chicken in the oil over medium-high heat for 6–8 minutes; set aside.
+S|In the same pan cook the peppers and onion for 10 minutes, stirring, until soft. Add the sliced garlic for 1 minute.
+S|Add the tomatoes, return the chicken, cover and simmer 20 minutes until cooked through and the sauce is thick.
+
+R|ceci_bietole|Chickpea & chard soup|LD|35|Italian|W
+I|chickpeas 400|chard 300|onion 60|garlic 1|chopped_tom 150|veg_stock 1|olive_oil 20|bread 100
+S|Dissolve the stock cube in {800 ml} hot water. Wash the chard; cut the stalks into small pieces and roughly chop the leaves. Chop the onion and garlic.
+S|Cook the onion, garlic and chard stalks in the oil over medium-low heat for 6 minutes.
+S|Add the chickpeas, tomatoes and stock; simmer 15 minutes. Blend a ladleful and stir it back in for body.
+S|Add the chard leaves and cook 5 minutes more until tender. Serve with toasted bread and raw olive oil.
+
+R|zuppa_farro|Tuscan farro & bean soup|LD|45|Italian|W
+I|farro 120|borlotti 240|carrot 60|celery 40|onion 60|chopped_tom 150|veg_stock 1|olive_oil 20|rosemary 0.3
+S|Dissolve the stock cube in {1000 ml} hot water. Rinse the farro. Finely chop the onion, carrot, celery and rosemary.
+S|Cook the chopped vegetables in the oil over medium-low heat for 8 minutes.
+S|Add the farro and tomatoes, stir 2 minutes, then pour in the stock. Simmer partly covered for 25 minutes.
+S|Blend half the beans with a little stock and add them with the whole beans. Cook 10 minutes more until the farro is tender and the soup is thick.
+S|Serve with a generous drizzle of raw olive oil and black pepper.
+
+R|finocchi_arance|Fennel, orange & olive salad|L|10|Italian|C
+I|fennel 400|orange 2|olives 40|red_onion 30|olive_oil 20|bread 100|salt 2
+S|Trim the fennel and slice it as thinly as you can (a mandoline helps). Put it in cold water for 5 minutes to crisp up, then drain well.
+S|Peel the oranges with a knife, removing the white pith, and slice into rounds. Save the juice.
+S|Slice the red onion very thinly.
+S|Arrange fennel, orange, onion and olives on a plate. Whisk the orange juice with the oil and salt and pour over. Serve with bread.
+
+R|panzanella|Panzanella (Tuscan bread salad)|L|20|Italian|C
+I|bread 200|tomato 400|cucumber 1|red_onion 50|basil 0.3|olive_oil 30|vinegar 15|salt 3
+S|Tear the stale bread into chunks. Sprinkle with a little cold water and the vinegar so it softens but doesn't go mushy. (Traditionally soaked and squeezed — either works.)
+S|Cut the tomatoes into chunks and put them in a bowl with the salt for 10 minutes so they release their juice.
+S|Slice the cucumber and red onion thinly.
+S|Toss the bread with the tomatoes and their juice, cucumber, onion, torn basil and oil. Rest 15 minutes for the bread to soak up the flavours.
+
+R|asparagi_uova|Asparagus with fried eggs & parmesan|LD|20|Italian|
+I|asparagus 500|egg 4|parmesan 30|butter 15|bread 100|salt 3
+S|Snap off the woody ends of the asparagus. Boil or steam them for 4–6 minutes, depending on thickness, until just tender. Drain and season with salt.
+S|Divide the asparagus between two plates and sprinkle with half the parmesan.
+S|Melt the butter in a non-stick pan over medium heat and fry the eggs for 3 minutes until the whites are set and the yolks runny.
+S|Lay the eggs over the asparagus, pour over the butter from the pan, add the rest of the parmesan and pepper. Serve with bread for the yolks.
+
+R|chili_carne|Chilli con carne with rice|LD|45|Mexican|W
+I|beef_mince 300|black_beans 240|chopped_tom 400|onion 100|pepper_red 150|garlic 2|cumin 3|paprika 3|chilli_flakes 1|basmati 150|olive_oil 15
+S|Chop the onion and pepper; slice the garlic.
+S|Heat the oil in a heavy pot over medium-high heat and brown the mince for 6 minutes, breaking it up, until well coloured.
+S|Add the onion and pepper and cook 5 minutes, then the garlic, cumin, paprika and chilli for 1 minute.
+S|Add the tomatoes, drained beans, {150 ml} water and salt. Simmer uncovered for 25 minutes, stirring occasionally, until thick.
+S|Meanwhile cook the rice in boiling salted water for 10–12 minutes. Serve the chilli over the rice.
+
+R|chicken_tikka|Creamy chicken tikka-style curry|D|40|Indian|W
+I|chicken_thigh 400|yogurt 150|chopped_tom 300|cream 100|onion 100|garlic 2|ginger 10|curry_powder 8|basmati 150|butter 15
+S|Cut the chicken into bite-size pieces and mix with the yogurt, half the curry powder and a pinch of salt. Leave to marinate at least 15 minutes (or overnight in the fridge).
+S|Melt the butter in a pan over medium heat and cook the chopped onion for 6 minutes until golden. Add grated garlic, ginger and the rest of the curry powder for 1 minute.
+S|Add the tomatoes and simmer 8 minutes until thick, then blend smooth if you like.
+S|Add the chicken with its marinade and simmer 15 minutes until cooked through. Start the rice in boiling salted water.
+S|Stir in the cream, heat through without boiling and taste for salt. Serve with the rice.
+
+R|prawn_curry|Coconut prawn curry|LD|25|Asian|
+I|prawns 250|coconut_milk 400|pepper_red 150|green_beans 150|ginger 10|garlic 2|curry_powder 6|basmati 150|lemon 0.5|olive_oil 10
+S|Thaw the prawns in cold water for 10 minutes and pat dry. Start the rice in boiling salted water (10–12 minutes).
+S|Slice the pepper; cut the green beans into 3 cm pieces; grate the garlic and ginger.
+S|Heat the oil in a pan over medium heat and cook the garlic, ginger and curry powder for 1 minute.
+S|Add the coconut milk, beans and pepper and simmer 8 minutes until the vegetables are just tender.
+S|Add the prawns and cook 2–3 minutes until pink. Finish with lemon juice and salt; serve over rice.
+
+R|honey_soy_chicken|Honey-soy chicken with rice & broccoli|LD|25|Asian|W
+I|chicken_thigh 400|soy_sauce 40|honey 25|garlic 2|ginger 10|basmati 150|broccoli 250|olive_oil 10
+S|Start the rice in boiling salted water (10–12 minutes). Cut the broccoli into florets.
+S|Mix the soy sauce, honey, grated garlic and ginger with 2 tablespoons of water.
+S|Cut the chicken into strips and fry in the oil over medium-high heat for 6–7 minutes until golden and cooked.
+S|Pour in the sauce and let it bubble 2 minutes, stirring, until sticky and glossy.
+S|Steam or boil the broccoli for 4 minutes. Serve the chicken over rice with the broccoli.
+
+R|prawn_noodles|Prawn & egg rice noodles|LD|25|Asian|
+I|noodles 150|prawns 200|egg 2|carrot 100|soy_sauce 30|lemon 1|garlic 2|onion 60|olive_oil 15
+S|Soak the noodles as the packet says and drain. Thaw and dry the prawns. Cut the carrot into thin sticks, slice the onion and garlic.
+S|Heat the oil in a wok over high heat; stir-fry the onion and carrot for 3 minutes, then the garlic for 30 seconds.
+S|Add the prawns and cook 2 minutes until pink. Push everything aside and scramble the beaten eggs in the empty space.
+S|Add the noodles, soy sauce and half the lemon juice and toss for 2 minutes. Serve with lemon wedges.
+
+R|burrito_bowl|Beef burrito bowl|LD|30|Mexican|W
+I|beef_mince 250|basmati 150|black_beans 240|corn 150|cherry_tomato 150|avocado 1|cumin 2|paprika 2|lemon 1|olive_oil 10
+S|Cook the rice in boiling salted water for 10–12 minutes; drain and stir in half the lemon juice.
+S|Brown the mince in the oil over high heat for 6 minutes, then add the cumin, paprika, salt and 3 tablespoons of water. Cook 2 minutes.
+S|Warm the drained beans and corn in a small pan.
+S|Dice the tomatoes and avocado and dress with the remaining lemon juice and a pinch of salt.
+S|Build bowls: rice, beef, beans and corn, then the tomato and avocado on top. For a packed lunch, add the avocado on the day.
+
+R|chickpea_patties|Baked chickpea patties with yogurt|LD|40|Middle Eastern|CW
+I|chickpeas 480|breadcrumbs 40|egg 1|cumin 3|parsley 0.3|garlic 1|yogurt 150|lemon 0.5|wraps 4|lettuce 1|olive_oil 20
+S|Heat the oven to 200°C and line a tray with baking paper. Drain the chickpeas and dry them very well on a tea towel.
+S|Blitz the chickpeas with the egg, garlic, cumin, parsley and a pinch of salt until coarse (not a smooth paste). Stir in the breadcrumbs — the mix should hold when squeezed.
+S|Shape into 10–12 small patties, place on the tray and brush with the oil.
+S|Bake 20–25 minutes, turning halfway, until golden and firm.
+S|Mix the yogurt with lemon juice and salt. Serve the patties in warm wraps with lettuce and the yogurt sauce.
+
+R|hummus_wraps|Hummus & roasted vegetable wraps|L|30|Middle Eastern|C
+I|chickpeas 240|lemon 1|garlic 1|olive_oil 30|pepper_red 200|zucchini 200|wraps 4|rocket 40|salt 3
+S|Heat the oven to 210°C. Cut the pepper and courgette into strips, toss with a third of the oil and a pinch of salt and roast 20 minutes.
+S|For the hummus, blend the drained chickpeas with the lemon juice, garlic, the remaining oil, salt and 3–4 tablespoons of cold water until very smooth (blend 2–3 minutes). No tahini needed.
+S|Spread a thick layer of hummus on each wrap, add the vegetables and rocket and roll up tightly.
+S|Wrap in foil or baking paper to carry. Leftover hummus keeps 4 days in the fridge.
+
+R|souvlaki|Greek chicken souvlaki wraps|LD|30|Mediterranean|C
+I|chicken_breast 350|yogurt 150|lemon 1|oregano 2|garlic 2|cucumber 1|tomato 200|red_onion 50|wraps 4|olive_oil 20
+S|Cut the chicken into 3 cm cubes. Mix with half the oil, half the lemon juice, the oregano, 1 grated garlic clove and salt. Marinate 15 minutes.
+S|Make a quick tzatziki: grate half the cucumber, squeeze out the water and mix with the yogurt, the other grated garlic clove and a pinch of salt.
+S|Cook the chicken in a hot griddle or pan with the remaining oil for 8–10 minutes, turning, until charred and cooked through.
+S|Slice the tomato, the rest of the cucumber and the red onion.
+S|Warm the wraps and fill with chicken, vegetables and tzatziki. Squeeze over the remaining lemon.
+
+R|lentil_pie|Lentil shepherd's pie|D|55|British|W
+I|lentils_tin 480|carrot 150|onion 100|celery 60|chopped_tom 200|potato 800|butter 20|milk 100|veg_stock 1|olive_oil 15
+S|Peel the potatoes, cut into chunks and boil in salted water for 15–18 minutes until very soft. Heat the oven to 200°C.
+S|Meanwhile cook the chopped onion, carrot and celery in the oil over medium heat for 8 minutes.
+S|Add the lentils, tomatoes, the crumbled stock cube and {150 ml} water. Simmer 10 minutes until thick. Taste for salt.
+S|Drain the potatoes and mash with the butter and warm milk until smooth. Season.
+S|Spread the lentils in a baking dish, cover with the mash and rough up the top with a fork. Bake 20 minutes until golden at the edges.
+
+R|zucchine_ripiene|Stuffed courgettes|D|45|Italian|W
+I|zucchini 600|beef_mince 200|breadcrumbs 30|parmesan 30|egg 1|passata 200|olive_oil 15|salt 3
+S|Heat the oven to 190°C. Halve the courgettes lengthways and scoop out the centre with a teaspoon, leaving a 5 mm shell. Chop the scooped flesh.
+S|Cook the chopped courgette flesh in half the oil for 5 minutes, then let it cool slightly.
+S|Mix the mince, cooked courgette, breadcrumbs, most of the parmesan, the egg and salt.
+S|Fill the courgette shells, place in a baking dish, pour the passata around them with {50 ml} water and drizzle with the rest of the oil.
+S|Sprinkle with the remaining parmesan and bake 30 minutes until the filling is cooked and golden.
+
+R|salmon_lentils|Salmon with lentils & spinach|D|25|Mediterranean|
+I|salmon 250|lentils_tin 240|spinach 100|lemon 1|garlic 1|olive_oil 20|salt 2
+S|Warm half the oil in a pan with the sliced garlic for 1 minute, add the drained lentils and 3 tablespoons of water and heat 5 minutes. Stir in the spinach until wilted; add half the lemon juice and salt.
+S|Pat the salmon dry and season. Heat the remaining oil in a non-stick pan over medium-high heat.
+S|Cook the salmon skin-side down for 4 minutes without moving it, until the skin is crisp, then turn and cook 2–3 minutes more.
+S|Serve the salmon on the lentils with the remaining lemon squeezed over.
+
+R|orzo_soup|Pearl barley & vegetable soup|LD|50|Italian|W
+I|orzo 120|carrot 100|celery 60|onion 60|potato 200|zucchini 150|veg_stock 2|olive_oil 20|parmesan 20
+S|Dissolve the stock cubes in {1200 ml} hot water. Rinse the barley. Dice the onion, carrot, celery, potato and courgette.
+S|Cook the onion, carrot and celery in the oil over medium-low heat for 6 minutes.
+S|Add the barley, potato and stock. Bring to the boil and simmer partly covered for 30 minutes.
+S|Add the courgette and cook 10 minutes more until the barley is tender. Add water if it gets too thick.
+S|Serve with grated parmesan and a drizzle of oil.
+
+R|pork_stirfry|Pork & pepper stir-fry with rice|LD|25|Asian|W
+I|pork_loin 300|pepper_red 200|onion 80|soy_sauce 30|honey 10|garlic 2|ginger 10|basmati 150|olive_oil 15
+S|Start the rice in boiling salted water (10–12 minutes).
+S|Slice the pork into thin strips. Cut the pepper into strips and the onion into wedges. Grate the garlic and ginger.
+S|Heat the oil in a wok over high heat and stir-fry the pork for 3–4 minutes until browned; set aside.
+S|Stir-fry the pepper and onion for 4 minutes, add garlic and ginger for 30 seconds, then return the pork with the soy sauce and honey.
+S|Toss for 1 minute until glossy and serve over the rice.
+
+R|gazpacho|Gazpacho|L|15|Spanish|C
+I|tomato 700|cucumber 1|pepper_red 100|garlic 1|bread 60|olive_oil 30|vinegar 15|salt 3
+S|Roughly chop the tomatoes, two-thirds of the cucumber and the pepper. Soak the bread in a little water for 2 minutes and squeeze it.
+S|Blend everything with the garlic, oil, vinegar and salt for 2 minutes until very smooth. For a silkier soup, pass it through a sieve.
+S|Chill for at least 1 hour — it must be served cold. Add a few ice cubes if you're in a hurry.
+S|Serve topped with the remaining cucumber, finely diced, and a drizzle of oil.
+
+R|turkish_eggs|Turkish eggs (çılbır)|BL|20|Middle Eastern|
+I|egg 4|yogurt 250|garlic 1|butter 30|paprika 1|chilli_flakes 0.5|bread 120|salt 2
+C|Nigella Lawson, “At My Table” (2017)
+S|Take the yogurt out of the fridge. Grate the garlic into it with a pinch of salt and stir. Set the bowl over a pan of barely simmering water for a few minutes so it's just warm, not hot.
+S|Bring a wide pan of water to a gentle simmer. Crack each egg into a small sieve for a few seconds to drain the watery part of the white — it keeps the poached eggs neat.
+S|Slip the eggs into the water and poach for 3–4 minutes until the whites are set and the yolks still runny. Lift out with a slotted spoon onto kitchen paper.
+S|Meanwhile melt the butter in a small pan until foaming and just starting to smell nutty, then stir in the paprika and chilli flakes off the heat.
+S|Spread the warm yogurt on two plates, sit two eggs on each and spoon over the spiced butter. Serve with toasted bread for dipping.
+
+R|gyeran_bap|Gyeran bap (Korean egg rice)|BL|20|Korean|
+I|rice 150|egg 4|butter 20|soy_sauce 20|sesame_oil 10|sesame_seeds 4
+C|Eric Kim, NYT Cooking (2021)
+S|Rinse the rice until the water runs almost clear, then cook it in {200 ml} water, covered on the lowest heat, for 15 minutes. Rest covered 5 minutes. (Short-grain rice is best; leftover rice warmed up works too.)
+S|Melt the butter in a non-stick pan over medium-high heat. Crack in the eggs and fry for 2–3 minutes until the edges are crisp and lacy but the yolks are still runny.
+S|Divide the hot rice between two bowls and slide two eggs on top of each.
+S|Drizzle with soy sauce and sesame oil, scatter the sesame seeds, then break the yolks and mix everything together as you eat.
+
+R|kuku_sabzi|Kuku sabzi (Persian herb frittata)|BLD|40|Middle Eastern|CW
+I|egg 5|parsley 1|coriander 1|chard 200|spinach 150|walnuts 30|olive_oil 30|yogurt 150|salt 3
+C|Samin Nosrat, NYT and “Salt, Fat, Acid, Heat” (2017)
+S|Wash and dry the herbs and greens very well — wet leaves make the kuku soggy. Chop the parsley and coriander (thin stalks included), the chard and the spinach finely. You want a huge mound of green.
+S|Wilt the chard and spinach in a third of the oil for 4–5 minutes until any liquid evaporates. Let cool a little.
+S|Beat the eggs with the salt, then stir in the greens, herbs and roughly chopped walnuts. It should look like a thick green batter with just enough egg to bind it.
+S|Heat the remaining oil in a 22–24 cm non-stick pan over medium heat, pour in the mixture and smooth it. Cover and cook on low for 12–15 minutes until the edges are set and the base is deep golden.
+S|Flip onto a plate and slide it back in for 5 minutes (or finish under the grill). Serve warm or at room temperature with the yogurt.
+
+R|green_shakshuka|Green shakshuka|BLD|35|Middle Eastern|
+I|chard 300|spinach 150|leek 200|garlic 2|cumin 2|egg 4|feta 60|parsley 0.5|olive_oil 25|bread 150|salt 2
+C|Yotam Ottolenghi (green herb shakshuka)
+S|Slice the leek; separate the chard stalks from the leaves and chop both; roughly chop the spinach and parsley; slice the garlic.
+S|Warm the oil in a wide pan with a lid over medium heat. Cook the leek and chard stalks with the salt for 8 minutes until soft, then add the garlic and cumin for 1 minute.
+S|Add the chard leaves, spinach and most of the parsley with 3 tablespoons of water. Cook, stirring, for 8–10 minutes until everything is dark green and soft.
+S|Make four hollows, crack an egg into each, season, cover and cook on low for 6–8 minutes until the whites are set.
+S|Crumble over the feta and remaining parsley and serve straight from the pan with bread.
+
+R|chickpea_stew|“The Stew”: spiced chickpeas with coconut & turmeric|LD|50|Indian|W
+I|chickpeas 480|coconut_milk 400|onion 100|garlic 3|ginger 15|turmeric 3|chilli_flakes 1|veg_stock 1|kale 150|mint 0.3|yogurt 80|olive_oil 40|salt 3
+C|Alison Roman, NYT Cooking (2018)
+S|Chop the onion, garlic and ginger. Drain the chickpeas and pat them dry. Dissolve the stock cube in {400 ml} hot water. Strip and shred the cavolo nero.
+S|Heat the oil in a heavy pot over medium heat. Cook the onion, garlic and ginger with the salt for 5 minutes until translucent, then stir in the turmeric and chilli for 1 minute.
+S|Add the chickpeas and fry for 8–10 minutes, stirring now and then, until they start to crisp. Crush about a third of them with the back of a spoon — this is what makes the stew thick.
+S|Pour in the coconut milk and stock, bring to a simmer and cook 25–30 minutes, stirring, until thick and creamy. Season to taste.
+S|Stir in the cavolo nero for the last 4 minutes until wilted. Serve topped with yogurt and torn mint leaves.
+
+R|crispy_gnocchi|Crispy gnocchi with burst tomatoes & mozzarella|LD|25|Italian|
+I|gnocchi 500|cherry_tomato 300|mozzarella 125|butter 30|garlic 2|chilli_flakes 0.5|basil 0.3|olive_oil 15|salt 2
+C|Ali Slagle, NYT Cooking
+S|Heat the grill. Break apart any gnocchi stuck together (no need to boil them). Slice the garlic; tear the mozzarella and pat it dry.
+S|Heat the oil in a large ovenproof frying pan over medium-high heat. Add the gnocchi in one layer, cover and cook 2–3 minutes until golden underneath, then toss and cook uncovered 3–4 minutes more until crisp. Tip onto a plate.
+S|In the same pan, melt the butter until it smells nutty, add garlic and chilli for 30 seconds, then the tomatoes with the salt and 3 tablespoons of water.
+S|Cook 4–6 minutes, shaking the pan and squashing the tomatoes as they burst, until saucy.
+S|Stir the gnocchi back in with half the basil, dot with mozzarella and grill for 2–4 minutes until the cheese melts and browns in spots. Finish with the remaining basil.
+
+R|yogurt_pea_pasta|Pasta with yogurt, peas & chilli|LD|20|Middle Eastern|CW
+I|orecchiette 200|yogurt 200|peas_frozen 200|garlic 1|pine_nuts 25|chilli_flakes 1|basil 0.3|feta 80|olive_oil 50|salt 10
+C|Yotam Ottolenghi & Sami Tamimi, “Jerusalem” (2012)
+S|Thaw a third of the peas in hot water for a minute and drain. Blend them with the yogurt, the garlic and half the oil into a pale-green sauce; pour into a large bowl. (Shell-shaped pasta like conchiglie is the original — orecchiette work just as well.)
+S|Cook the pasta in salted boiling water, adding the remaining peas for the last 2 minutes.
+S|Meanwhile warm the rest of the oil in a small pan and fry the pine nuts with the chilli flakes for 3–4 minutes until golden. Watch them — they burn fast.
+S|Drain the pasta and peas well and add them to the yogurt a little at a time, stirring, so the warm pasta doesn't split the sauce.
+S|Fold in torn basil and crumbled feta, then spoon the chilli pine nuts and their oil over the top. Also good cold as a pasta salad.
+
+R|baked_feta_pasta|Baked feta pasta|LD|40|Mediterranean|CW
+I|penne 200|cherry_tomato 500|feta 200|garlic 2|olive_oil 40|basil 0.3|chilli_flakes 0.5|salt 8
+C|Food Network Kitchen (Amanda Neal), after the 2021 viral recipe by Tiiu Piret
+S|Heat the oven to 200°C. Put the tomatoes and lightly crushed garlic in a baking dish, toss with most of the oil, the chilli and a pinch of salt.
+S|Nestle the block of feta in the middle, drizzle it with the remaining oil and bake 30–35 minutes until the tomatoes have burst and the feta is soft and golden at the edges.
+S|Meanwhile cook the pasta in salted water until al dente; keep a mug of pasta water.
+S|Mash the feta and tomatoes together in the dish into a creamy sauce, loosening with a splash of pasta water.
+S|Stir in the pasta and torn basil until coated. Leftovers are good cold for lunch.
+
+R|tomato_egg|Chinese tomato & egg stir-fry with rice|LD|20|Chinese|
+I|tomato 400|egg 4|sesame_oil 5|soy_sauce 10|honey 5|onion 40|basmati 150|olive_oil 20|salt 2
+C|The Woks of Life (Sarah Leung)
+S|Cook the rice in boiling salted water for 10–12 minutes and drain.
+S|Cut the tomatoes into small wedges and finely chop the onion. Beat the eggs with half the salt and the sesame oil.
+S|Heat half the oil in a wok over medium-high heat. Pour in the eggs and scramble gently for about 1 minute until just set but still soft; tip them out.
+S|Add the rest of the oil, the onion and the tomatoes with the honey, soy and remaining salt. Cover and cook 1–2 minutes until the tomatoes soften, then stir-fry until saucy.
+S|Fold the eggs back in, heat for 30 seconds and serve over the rice.
+
+R|smashed_cucumber_bowl|Smashed cucumber bowl with crispy tofu|L|30|Chinese|C
+I|cucumber 2|tofu 300|soy_sauce 25|vinegar 10|garlic 1|sesame_oil 10|sesame_seeds 4|chilli_flakes 0.5|basmati 150|honey 5|olive_oil 15|salt 2
+C|Smashed cucumbers (pai huang gua) after America’s Test Kitchen
+S|Cook the rice in boiling salted water for 10–12 minutes, drain and let it cool a little.
+S|Lay the cucumbers on a board and press them with the flat of a large knife or hit them with a rolling pin until they crack. Tear into bite-size chunks, toss with the salt and leave 15 minutes to draw out water. Drain.
+S|Meanwhile press the tofu dry, cut into cubes and fry in the oil over medium-high heat for 8 minutes until crisp on several sides.
+S|Mix the soy sauce, vinegar (balsamic stands in for Chinese black vinegar), grated garlic, sesame oil, honey and chilli. Toss half with the cucumbers and the rest with the tofu.
+S|Pack rice, cucumbers and tofu into bowls and scatter with sesame seeds.
+
+R|nasu_dengaku|Miso-glazed aubergine with rice|D|35|Japanese|
+I|aubergine 500|miso 50|honey 15|sesame_seeds 4|olive_oil 25|basmati 150|sesame_oil 5
+C|Just One Cookbook (Namiko Chen), nasu dengaku
+S|Cook the rice in boiling salted water for 10–12 minutes and drain.
+S|Halve the aubergines lengthways and score the flesh in a deep criss-cross pattern without cutting the skin.
+S|Brush the cut sides with the oil and cook cut-side down in a covered pan over medium heat for 8 minutes, then turn and cook 6–8 minutes more until completely soft.
+S|Mix the miso, honey, sesame oil and 1 tablespoon of water into a smooth glaze. (The original uses mirin and sake; honey and water are a simple swap.)
+S|Spread the glaze over the cut sides and grill for 2–3 minutes until bubbling and caramelised — watch closely, it burns quickly. Sprinkle with sesame seeds and serve with the rice.
+
+R|okonomiyaki|Okonomiyaki (Japanese cabbage pancakes)|LD|35|Japanese|
+I|cabbage 0.5|flour 100|egg 3|veg_stock 0.5|pancetta 60|olive_oil 15|passata 30|soy_sauce 15|honey 10|yogurt 40
+C|Just One Cookbook (Namiko Chen)
+S|Dissolve the half stock cube in {120 ml} warm water (a stand-in for dashi). Shred the cabbage very finely and chop it into short pieces.
+S|Whisk the flour with the stock into a smooth batter, then beat in the eggs. Fold in the cabbage so every shred is coated.
+S|Heat the oil in a non-stick pan over medium heat. Spoon in half the mixture as a thick round pancake and lay half the pancetta on top. Cover and cook 5 minutes until golden underneath.
+S|Flip with a wide spatula and cook 4–5 minutes more, pressing gently once, until cooked through. Repeat with the rest.
+S|Make a quick sauce by mixing the passata, soy and honey. Brush it over the pancakes and drizzle with yogurt (in place of Japanese mayo).
+
+R|three_cup_chicken|Three-cup chicken (san bei ji)|D|35|Chinese|W
+I|chicken_thigh 450|sesame_oil 25|soy_sauce 40|garlic 6|ginger 20|chilli_flakes 0.5|honey 10|basil 0.3|basmati 150
+C|The Woks of Life (Sarah Leung)
+S|Start the rice in boiling salted water (10–12 minutes). Cut the chicken into large bite-size pieces. Peel the garlic cloves and leave them whole; slice the ginger into thin coins.
+S|Warm the sesame oil in a wok over medium heat with the garlic, ginger and chilli for 2–3 minutes until fragrant and the garlic is lightly golden.
+S|Turn up the heat, add the chicken in one layer and sear until golden on both sides, about 5 minutes.
+S|Add the soy sauce, honey and {60 ml} water (the original also uses Shaoxing rice wine — add a splash if you have it). Simmer, stirring, for 10–12 minutes until the sauce reduces to a sticky glaze.
+S|Toss in the basil leaves (Thai basil if you can find it) until just wilted and serve with the rice.
+
+R|egg_curry|Egg curry with caramelised onions|D|40|Indian|W
+I|egg 4|onion 250|coconut_milk 200|chopped_tom 200|garlic 2|ginger 10|turmeric 1|curry_powder 4|chilli_flakes 0.5|basmati 150|olive_oil 25|salt 3
+C|Meera Sodha, “Made in India” (2014)
+S|Boil the eggs for 8 minutes, cool them in cold water and peel. Thinly slice the onions; grate the garlic and ginger.
+S|Heat the oil in a wide pan over medium heat and cook the onions with a pinch of salt for 15–20 minutes, stirring often, until soft, sticky and deep golden. This is where the flavour comes from — don't rush it.
+S|Add the garlic, ginger, turmeric, curry powder and chilli and stir for 1 minute, then the tomatoes. Cook 8 minutes until thick. Start the rice now (10–12 minutes).
+S|Pour in the coconut milk and the remaining salt and simmer 5 minutes.
+S|Halve the eggs, nestle them yolk-side up in the sauce and warm through for 3 minutes. Serve with the rice.
+
+R|sabich|Sabich (aubergine & egg pittas with tahini)|L|35|Middle Eastern|
+I|aubergine 300|egg 3|tahini 50|lemon 1|garlic 1|wraps 4|tomato 200|cucumber 1|parsley 0.3|olive_oil 40|salt 3
+C|Yotam Ottolenghi, The Guardian
+S|Slice the aubergine into 1 cm rounds, brush both sides with most of the oil, season and roast at 220°C for 20–25 minutes, turning once, until soft and browned (the classic version fries them).
+S|Boil the eggs for 9 minutes, cool in cold water, peel and slice.
+S|Whisk the tahini with half the lemon juice, the grated garlic, a pinch of salt and 3–4 tablespoons of cold water until smooth and pourable. It thickens before it loosens — keep whisking.
+S|Dice the tomato and cucumber and mix with chopped parsley, the remaining lemon juice and oil into a quick salad.
+S|Warm the pittas or wraps, spread with tahini, then layer aubergine, egg and salad, finishing with more tahini.
+
+R|gigantes|Gigantes plaki (Greek baked beans)|LD|50|Greek|CW
+I|cannellini 480|onion 100|garlic 2|chopped_tom 400|honey 10|parsley 0.3|olive_oil 40|feta 80|bread 100|salt 3
+C|Diane Kochilas (baked gigantes)
+S|Heat the oven to 190°C. Drain and rinse the beans (traditional giant beans are hard to find in Italy — large cannellini or butter beans work).
+S|Warm half the oil in an ovenproof pan and cook the chopped onion for 6 minutes until soft, then add the garlic for 1 minute.
+S|Add the tomatoes, honey, salt and {100 ml} water and simmer 5 minutes. Stir in the beans and most of the chopped parsley (dill is the Greek choice if you have it).
+S|Drizzle with the rest of the oil and bake uncovered 30 minutes until the sauce is thick and the top is lightly caramelised.
+S|Crumble the feta on top, scatter the remaining parsley and serve with bread. Just as good at room temperature.
+
+R|peanut_stew|West African-style peanut stew with chicken|D|50|West African|W
+I|chicken_thigh 400|peanut_butter 60|chopped_tom 300|onion 100|aubergine 200|garlic 2|ginger 10|chilli_flakes 1|veg_stock 1|basmati 150|olive_oil 15|salt 3
+C|Jessica B. Harris, Saveur (West African-style peanut stew)
+S|Dissolve the stock cube in {400 ml} hot water. Cut the chicken into chunks; dice the aubergine; chop the onion; grate the garlic and ginger.
+S|Brown the chicken in the oil in a heavy pot over medium-high heat for 6 minutes; set aside.
+S|Cook the onion for 5 minutes, add garlic, ginger and chilli for 1 minute, then the aubergine and tomatoes. Cook 5 minutes.
+S|Whisk the peanut butter into the hot stock until smooth, pour it into the pot, return the chicken and simmer partly covered for 25 minutes, stirring now and then so it doesn't catch, until rich and thick.
+S|Meanwhile cook the rice. Taste the stew for salt and heat and serve over the rice.
+
+R|cavolo_nero_pasta|Pasta with cavolo nero & olive oil sauce|LD|25|Italian|W
+I|penne 200|kale 400|garlic 2|olive_oil 60|parmesan 30|salt 10
+C|Rose Gray & Ruth Rogers, “The River Cafe Cook Book” (1995)
+S|Bring a large pot of salted water to the boil. Strip the cavolo nero leaves from the tough stalks.
+S|Boil the leaves with the peeled garlic cloves for 4–5 minutes until tender and bright. Lift them out with tongs, keeping the water for the pasta.
+S|Blend the cavolo nero and garlic with a splash of the cooking water, then pour in the olive oil while blending to make a thick, glossy dark-green sauce. Season with salt.
+S|Cook the pasta in the same water until al dente.
+S|Toss the drained pasta with the sauce and serve with grated parmesan and an extra drizzle of your best olive oil (new-season oil is the point of this dish).
+
+R|whole_cauliflower|Whole roasted cauliflower with tahini|D|70|Middle Eastern|
+I|cauliflower 1|butter 20|olive_oil 25|tahini 40|lemon 1|garlic 1|parsley 0.3|couscous 120|salt 4
+C|Yotam Ottolenghi, “Simple” (2018)
+S|Heat the oven to 220°C. Trim the cauliflower base so it stands upright, keeping some of the small leaves.
+S|Lower it into a pot of well-salted boiling water and boil for 6 minutes. Drain upside down in a colander for 10 minutes so it dries.
+S|Melt the butter with the oil, brush it all over the cauliflower, sprinkle with salt and roast in a small tin for 45–50 minutes, basting once or twice, until deep golden and a knife slides in easily.
+S|Whisk the tahini with lemon juice, grated garlic, finely chopped parsley, salt and 3–4 tablespoons of water into a smooth green sauce.
+S|Prepare the couscous with {150 ml} boiling salted water, covered for 5 minutes. Cut the cauliflower into wedges and serve on the couscous with the sauce.
+
+R|halloumi_traybake|Halloumi & chickpea traybake|LD|60|Mediterranean|CW
+I|halloumi 225|potato 400|pepper_red 200|red_onion 100|chickpeas 240|cherry_tomato 200|olive_oil 25|basil 0.3|oregano 1|salt 2
+C|BBC Good Food (halloumi traybake)
+S|Heat the oven to 200°C. Cut the potatoes into 2 cm chunks, the pepper into strips and the onion into wedges.
+S|Toss the potatoes, onion and pepper with most of the oil, the oregano and a little salt (the halloumi is salty) and roast 30 minutes.
+S|Add the drained chickpeas and cherry tomatoes, stir and roast 15 minutes more.
+S|Slice the halloumi, lay it on top, drizzle with the rest of the oil and grill for 5–10 minutes until golden and soft.
+S|Scatter with basil and serve straight from the tray.
+
+R|miso_pumpkin_pasta|Miso-butter pasta with roasted pumpkin|LD|35|Japanese|
+I|penne 200|pumpkin 400|miso 30|butter 40|garlic 3|lime 1|parmesan 20|chilli_flakes 0.5|olive_oil 10
+C|NYT Cooking, Miso-Butter Pasta With Butternut Squash
+S|Heat the oven to 220°C. Peel and dice the pumpkin into 2 cm cubes; leave the garlic cloves whole in their skins.
+S|On a tray, mash together half the butter and half the miso, then toss with the pumpkin, garlic and oil. Roast 20–25 minutes, stirring once, until caramelised and soft.
+S|Cook the pasta in lightly salted water (miso is salty); keep a mug of pasta water.
+S|Squeeze the roasted garlic out of its skins into a large pan with the remaining butter and miso and a ladle of pasta water. Whisk over low heat into a glossy sauce.
+S|Toss in the pasta and pumpkin, add lime zest and juice, the parmesan and the chilli, loosening with more pasta water if needed.
+
+R|harissa_chicken|Harissa chicken with beans & orange|D|50|North African|W
+I|chicken_thigh 500|red_onion 200|cannellini 480|harissa 40|orange 1|oregano 1|olive_oil 30|vinegar 10|salt 3
+C|Ottolenghi, orange harissa chicken traybake (ottolenghi.co.uk)
+S|Heat the oven to 200°C. Cut the onions into wedges. Zest and juice the orange.
+S|Mix the harissa with the oil, vinegar, half the orange juice, the zest, oregano and salt. Toss the chicken in half of this.
+S|Toss the drained beans and onions with the rest of the harissa mixture and spread them in a roasting tin. Lay the chicken on top.
+S|Roast 35–40 minutes until the chicken is browned and cooked through and the beans are crisp at the edges.
+S|Pour over the remaining orange juice and serve. Harissa heat varies a lot between brands — taste yours first.
+
+R|aloo_gobi|Aloo gobi (spiced potato & cauliflower)|LD|40|Indian|W
+I|cauliflower 1|potato 400|onion 100|garlic 2|ginger 15|turmeric 2|cumin 3|chopped_tom 200|coriander 0.5|olive_oil 30|basmati 140|salt 4
+C|Felicity Cloake, The Guardian (“How to make aloo gobi”)
+S|Cut the cauliflower into florets and the potatoes into 2 cm cubes. Chop the onion; grate the garlic and ginger together into a paste.
+S|Heat the oil in a wide pan with a lid over medium heat. Fry the cumin for 30 seconds, then the onion for 6 minutes until golden.
+S|Add the garlic-ginger paste and turmeric for 1 minute, then the tomatoes and salt; cook 3 minutes.
+S|Add the potatoes and cauliflower with 4 tablespoons of water, stir to coat, cover and cook on low for 20–25 minutes, stirring gently now and then, until tender but not mushy. Start the rice meanwhile.
+S|Uncover for the last few minutes to dry it out slightly, then scatter with coriander and serve with the rice.
+
+R|snack_apple_walnuts|Apple & walnuts|AE|2|Snack|C
+I|apple 2|walnuts 30
+S|Wash the apples; slice them or eat them whole.
+S|Serve with a small handful of walnuts each — the fat and protein keep you full longer than fruit alone.
+
+R|snack_yogurt_berries|Yogurt with berries & honey|AE|3|Snack|C
+I|yogurt 250|berries 100|honey 10
+S|Spoon the yogurt into two small jars or bowls.
+S|Top with the berries and a drizzle of honey. For work, keep the berries in a separate box so they don't make the yogurt watery.
+
+R|snack_banana_pb|Banana with peanut butter|AE|2|Snack|C
+I|banana 2|peanut_butter 30
+S|Peel and slice the bananas.
+S|Dip the slices in peanut butter or spread a thin layer on top. To take away, pack the peanut butter in a small pot.
+
+R|snack_ricotta_cakes|Rice cakes with ricotta & jam|AE|3|Snack|C
+I|rice_cakes 4|ricotta 80|jam 20
+S|Stir the ricotta until creamy.
+S|Spread it on the rice cakes and add a little jam. Assemble just before eating so they stay crisp.
+
+R|snack_hummus_veg|Hummus with veggie sticks|AE|10|Snack|C
+I|chickpeas 120|lemon 0.5|garlic 0.5|olive_oil 15|carrot 150|cucumber 1|salt 1
+S|Blend the drained chickpeas with the lemon juice, garlic, oil, salt and 2–3 tablespoons of cold water until very smooth.
+S|Cut the carrot and cucumber into sticks.
+S|Pack the hummus in small pots with the sticks alongside. Keeps 3–4 days in the fridge.
+
+R|snack_pane_pomodoro|Bread with tomato & olive oil|AE|5|Snack|
+I|bread 80|tomato 150|olive_oil 10|oregano 0.5|salt 1
+S|Toast or lightly grill the bread.
+S|Halve the tomato and rub the cut side over the bread so the pulp soaks in, or top with chopped tomato.
+S|Finish with olive oil, a pinch of salt and oregano.
+
+R|snack_orange_almonds|Orange & almonds|AE|3|Snack|C
+I|orange 2|almonds 30
+S|Peel the oranges and divide into segments (or pack them whole for work).
+S|Serve with a small handful of almonds each.
+
+R|snack_pear_parmesan|Pear with parmesan|AE|3|Snack|C
+I|pear 2|parmesan 40
+S|Core the pears and cut into wedges.
+S|Break the parmesan into small chunks with a knife and serve together — a classic Italian pairing.
+
+R|snack_eggs_tomatoes|Boiled eggs & cherry tomatoes|AE|12|Snack|C
+I|egg 2|cherry_tomato 100|salt 1
+S|Lower the eggs into boiling water and cook for 9 minutes, then cool in cold water and peel.
+S|Serve with the cherry tomatoes and a pinch of salt and pepper. Peeled eggs keep 2 days in the fridge.
+
+R|snack_smoothie|Banana & berry smoothie|AE|5|Snack|
+I|banana 1|berries 100|milk 200
+S|Blend the banana, berries and milk until smooth (frozen berries make it colder and thicker).
+S|Pour into glasses and drink straight away.
+
+R|snack_bresaola_rolls|Bresaola & rocket rolls|AE|5|Snack|C
+I|bresaola 60|rocket 20|parmesan 20|lemon 0.25
+S|Lay out the bresaola slices.
+S|Put a few rocket leaves and a shaving of parmesan on each, add a drop of lemon juice and roll up tightly.
+
+R|snack_roasted_chickpeas|Crunchy roasted chickpeas|AE|35|Snack|C
+I|chickpeas 240|olive_oil 10|paprika 2|salt 1
+S|Heat the oven to 200°C. Drain, rinse and dry the chickpeas very well on a tea towel — dry chickpeas are crunchy chickpeas.
+S|Toss with the oil, paprika and salt and spread on a lined tray in one layer.
+S|Roast 25–30 minutes, shaking the tray halfway, until crisp. They crisp up more as they cool. Keep in a jar for 3 days.
+
+R|snack_oat_cookies|Banana oat cookies (2 ingredients)|AE|25|Snack|C
+I|banana 1|oats 60|cinnamon 1
+S|Heat the oven to 180°C and line a tray. Mash the banana thoroughly with a fork.
+S|Stir in the oats and cinnamon until evenly mixed; leave 5 minutes to firm up.
+S|Shape into 6 small flat cookies and bake 15–18 minutes until golden at the edges. Cool on the tray — they firm up as they cool.
+
+R|snack_mozzarella_tomatoes|Mozzarella & cherry tomatoes|AE|3|Snack|C
+I|mozzarella 125|cherry_tomato 150|basil 0.2|olive_oil 5|salt 1
+S|Cut the mozzarella into chunks and halve the tomatoes.
+S|Toss with torn basil, oil and a pinch of salt. For work, dress it just before eating.
+
+R|snack_pane_cioccolato|Bread with dark chocolate|AE|2|Snack|C
+I|bread 80|dark_chocolate 30
+S|Cut the bread into two pieces and break the chocolate into squares.
+S|Eat them together, the Italian schoolchild's merenda — or warm the bread so the chocolate melts slightly.
+
+R|snack_avocado_cakes|Rice cakes with avocado|AE|5|Snack|
+I|rice_cakes 4|avocado 1|lemon 0.5|chilli_flakes 0.25|salt 1
+S|Mash the avocado with lemon juice and salt.
+S|Spread on the rice cakes and sprinkle with a pinch of chilli.
+
+R|ready_pizza|Frozen pizza with salad|LD|15|Ready meal|
+I|rm_pizza 2|lettuce 1|olive_oil 10
+S|Heat the oven as the packet says (usually 220°C) and bake the pizzas straight from frozen, about 10–12 minutes.
+S|Meanwhile dress the lettuce with oil and a pinch of salt.
+
+R|ready_tortellini|Fresh tortellini with butter & parmesan|LD|10|Ready meal|
+I|rm_tortellini 500|butter 30|parmesan 30
+S|Boil the tortellini in salted water for the time on the packet (usually 3–4 minutes).
+S|Toss with melted butter and grated parmesan.
+
+R|ready_lasagne|Supermarket lasagne with salad|LD|35|Ready meal|W
+I|rm_lasagne 800|lettuce 1|olive_oil 10
+S|Heat the lasagne as the packet says, usually 25–30 minutes at 200°C or a few minutes in the microwave.
+S|Serve with dressed lettuce.
+
+R|ready_chicken|Rotisserie chicken with salad & bread|LD|10|Ready meal|C
+I|rm_chicken 1|lettuce 1|bread 120|olive_oil 10
+S|Warm the chicken in the oven at 180°C for 10 minutes if it has cooled, then joint it.
+S|Serve with dressed salad and bread. Leftover meat keeps 2 days in the fridge.
+
+R|ready_soup|Ready minestrone with bread|LD|10|Ready meal|W
+I|rm_soup 620|bread 100|parmesan 20
+S|Heat the soup in a pan for 5–6 minutes, stirring.
+S|Serve with bread and grated parmesan.
+
+R|ready_sushi|Supermarket sushi box|LD|2|Ready meal|C
+I|rm_sushi 2
+S|Keep refrigerated and eat on the day of purchase.
+
+R|ready_salad|Ready salad bowl|L|2|Ready meal|C
+I|rm_salad 2
+S|Keep refrigerated; add the dressing just before eating.
+
+R|ready_burgers|Veggie burgers with salad & bread|LD|15|Ready meal|
+I|rm_burgers 4|wraps 2|lettuce 1|tomato 150
+S|Cook the burgers from frozen as the packet says (pan or oven, about 10–12 minutes).
+S|Serve in warm wraps or buns with lettuce and tomato.
+
+R|ready_fishfingers|Fish fingers with peas|LD|15|Ready meal|
+I|rm_fishfingers 300|peas_frozen 200|butter 10
+S|Oven-bake the fish fingers from frozen as the packet says (about 12–15 minutes).
+S|Boil the peas for 3 minutes, drain and toss with butter.
+R|bircher_muesli|Bircher muesli with apple & yogurt|B|10|Breakfast|C
+I|oats 80|yogurt 200|milk 120|apple 1|almonds 20|honey 10|cinnamon 1
+S|The night before, mix the oats with the milk, half the yogurt and the cinnamon in a bowl or two jars. Cover and chill.
+S|In the morning, grate the apple (skin on) straight into the oats and stir — it keeps the muesli fresh and sweet.
+S|Roughly chop the almonds. Top each bowl with the rest of the yogurt, the almonds and a drizzle of honey.
+R|savoury_oats|Savoury oats with spinach & a soft egg|B|15|Breakfast|
+I|oats 80|spinach 120|egg 2|parmesan 20|olive_oil 5|chilli_flakes 0.5
+S|Bring a small pan of water to the boil and cook the eggs for 6½ minutes, then cool them in cold water and peel.
+S|Meanwhile simmer the oats in {400 ml} water with a pinch of salt for 4–5 minutes, stirring, until creamy.
+S|Stir in the spinach until wilted, then the grated parmesan.
+S|Spoon into bowls, halve the eggs on top and finish with olive oil and chilli flakes.
+R|yogurt_pancakes|Greek yogurt oat pancakes with berries|B|20|Breakfast|
+I|oats 100|yogurt 150|egg 2|banana 1|berries 120|honey 10|olive_oil 5
+S|Blend the oats to a coarse flour. Add the eggs, half the yogurt, the banana and a pinch of salt and blend to a thick batter; rest 5 minutes.
+S|Heat a non-stick pan over medium heat with a few drops of oil. Spoon in small rounds and cook 2 minutes until bubbles appear, then flip and cook 1–2 minutes more.
+S|Keep the pancakes warm while you cook the rest.
+S|Serve with the rest of the yogurt, the berries and the honey.
+R|egg_muffins|Spinach, tomato & feta egg muffins|BA|30|Breakfast|C
+I|egg 6|spinach 100|feta 60|cherry_tomato 120|olive_oil 5|oregano 1
+S|Heat the oven to 190 °C and oil 6 holes of a muffin tin (or use paper cases).
+S|Chop the spinach finely, quarter the tomatoes and crumble the feta; divide between the holes.
+S|Beat the eggs with the oregano, a little salt and pepper and pour over the filling.
+S|Bake 18–20 minutes until puffed and just set. They keep 3 days in the fridge — good cold or warmed.
+R|pear_porridge|Porridge with pear, walnuts & cinnamon|B|12|Breakfast|
+I|oats 90|milk 400|pear 1|walnuts 20|cinnamon 1|honey 10
+S|Put the oats, milk, cinnamon and a pinch of salt in a pan over medium heat.
+S|Simmer 5 minutes, stirring often, until thick and creamy; add a splash of water if it gets too stiff.
+S|Meanwhile core and dice the pear and roughly chop the walnuts.
+S|Spoon into bowls and top with pear, walnuts and honey.
+R|snack_yogurt_cocoa|Greek yogurt with cocoa & banana|AE|3|Snack|C
+I|yogurt 250|cocoa 6|banana 1|honey 5
+S|Stir the cocoa and honey into the yogurt until smooth.
+S|Slice the banana on top and eat straight away, or pack the banana whole and slice it at work.
+R|snack_tuna_cakes|Rice cakes with tuna, lemon & cucumber|AE|5|Snack|
+I|rice_cakes 4|tuna_tin 80|cucumber 0.5|lemon 0.25|pepper 0.2
+S|Drain the tuna and mash it with a squeeze of lemon and plenty of black pepper.
+S|Slice the cucumber thinly. Spread the tuna on the rice cakes and top with cucumber just before eating so they stay crisp.
+R|snack_energy_bites|Oat, peanut butter & chocolate bites|AE|15|Snack|C
+I|oats 40|peanut_butter 30|honey 15|dark_chocolate 10
+S|Finely chop the chocolate. Mix it in a bowl with the oats, peanut butter, honey and a tiny pinch of salt until it holds together.
+S|If it's crumbly add a teaspoon of water; if sticky, a few more oats.
+S|Roll into 6 balls with damp hands and chill 10 minutes. They keep a week in the fridge.
+R|snack_ricotta_berries|Ricotta with berries & almonds|AE|4|Snack|C
+I|ricotta 150|berries 120|almonds 15|honey 5
+S|Spoon the ricotta into two small bowls or tubs.
+S|Top with the berries, chopped almonds and a little honey.
+R|snack_baked_apple|Baked apple with cinnamon, walnuts & yogurt|AE|30|Snack|
+I|apple 2|cinnamon 1|walnuts 15|honey 10|yogurt 100
+S|Heat the oven to 190 °C. Core the apples and score the skin around the middle so they don't burst.
+S|Mix the chopped walnuts, cinnamon and honey and press into the holes.
+S|Bake in a small dish with 3 tablespoons of water for 25 minutes until soft.
+S|Serve warm with a spoonful of yogurt.
+R|risotto_asparagi|Asparagus & lemon risotto|LD|35|Italian|
+I|rice 160|asparagus 250|onion 60|parmesan 30|butter 15|lemon 0.5|veg_stock 1|olive_oil 10
+S|Snap the woody ends off the asparagus. Simmer the ends in {900 ml} water with the stock cube for 10 minutes to make a quick broth; keep it hot. Cut the spears into 2 cm pieces, keeping the tips apart.
+S|Soften the chopped onion in the oil for 5 minutes, add the rice and toast 2 minutes until it turns translucent at the edges.
+S|Add the broth a ladle at a time, stirring, letting each one be absorbed. After 10 minutes add the asparagus stems; after 15, the tips.
+S|After about 18 minutes, when the rice is tender with a slight bite, take it off the heat. Beat in the butter, parmesan and grated lemon zest; rest 1 minute and serve.
+R|pasta_tonno_limone|Lemon tuna pasta with rocket & capers|LD|20|Italian|C
+I|spaghetti 180|tuna_tin 160|lemon 1|rocket 60|capers 15|garlic 1|olive_oil 15|chilli_flakes 0.5
+S|Cook the pasta in plenty of boiling salted water.
+S|Meanwhile warm the oil with the sliced garlic and chilli over low heat for 2 minutes. Add the drained tuna, the rinsed capers and the grated zest of the lemon.
+S|Drain the pasta, keeping a mug of cooking water. Toss it in the pan with the lemon juice and a splash of water until glossy.
+S|Stir through the rocket off the heat so it just wilts. Good cold the next day too.
+R|polpette_lenticchie|Lentil meatballs in tomato sauce|LD|40|Italian|W
+I|lentils_tin 400|breadcrumbs 50|egg 1|parmesan 30|passata 400|garlic 1|basil 0.5|olive_oil 15|bread 80
+S|Drain the lentils well and mash them roughly with a fork. Mix with the egg, breadcrumbs, parmesan, salt and pepper; if the mix is wet add more breadcrumbs.
+S|Roll into 12 balls and chill 10 minutes so they hold their shape.
+S|Warm the oil with the crushed garlic, add the passata, salt and a few basil leaves and simmer 10 minutes.
+S|Lower the meatballs into the sauce, cover and simmer gently 12 minutes, turning once carefully. Serve with bread for the sauce.
+R|salmon_fennel|Roast salmon with fennel, orange & couscous|D|35|Mediterranean|
+I|salmon 300|fennel 300|orange 1|couscous 120|olives 30|olive_oil 20|parsley 0.5
+S|Heat the oven to 200 °C. Slice the fennel thinly, toss with half the oil and salt on a tray and roast 15 minutes.
+S|Push the fennel aside, add the salmon, season, scatter over the olives and orange zest and roast 10–12 minutes until the fish flakes.
+S|Meanwhile pour {180 ml} boiling water over the couscous with a pinch of salt, cover 5 minutes, then fluff with a fork and the rest of the oil.
+S|Squeeze the orange juice over the tray, scatter with parsley and serve on the couscous.
+R|cod_crumb|Herb-crumbed cod with peas & potatoes|D|35|Italian|
+I|cod 300|breadcrumbs 30|parsley 0.5|lemon 0.5|potato 400|peas_frozen 200|olive_oil 20|garlic 1
+S|Heat the oven to 200 °C. Cut the potatoes into small cubes, toss with half the oil and salt and roast 25 minutes, turning once.
+S|Mix the breadcrumbs with chopped parsley, grated garlic, lemon zest and the rest of the oil.
+S|After the potatoes have had 12 minutes, put the cod on the tray, press the crumbs on top and bake 12–13 minutes until golden and flaky.
+S|Boil the peas 3 minutes, drain and season with a little oil. Serve with lemon wedges.
+R|shawarma_bowl|Chicken shawarma bowl with couscous & yogurt|LD|35|Middle Eastern|C
+I|chicken_thigh 350|cumin 2|paprika 2|cinnamon 0.5|garlic 2|lemon 1|yogurt 120|couscous 120|cucumber 0.5|cherry_tomato 150|red_onion 50|olive_oil 15
+S|Mix the cumin, paprika, cinnamon, 1 grated garlic clove, half the lemon juice, the oil and salt. Coat the chicken and leave 10 minutes (or overnight).
+S|Cook the chicken in a hot pan or under the grill for 5–6 minutes a side until charred and cooked through; rest 5 minutes and slice.
+S|Pour {180 ml} boiling water over the couscous, cover 5 minutes, then fluff. Dice the cucumber and tomatoes; slice the onion thinly.
+S|Stir the other garlic clove and a pinch of salt into the yogurt. Build bowls of couscous, salad and chicken with the sauce on top (pack the sauce separately).
+R|pesto_traybake|Chicken, pesto & vegetable traybake|D|40|Italian|W
+I|chicken_breast 300|zucchini 200|cherry_tomato 200|pepper_red 150|potato 300|pesto 40|olive_oil 10
+S|Heat the oven to 210 °C. Cut the potatoes into small chunks, toss with the oil and salt and roast 15 minutes.
+S|Cut the courgettes and pepper into chunks and the chicken into large bite-size pieces; toss with half the pesto.
+S|Add everything to the tray with the tomatoes and roast 18–20 minutes until the chicken is cooked and the veg are tinged brown.
+S|Dot with the rest of the pesto and serve.
+R|teriyaki_tofu|Teriyaki-style tofu with rice & broccoli|LD|30|Japanese|W
+I|tofu 300|soy_sauce 40|honey 20|ginger 10|garlic 1|basmati 150|broccoli 250|sesame_seeds 5|sesame_oil 5|flour 10
+S|Start the rice. Press the tofu between kitchen paper for 10 minutes, cut into cubes and toss in the flour with a pinch of salt.
+S|Mix the soy sauce, honey, grated ginger and garlic with 3 tablespoons of water.
+S|Fry the tofu in the sesame oil (plus a little olive oil if needed) over medium-high heat, turning, for 8 minutes until crisp. Steam the broccoli for 4 minutes.
+S|Pour in the sauce and let it bubble 1–2 minutes until sticky. Serve over rice with the broccoli and sesame seeds.
+R|bibimbap|Bibimbap-style rice bowl with beef & vegetables|LD|35|Korean|
+I|rice 150|beef_mince 200|spinach 150|carrot 100|mushroom 120|egg 2|soy_sauce 30|sesame_oil 10|garlic 1|chilli_flakes 1|honey 5
+S|Cook the rice. Cut the carrot into matchsticks and slice the mushrooms.
+S|In a hot pan with a little sesame oil cook the carrot 2 minutes, then the mushrooms 3 minutes, then wilt the spinach 1 minute — season each lightly and set aside.
+S|Brown the mince over high heat for 5 minutes, add the grated garlic, soy sauce and honey and cook 1 minute more. Fry the eggs.
+S|Arrange rice, vegetables and beef in bowls, top with the egg, chilli flakes and the rest of the sesame oil; mix at the table.
+R|yakisoba|Yakisoba-style noodles with pork & cabbage|LD|25|Japanese|
+I|noodles 160|pork_loin 200|cabbage 0.25|carrot 80|onion 60|soy_sauce 30|honey 10|vinegar 5|olive_oil 10
+S|Cook the noodles as the packet says, drain and rinse briefly. Slice the pork into thin strips, shred the cabbage, cut the carrot into sticks and slice the onion.
+S|Mix the soy sauce, honey, vinegar and 2 tablespoons of water.
+S|Stir-fry the pork in the oil over high heat for 3 minutes, then add the onion, carrot and cabbage and cook 4 minutes until just soft.
+S|Add the noodles and sauce and toss for 2 minutes until coated and hot.
+R|keema_peas|Keema matar (spiced mince & peas) with rice|LD|35|Indian|W
+I|beef_mince 300|peas_frozen 200|onion 100|chopped_tom 200|garlic 2|ginger 10|curry_powder 8|basmati 150|yogurt 60|olive_oil 10|coriander 0.5
+S|Start the rice. Cook the chopped onion in the oil for 7 minutes until golden.
+S|Add the grated garlic and ginger and the curry powder for 1 minute, then the mince; break it up and brown for 5 minutes.
+S|Add the tomatoes, salt and {100 ml} water and simmer 10 minutes. Stir in the peas and cook 4 minutes more.
+S|Serve over rice with a spoonful of yogurt and coriander.
+R|harira|Harira (Moroccan lentil & chickpea soup)|LD|45|Moroccan|W
+I|red_lentils 100|chickpeas 240|chopped_tom 400|onion 100|celery 60|ginger 5|cinnamon 1|turmeric 1|coriander 0.5|parsley 0.5|lemon 0.5|olive_oil 10|bread 80
+S|Chop the onion and celery and soften them in the oil for 6 minutes.
+S|Add the grated ginger, cinnamon and turmeric for 1 minute, then the tomatoes, rinsed lentils, drained chickpeas and {1000 ml} water.
+S|Simmer 25–30 minutes, stirring now and then, until the lentils have broken down and the soup is thick. Season with salt and pepper.
+S|Stir in the chopped herbs and lemon juice and serve with bread.
+R|fasolakia|Fasolakia (Greek green beans in tomato) with feta|LD|50|Greek|W
+I|green_beans 400|potato 250|chopped_tom 400|onion 100|garlic 2|olive_oil 30|feta 80|bread 80|mint 0.5
+S|Trim the beans; cut the potatoes into chunks; slice the onion and garlic.
+S|Soften the onion in the oil in a wide pan for 6 minutes, add the garlic for 1 minute.
+S|Add the beans, potatoes, tomatoes, salt and {200 ml} water. Cover and simmer gently 35 minutes, until the beans are very soft and the sauce is thick.
+S|Serve warm with crumbled feta, torn mint and bread. Even better the next day.
+R|spanakorizo|Spanakorizo (Greek spinach rice) with feta|LD|35|Greek|W
+I|rice 150|spinach 400|onion 100|lemon 1|feta 80|olive_oil 20|mint 0.5|egg 2
+S|Soften the chopped onion in the oil for 5 minutes. Add the rice and stir 1 minute.
+S|Add the spinach in handfuls, letting it wilt, then {400 ml} hot water and salt. Cover and cook on low for 15–18 minutes until the rice is tender.
+S|Meanwhile boil the eggs for 8 minutes, then cool and halve them.
+S|Stir in the lemon juice and chopped mint; serve with the feta and eggs.
+R|quesadillas|Black bean & cheese quesadillas with salad|LD|25|Mexican|
+I|wraps 4|black_beans 240|mozzarella 125|corn 100|pepper_red 100|cumin 1|lettuce 0.5|avocado 1|lime 1
+S|Drain the beans and mash half of them with the cumin and a pinch of salt; mix in the whole beans, corn and finely diced pepper.
+S|Spread over half of each wrap, scatter with grated or torn mozzarella and fold over.
+S|Cook in a dry pan over medium heat for 3 minutes a side, pressing down, until crisp and the cheese melts.
+S|Serve in wedges with the lettuce, sliced avocado and lime.
+R|tortilla_soup|Chicken tortilla soup|LD|40|Mexican|W
+I|chicken_breast 250|black_beans 240|chopped_tom 400|corn 150|onion 100|garlic 2|cumin 2|paprika 2|lime 1|wraps 2|avocado 1|olive_oil 10
+S|Soften the chopped onion in the oil for 5 minutes, add the garlic, cumin and paprika for 1 minute.
+S|Add the tomatoes, {700 ml} water, salt and the whole chicken breast. Simmer 15 minutes, then lift out the chicken and shred it with two forks.
+S|Return the chicken with the drained beans and corn and simmer 5 minutes. Meanwhile cut the wraps into strips and toast them in a dry pan or the oven until crisp.
+S|Add lime juice to taste and serve topped with the crisp strips and diced avocado.
+R|sheet_gnocchi|Sheet-pan gnocchi with sausage, peppers & broccoli|D|35|Italian|
+I|gnocchi 500|sausage 200|pepper_red 200|red_onion 100|broccoli 200|olive_oil 15|oregano 1
+S|Heat the oven to 220 °C. Cut the pepper and onion into chunks and the broccoli into small florets.
+S|Toss the uncooked gnocchi and vegetables with the oil, oregano, salt and pepper on a large tray in one layer.
+S|Squeeze the sausage out of its skin in small pieces over the top.
+S|Roast 20–25 minutes, stirring halfway, until the gnocchi are golden and crisp at the edges.
+R|stuffed_sweet_potato|Stuffed sweet potatoes with black beans & yogurt|LD|50|Mexican|
+I|sweet_potato 600|black_beans 240|corn 100|yogurt 100|lime 1|cumin 1|paprika 1|coriander 0.5|rocket 50|olive_oil 10
+S|Heat the oven to 200 °C. Prick the sweet potatoes and bake 40–45 minutes until soft (or microwave 8–10 minutes, turning once).
+S|Warm the drained beans and corn in the oil with the cumin, paprika and a pinch of salt for 4 minutes.
+S|Mix the yogurt with half the lime juice and a pinch of salt.
+S|Split the potatoes, fill with the beans, top with yogurt and coriander and serve with rocket and lime.
+R|tahini_bowl|Tahini quinoa bowl with roast sweet potato & chickpeas|LD|40|Mediterranean|C
+I|quinoa 120|chickpeas 240|sweet_potato 300|kale 100|tahini 30|lemon 1|garlic 1|olive_oil 15|paprika 1
+S|Heat the oven to 210 °C. Cube the sweet potato, toss with the drained chickpeas, paprika, most of the oil and salt and roast 25 minutes.
+S|Rinse the quinoa and simmer in {300 ml} salted water for 15 minutes; cover and rest 5 minutes.
+S|Strip the kale from its stalks, chop it and massage with the last of the oil and a pinch of salt until it softens.
+S|Whisk the tahini with the lemon juice, grated garlic and enough water to make a pourable sauce. Build bowls and drizzle over.
+R|nicoise|Salade niçoise|L|30|French|C
+I|potato 300|green_beans 200|egg 2|tuna_tin 160|cherry_tomato 150|olives 40|lettuce 0.5|anchovies 10|olive_oil 20|vinegar 10
+S|Boil the potatoes in salted water for 15 minutes; add the beans for the last 4 minutes. Drain and cool.
+S|Boil the eggs for 8 minutes, cool and quarter.
+S|Whisk the oil and vinegar with salt and pepper.
+S|Arrange lettuce, sliced potatoes, beans, halved tomatoes, tuna, eggs, olives and anchovies; dress just before eating (pack the dressing separately).
+R|lasagne_verdure|Vegetable lasagne with ricotta|D|70|Italian|W
+I|lasagne_sheets 140|zucchini 300|spinach 200|ricotta 200|mozzarella 100|passata 400|parmesan 40|onion 60|olive_oil 15|basil 0.5
+S|Soften the chopped onion in half the oil, add the passata, basil and salt and simmer 10 minutes.
+S|Dice the courgettes and cook in the rest of the oil for 6 minutes; add the spinach until wilted. Mix the ricotta with half the parmesan, salt, pepper and 3 tablespoons of water.
+S|Heat the oven to 190 °C. In a small dish layer sauce, sheets, ricotta, vegetables and torn mozzarella; repeat, finishing with sauce and the rest of the parmesan.
+S|Cover with foil and bake 25 minutes, then uncover and bake 10 more until bubbling. Rest 10 minutes before cutting.
+R|peperonata_uova|Peperonata with eggs & bread|LD|45|Italian|
+I|pepper_red 500|onion 150|chopped_tom 200|egg 4|bread 100|olive_oil 25|basil 0.5|vinegar 5
+S|Slice the peppers and onion into strips.
+S|Cook them in the oil in a wide covered pan over medium-low heat for 20 minutes, stirring now and then, until soft and sweet.
+S|Add the tomatoes, vinegar and salt and cook uncovered 10 minutes until thick.
+S|Make 4 hollows, crack in the eggs, cover and cook 5–6 minutes until the whites set. Finish with basil and serve with bread.
+R|pasta_piselli|Pasta e piselli|LD|30|Italian|W
+I|penne 160|peas_frozen 300|onion 80|pancetta 60|parmesan 30|veg_stock 1|olive_oil 10
+S|Dissolve the stock cube in {700 ml} hot water. Cook the chopped onion and diced pancetta in the oil for 5 minutes.
+S|Add the peas and a ladle of stock and cook 5 minutes.
+S|Add the pasta and the rest of the stock and cook, stirring often, until the pasta is al dente and the liquid creamy — add hot water if it dries out.
+S|Off the heat stir in the parmesan and plenty of black pepper; rest 2 minutes.
+R|acqua_pazza|Sea bream in “acqua pazza”|D|30|Italian|
+I|sea_bream 400|cherry_tomato 250|garlic 2|parsley 0.5|olives 30|capers 10|olive_oil 20|bread 100|chilli_flakes 0.5
+S|Season the fish inside and out with salt. Halve the tomatoes; slice the garlic.
+S|Warm the oil in a wide pan with a lid, add the garlic, chilli and tomatoes and cook 3 minutes until they start to burst.
+S|Add the fish, olives, capers, parsley stalks and {150 ml} water. Cover and simmer gently 12–15 minutes until the flesh comes away from the bone.
+S|Scatter with chopped parsley and serve with bread to soak up the broth.
+R|cod_chickpeas|Spanish-style cod & chickpea stew|D|30|Spanish|
+I|cod 300|chickpeas 240|spinach 150|chopped_tom 300|paprika 2|garlic 2|onion 80|olive_oil 20|bread 80
+S|Soften the chopped onion in the oil for 5 minutes, add the sliced garlic and paprika for 1 minute.
+S|Add the tomatoes, drained chickpeas, {150 ml} water and salt and simmer 10 minutes.
+S|Stir in the spinach, then nestle in the cod in chunks. Cover and cook 6–8 minutes until the fish is just opaque.
+S|Serve in bowls with bread.
+R|prawn_tacos|Prawn tacos with lime slaw|LD|25|Mexican|
+I|prawns 250|wraps 4|cabbage 0.2|lime 1|yogurt 80|paprika 1|cumin 1|avocado 1|olive_oil 10
+S|Thaw and dry the prawns; toss with the paprika, cumin and a pinch of salt.
+S|Shred the cabbage finely and mix with half the lime juice and a pinch of salt. Stir the rest of the lime juice into the yogurt.
+S|Fry the prawns in the oil over high heat for 2–3 minutes until pink. Warm the wraps in a dry pan.
+S|Fill the wraps with slaw, prawns, sliced avocado and the lime yogurt.
+R|lentil_bolognese|Lentil bolognese|LD|45|Italian|W
+I|spaghetti 180|red_lentils 100|carrot 80|celery 60|onion 80|passata 500|garlic 1|olive_oil 15|parmesan 20|oregano 1
+S|Finely chop the onion, carrot and celery and soften in the oil for 8 minutes; add the garlic for 1 minute.
+S|Add the rinsed lentils, passata, oregano, {300 ml} water and salt.
+S|Simmer 25 minutes, stirring now and then and adding a splash of water if needed, until the lentils are soft and the sauce thick.
+S|Cook the pasta, toss with the sauce and serve with parmesan.
+R|miso_noodle_soup|Miso noodle soup with tofu & greens|LD|20|Japanese|
+I|noodles 120|miso 40|tofu 200|spinach 100|mushroom 100|soy_sauce 10|ginger 5|sesame_oil 5|egg 2
+S|Bring {900 ml} water to a simmer with the sliced ginger and mushrooms and cook 5 minutes. Soft-boil the eggs for 6½ minutes in another pan.
+S|Cook the noodles as the packet says and divide between bowls.
+S|Add the cubed tofu and spinach to the broth for 2 minutes, then turn off the heat. Whisk the miso with a ladle of broth and stir it back in (don't boil it again).
+S|Season with soy sauce, pour over the noodles, add the halved eggs and a few drops of sesame oil.
