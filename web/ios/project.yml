@@ -1,0 +1,39 @@
+# XcodeGen spec for the Basil iPhone app (a native shell around the same offline web app).
+# On a Mac:  brew install xcodegen  &&  ./prepare.sh  &&  xcodegen  &&  open Basil.xcodeproj
+name: Basil
+options:
+  bundleIdPrefix: it.banta
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  Basil:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Web
+        type: folder        # copied into the app as-is (the basil-iphone web app)
+      - path: Assets.xcassets
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Basil
+        CFBundleShortVersionString: "2.2"
+        CFBundleVersion: "14"
+        UILaunchScreen: {}
+        UIApplicationSupportsIndirectInputEvents: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSCameraUsageDescription: Basil uses the camera to scan product barcodes.
+        CFBundleURLTypes:
+          - CFBundleURLName: it.banta.basil.ios
+            CFBundleURLSchemes: [basil]
+        NSLocationWhenInUseUsageDescription: Basil uses your location to find the nearest and cheapest supermarkets.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: it.banta.basil.ios
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_STYLE: Automatic
+        # DEVELOPMENT_TEAM: put your team id here, or pick it in Xcode → Signing & Capabilities
