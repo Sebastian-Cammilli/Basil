@@ -145,6 +145,13 @@ check(B.beforeUpload('', 'x') === 0 && B.beforeUpload('"a"', '"a"') === 0 && B.b
   st.excl = []; st.diet = 'omnivore'; st.religion = [];
   check(!B.unverifiedBlocked(ir, st), 'no rules: still planned');
 }
+{ // 2.4: same cases as TestsV23.v24
+  const rc = [[6, 40, 48, 'coop'], [5, 50, 60, 'coop'], [4, 30, 30, 'lidl'], [3, 20, 20, 'lidl'], [2, 10, 10, 'lidl']].map(r => ({ time: r[0], estimate: r[1], actual: r[2], store: r[3] }));
+  check(Math.abs(B.storeReceiptFactor(rc, 'coop') - 1.2) < 1e-9 && Math.abs(B.storeReceiptFactor(rc, 'lidl') - 1) < 1e-9, 'receipt factor per shop');
+  check(B.storeReceiptFactor(rc, 'conad') === B.receiptFactor(rc), 'shop without receipts uses all');
+  const w = ['milk', 'spinach', 'milk', 'bread', 'spinach', 'milk'].map(i => ({ ing: i }));
+  check(B.oftenWasted(w, 2).join() === 'milk,spinach' && !B.oftenWasted(w, 4).length, 'often wasted');
+}
 // 2.3 passphrase backups: the Android-made fixture must open here; wrong passphrase refused; round trip
 const encDone = (async () => {
   const enc = fs.readFileSync(path.join(ROOT, 'tests/fixtures/encrypted-v20-backup.json'), 'utf8');
