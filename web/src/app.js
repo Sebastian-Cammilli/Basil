@@ -447,14 +447,8 @@
       } else shareText(weekText());
     });
   }
-  function weekText() {
-    var out = ['Basil · ' + fmtDate(plan.start, { day: 'numeric', month: 'long' })];
-    plan.days.forEach(function (day, d) {
-      out.push('', B.day(d));
-      day.forEach(function (s) { var r = s.rid && !s.skip ? B.BY_ID[s.rid] : null; out.push('  ' + B.mealName(s.meal) + ': ' + (r ? B.name(r) : '—')); });
-    });
-    return out.join('\n');
-  }
+  // same text as Android's "Share the week" (B.weekText, checked by the parity test)
+  function weekText() { return B.weekText(plan, S); }
   function archive() {
     if (!plan) return;
     var a = T('past_plans').filter(function (x) { return x.start !== plan.start; });
@@ -1130,13 +1124,19 @@
         btn((S.bulkStaples ? '✓ ' : '') + t('Bulk staples (4 weeks)'), function () { S.bulkStaples = !S.bulkStaples; saveSettings(); render(); }, 'small')));
     }
     // receipts: what the shop really cost (Kitchen.receiptFactor on Android)
-    var est = B.total(S, buyLines, act || null), recs = T('receipts').slice().sort(function (a, b) { return b.time - a.time; }), rf = B.receiptFactor(recs);
+    var est = B.total(S, buyLines, act || null), recs = T('receipts').slice().sort(function (a, b) { return b.time - a.time; }), rf = B.storeReceiptFactor(recs, act ? act.id : null);
     var rc = h('div', { style: 'margin-top:10px;border-top:1px solid var(--line);padding-top:8px' }, h('b', null, '🧾 ' + t('Receipts')));
     if (rf !== 1) {
       var pct = Math.round((rf - 1) * 100);
       add(rc, sub(pct >= 0 ? f('Your receipts run %d%% above Basil\'s estimates.', pct) : f('Your receipts run %d%% below Basil\'s estimates.', -pct)), h('div', { style: 'font-weight:600;color:var(--accent)' }, f('This list will likely cost about %s.', B.eur(est * rf))));
     } else add(rc, sub(t('After shopping, note what you paid: Basil learns how close its estimates are.')));
-    recs.slice(0, 3).forEach(function (x) { var st = B.store(x.store); add(rc, sub(fmtDate(x.time) + ' · ' + (st ? st.name : x.store) + ' · ' + B.eur(x.actual) + '  (' + f('estimate %s', B.eur(x.estimate)) + ')')); });
+    // tap a receipt to delete it (a typo, or a shop that wasn't this list)
+    recs.slice(0, 3).forEach(function (x) {
+      var st = B.store(x.store);
+      add(rc, h('div', { class: 'sub tap', onclick: function () {
+        confirmSheet(t('Delete this receipt?'), B.eur(x.actual), t('Delete'), function () { state.tables.receipts = T('receipts').filter(function (y) { return y.time !== x.time; }); save(); render(); });
+      } }, fmtDate(x.time) + ' · ' + (st ? st.name : x.store) + ' · ' + B.eur(x.actual) + '  (' + f('estimate %s', B.eur(x.estimate)) + ')'));
+    });
     add(rc, btn('＋ ' + t('What did I pay?'), function () {
       var i = h('input', { type: 'number', inputmode: 'decimal', step: '0.01', placeholder: '€' });
       sheet(t('What did I pay?'), h('div', null, sub(f('Basil estimated %s at %s.', B.eur(est), act ? act.name : t('your shop'))), i), t('Save'), function () {
@@ -1196,8 +1196,11 @@
     var own = st && S._own[st.id + ':' + l.ing.id] != null;
     var price = h('button', { class: 'chip price', style: own ? 'color:var(--accent)' : '', onclick: function () { if (st) askPrice(l, st); } }, (own ? '' : '≈') + B.eur(B.cost(S, l, st)) + (st ? ' ✎' : ''));
     return h('div', { class: 'list-item row' + (done ? ' done' : '') }, cb,
-      h('div', { class: 'grow tap', onclick: function () { lineMenu(l); } }, h('div', { class: 'name' }, B.name(l.ing)), h('div', { class: 'sub' }, B.packText(l))), price);
+      h('div', { class: 'grow tap', onclick: function () { lineMenu(l); } }, h('div', { class: 'name' }, B.name(l.ing)), h('div', { class: 'sub' }, B.packText(l)),
+        !done && oftenWasted().indexOf(l.ing.id) >= 0 ? h('div', { class: 'sub', style: 'color:var(--warn)' }, '🗑 ' + t('You often throw this away: buy a smaller pack or freeze some')) : null), price);
   }
+  // thrown away twice or more in the last 60 days (Kitchen.oftenWasted on Android)
+  function oftenWasted() { var since = Date.now() - 60 * B.DAY; return B.oftenWasted(T('waste').filter(function (x) { return x.time >= since; }), 2); }
   function lineMenu(l) {
     choose(B.name(l.ing), [{ label: t('Used in'), sub: (l.usedIn || []).join(', ') }, t('I always have this (pantry staple)'), t('Use what I have first')], function (i) {
       if (i === 1) { if (!B.has(S.pantry, l.ing.id)) S.pantry.push(l.ing.id); saveSettings(); render(); toast(t('Added to your staples')); }
@@ -1292,7 +1295,13 @@
       var tm = now; wt.forEach(function (x) { if (x.time >= tm) tm = x.time + 1; });
       wt.push({ time: tm, ing: g.id, qty: q, reason: B.daysLeft(r, now) < 0 ? 'expired' : '' });
       if (i === 0 || r.qty - q <= 0) state.tables.fridge = T('fridge').filter(function (x) { return x.id !== r.id; }); else r.qty -= q;
-      save(); refreshDerived(); render(); toast(t('Noted'));
+      var before = JSON.stringify(r), tmK = tm;
+      save(); refreshDerived(); render();
+      toast(t('Noted'), function () {
+        state.tables.waste = T('waste').filter(function (x) { return x.time !== tmK; });
+        var back = JSON.parse(before), rest = T('fridge').filter(function (x) { return x.id !== back.id; }); rest.push(back); state.tables.fridge = rest;
+        save(); refreshDerived(); render();
+      });
     });
   }
   function renderKitchen(w) {
@@ -1314,6 +1323,8 @@
     });
     var wl = T('waste').filter(function (x) { return x.time >= now - 30 * B.DAY; });
     if (wl.length) add(c, h('div', { class: 'sub', style: 'color:var(--warn);margin-top:6px' }, '🗑 ' + f('Thrown away in the last 30 days: %d items, about %s', wl.length, B.eur(B.wasteValue(wl)))));
+    var ow = B.oftenWasted(wl, 2).slice(0, 4).map(function (id) { return B.ING[id] ? B.name(B.ING[id]) : id; });
+    if (ow.length) add(c, sub(f('Most often: %s', ow.join(', '))));
     add(w, c);
     add(w, sub(t('Oils, spices and sauces show Full / Half / Low: tap to step down when one runs low.')));
     add(w, sub(t('Use-by dates are rough guides for opened food. Always check the pack and trust your nose.')));

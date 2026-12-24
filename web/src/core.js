@@ -357,6 +357,42 @@
     var n = r.length, m = n % 2 ? r[(n - 1) / 2] : (r[n / 2 - 1] + r[n / 2]) / 2;
     return Math.max(0.5, Math.min(2, m));
   };
+  /** Per shop when it has 2+ usable receipts, else all (Kitchen.receiptFactor(receipts, stores, store)). */
+  B.storeReceiptFactor = function (rows, store) {
+    var mine = rows.filter(function (x) { return store && x.store === store; });
+    var usable = mine.filter(function (x) { return x.estimate > 1 && x.actual > 0; }).length;
+    return usable >= 2 ? B.receiptFactor(mine) : B.receiptFactor(rows);
+  };
+  /** Ingredients thrown away at least min times, most often first (Kitchen.oftenWasted). */
+  B.oftenWasted = function (rows, min) {
+    var n = {};
+    rows.forEach(function (x) { n[x.ing] = (n[x.ing] || 0) + 1; });
+    return Object.keys(n).filter(function (g) { return n[g] >= min; }).sort(function (a, b) { return n[b] - n[a] || (a < b ? -1 : a > b ? 1 : 0); });
+  };
+  /** The week as shareable text (Data.weekText). */
+  B.weekText = function (p, s) {
+    var out = '🌿 Basil · ' + B.t('Week plan') + '\n';
+    for (var d = 0; d < 7 && d < p.days.length; d++) {
+      var day = '';
+      p.days[d].forEach(function (sl) {
+        var what;
+        if (sl.skip) what = B.t('eating out');
+        else {
+          var r = sl.rid ? B.BY_ID[sl.rid] : null;
+          if (!r) return;
+          what = B.name(r);
+          if (sl.freezer) what += ' (' + B.t('from the freezer') + ')';
+          else if (sl.leftover || sl.srcDay >= 0) what += ' (' + B.t('leftovers') + ')';
+        }
+        var tags = '';
+        if (!sl.skip && B.workLunch(s, d, sl.meal)) tags += ' 🍱';
+        if (sl.serv > 0) tags += ' · ' + sl.serv + ' 👤';
+        day += '· ' + B.mealName(sl.meal) + ': ' + what + tags + '\n';
+      });
+      if (day) out += '\n' + B.day(d) + '\n' + day;
+    }
+    return out.trim();
+  };
   B.wasteValue = function (rows) { return rows.reduce(function (v, x) { var g = B.ING[x.ing]; return g && g.pack > 0 ? v + x.qty / g.pack * g.price : v; }, 0); };
   B.adaptiveTarget = function (s, tdee) { var g = B.goal(s), k = g === 'lose' ? tdee * 0.85 : g === 'gain' ? tdee * 1.10 : tdee; return Math.round(k / 10) * 10; };
   B.targets = function (s) {
