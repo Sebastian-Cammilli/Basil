@@ -16,7 +16,7 @@ DIST = os.path.join(WEB, 'dist')
 APP = os.path.join(DIST, 'basil-iphone')
 
 
-IPHONE_VERSION = '2.3'  # the iPhone build has its own release number (Android is versioned in BuildInfo.java)
+IPHONE_VERSION = '2.4'  # the iPhone build has its own release number (Android is versioned in BuildInfo.java)
 
 
 def version():
