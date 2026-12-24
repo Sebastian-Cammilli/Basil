@@ -136,6 +136,33 @@ final class Kitchen {
         return Math.max(0.5, Math.min(2, m));
     }
 
+    /**
+     * The receipt factor for one shop: its own receipts when it has 2 or more, otherwise all receipts.
+     * stores = the store id of each receipt (parallel to receipts).
+     */
+    static double receiptFactor(List<double[]> receipts, List<String> stores, String store) {
+        if (store != null && stores != null) {
+            List<double[]> mine = new ArrayList<double[]>();
+            for (int i = 0; i < receipts.size() && i < stores.size(); i++) if (store.equals(stores.get(i))) mine.add(receipts.get(i));
+            int usable = 0;
+            for (double[] x : mine) if (x[1] > 1 && x[2] > 0) usable++;
+            if (usable >= 2) return receiptFactor(mine);
+        }
+        return receiptFactor(receipts);
+    }
+
+    /** Ingredients thrown away at least `min` times in the rows given, most often first. */
+    static List<String> oftenWasted(List<String> ings, int min) {
+        final Map<String, Integer> n = new HashMap<String, Integer>();
+        for (String g : ings) n.put(g, (n.containsKey(g) ? n.get(g) : 0) + 1);
+        List<String> out = new ArrayList<String>();
+        for (Map.Entry<String, Integer> e : n.entrySet()) if (e.getValue() >= min) out.add(e.getKey());
+        Collections.sort(out, new Comparator<String>() {
+            public int compare(String a, String b) { int c = n.get(b) - n.get(a); return c != 0 ? c : a.compareTo(b); }
+        });
+        return out;
+    }
+
     /** Value of thrown-away food at shelf prices (EUR). qty and ingredient ids in parallel lists. */
     static double wasteValue(List<double[]> rows, List<String> ings) {
         double v = 0;

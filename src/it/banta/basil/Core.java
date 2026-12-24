@@ -184,6 +184,34 @@ class Swap {
 final class Data {
     static final Map<String, List<Swap>> SWAPS = new HashMap<String, List<Swap>>();
 
+    /**
+     * The week as plain text to share (messages, notes): one block per day, each planned meal with its recipe,
+     * leftovers, freezer portions, packed lunches and per-meal servings marked. Same output as core.js B.weekText.
+     */
+    static String weekText(Plan p, Settings s) {
+        StringBuilder sb = new StringBuilder("🌿 Basil · " + Tr.t("Week plan") + "\n");
+        for (int d = 0; d < 7 && d < p.days.size(); d++) {
+            StringBuilder day = new StringBuilder();
+            for (Slot sl : p.days.get(d)) {
+                String what;
+                if (sl.skip) what = Tr.t("eating out");
+                else {
+                    Recipe r = sl.rid == null ? null : BY_ID.get(sl.rid);
+                    if (r == null) continue;
+                    what = name(r);
+                    if (sl.freezer) what += " (" + Tr.t("from the freezer") + ")";
+                    else if (sl.leftover || sl.srcDay >= 0) what += " (" + Tr.t("leftovers") + ")";
+                }
+                String tags = "";
+                if (!sl.skip && s.workLunch(d, sl.meal)) tags += " 🍱";
+                if (sl.serv > 0) tags += " · " + sl.serv + " 👤";
+                day.append("· ").append(mealName(sl.meal)).append(": ").append(what).append(tags).append("\n");
+            }
+            if (day.length() > 0) sb.append("\n").append(day(d)).append("\n").append(day);
+        }
+        return sb.toString().trim();
+    }
+
     static void parseSwaps(java.io.Reader rd) throws java.io.IOException {
         SWAPS.clear();
         java.io.BufferedReader br = new java.io.BufferedReader(rd);

@@ -84,7 +84,7 @@ abstract class ShopScreen extends PlanScreen {
         final List<String> rs = new ArrayList<String>();
         final List<double[]> rec = prefs.receipts(rs);
         final double est = Shopping.total(S, lines, act);
-        double f = Kitchen.receiptFactor(rec);
+        double f = Kitchen.receiptFactor(rec, rs, act == null ? null : act.id);
         LinearLayout c = card(right);
         c.addView(t("🧾 " + tr("Receipts"), 15, P.text, true));
         if (f != 1) {
@@ -336,6 +336,20 @@ abstract class ShopScreen extends PlanScreen {
         col.addView(t(tr("Prices are rough estimates: typical Italian shelf prices adjusted by each chain's general price level. They are not live prices or current offers."), 12, P.sub, false), topMargin(16));
     }
 
+    /** Ingredients thrown away twice or more in the last 60 days (cached for one screen build). */
+    java.util.Set<String> wastedCache;
+    long wastedAt;
+    java.util.Set<String> oftenWasted() {
+        long now = System.currentTimeMillis();
+        if (wastedCache == null || now - wastedAt > 2000) {
+            List<String> wi = new ArrayList<String>();
+            prefs.waste(now - 60L * 86400000L, wi);
+            wastedCache = new java.util.HashSet<String>(Kitchen.oftenWasted(wi, 2));
+            wastedAt = now;
+        }
+        return wastedCache;
+    }
+
     View lineRow(final Line l, boolean on) {
         final LinearLayout r = row();
         r.setGravity(Gravity.CENTER_VERTICAL);
@@ -352,6 +366,8 @@ abstract class ShopScreen extends PlanScreen {
         txt.addView(name);
         if (!on) {
             txt.addView(t(Shopping.packText(l), 12, P.sub, false));
+            if (oftenWasted().contains(l.ing.id))
+                txt.addView(t("🗑 " + tr("You often throw this away: buy a smaller pack or freeze some"), 11, P.warn, false));
             TextView u = t(tr("for") + " " + join(l.usedIn, ", "), 11, P.sub, false);
             u.setMaxLines(2);
             txt.addView(u);

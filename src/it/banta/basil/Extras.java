@@ -118,6 +118,12 @@ final class Extras {
         List<String> wi = new ArrayList<String>();
         List<double[]> wr = a.prefs.waste(now - 30L * 86400000L, wi);
         if (!wr.isEmpty()) fc.addView(a.t("🗑 " + trf("Thrown away in the last 30 days: %d items, about %s", wr.size(), Data.eur(Kitchen.wasteValue(wr, wi))), 12, P.warn, false), a.topMargin(4));
+        List<String> often = Kitchen.oftenWasted(wi, 2);
+        if (!often.isEmpty()) {
+            List<String> names = new ArrayList<String>();
+            for (String id : often) { Ing og = Data.ING.get(id); if (og != null && names.size() < 4) names.add(Data.name(og)); }
+            fc.addView(a.t(trf("Most often: %s", android.text.TextUtils.join(", ", names)), 12, P.sub, false), a.topMargin(2));
+        }
         FlowLayout fb = new FlowLayout(a, a.dp(8));
         fb.addView(a.smallButton("＋  " + tr("Add"), new View.OnClickListener() {
             public void onClick(View v) {

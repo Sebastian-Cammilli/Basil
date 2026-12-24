@@ -55,6 +55,16 @@ abstract class PlanScreen extends Ui {
 
     void buildPlan(LinearLayout col) {
         header(col, tr("This week"), summaryLine());
+        if (plan != null && !isEmpty(plan)) {
+            FlowLayout share = new FlowLayout(this, dp(8));
+            share.addView(smallButton("↗ " + tr("Share the week"), new View.OnClickListener() {
+                public void onClick(View v) {
+                    Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, Data.weekText(plan, S));
+                    try { startActivity(Intent.createChooser(i, tr("Share the week"))); } catch (Exception e) { toast(tr("No app can open this")); }
+                }
+            }));
+            col.addView(share, topMargin(2));
+        }
         if (plan == null || isEmpty(plan)) {
             LinearLayout c = card(col);
             c.addView(t(tr("No plan yet"), 17, P.text, true));
