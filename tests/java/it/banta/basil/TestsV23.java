@@ -16,6 +16,7 @@ final class TestsV23 {
         Tests.suite = "2.3 three-way sync merge"; merge();
         Tests.suite = "2.3 passphrase backups"; crypto();
         Tests.suite = "2.3 planning & nutrition"; v23();
+        Tests.suite = "2.4 receipts per shop, waste, week text"; v24();
     }
 
     static String rid(JSONArray plan, int slot) throws Exception {
@@ -144,5 +145,25 @@ final class TestsV23 {
         Settings plain = new Settings(); plain.diet = "omnivore"; plain.excl.clear(); plain.religion.clear();
         check(!Data.unverifiedBlocked(ir, plain), "no rules: still planned");
         check(Data.unverifiedBlocked(ir, dairy), "with an allergy: not auto-planned");
+    }
+
+    static void v24() throws Exception {
+        List<double[]> rc = new ArrayList<double[]>();
+        List<String> st = new ArrayList<String>();
+        double[][] rows = {{6, 40, 48}, {5, 50, 60}, {4, 30, 30}, {3, 20, 20}, {2, 10, 10}};
+        String[] shops = {"coop", "coop", "lidl", "lidl", "lidl"};
+        for (int i = 0; i < rows.length; i++) { rc.add(rows[i]); st.add(shops[i]); }
+        check(Math.abs(Kitchen.receiptFactor(rc, st, "coop") - 1.2) < 1e-9, "Coop uses its own receipts");
+        check(Math.abs(Kitchen.receiptFactor(rc, st, "lidl") - 1.0) < 1e-9, "Lidl uses its own receipts");
+        check(Math.abs(Kitchen.receiptFactor(rc, st, "conad") - Kitchen.receiptFactor(rc)) < 1e-9, "a shop without receipts uses all of them");
+        List<String> w = java.util.Arrays.asList("milk", "spinach", "milk", "bread", "spinach", "milk");
+        check(Kitchen.oftenWasted(w, 2).toString().equals("[milk, spinach]"), "often wasted, most first " + Kitchen.oftenWasted(w, 2));
+        check(Kitchen.oftenWasted(w, 4).isEmpty(), "threshold");
+        Settings s = new Settings();
+        Plan p = Planner.generate(s, null, new java.util.Random(3), 1000);
+        p.days.get(1).get(0).skip = true;
+        p.days.get(2).get(0).serv = 4;
+        String txt = Data.weekText(p, s);
+        check(txt.startsWith("🌿 Basil · Week plan") && txt.contains("\n" + Data.day(0) + "\n") && txt.contains("eating out") && txt.contains("· 4 👤"), "week text");
     }
 }
