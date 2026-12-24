@@ -947,4 +947,11 @@
     <string name="basil_s_database_v_d" formatted="false">Basil %s · database v%d</string>
     <string name="s_1_min">+1 min</string>
     <string name="focusing">Focusing…</string>
+    <string name="week_plan">Week plan</string>
+    <string name="eating_out">eating out</string>
+    <string name="from_the_freezer">from the freezer</string>
+    <string name="leftovers">leftovers</string>
+    <string name="you_often_throw_this_away_buy_a_smaller">You often throw this away: buy a smaller pack or freeze some</string>
+    <string name="most_often_s" formatted="false">Most often: %s</string>
+    <string name="share_the_week">Share the week</string>
 </resources>
