@@ -30,6 +30,8 @@ public class Parity {
                 JSONArray days = new JSONArray();
                 for (List<Slot> d : p.days) { JSONArray dd = new JSONArray(); for (Slot sl : d) dd.put(sl.meal + ":" + sl.rid + (sl.leftover ? ":L" : "") + (sl.batch ? ":B" : "")); days.put(dd); }
                 r.put("plan", days);
+                if (seed == 2) { p.days.get(0).get(0).serv = 5; s.shopFrom = 3; s.shopTo = 6; s.shopStart = start; } // 2.3: per-meal servings + partial week
+                r.put("text", Data.weekText(p, s));
                 List<Line> lines = Shopping.build(s, p);
                 JSONArray ls = new JSONArray();
                 for (Line l : lines) ls.put(l.ing.id + ":" + l.packs + ":" + Math.round(l.qty));
