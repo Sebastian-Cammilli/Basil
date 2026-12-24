@@ -1,4 +1,4 @@
-# Basil 2.3
+# Basil 2.4
 
 Offline-first Android meal planner: weekly plans, shopping list, kitchen (fridge/freezer), nutrition tracking,
 Health Connect, barcode scanning, cook mode. Package `it.banta.basil`, minSdk 26, **targetSdk 36**, Java compiled against API 36 (resources linked against 34).
@@ -52,6 +52,13 @@ Any failure stops the build. Signing passwords come from `BASIL_STORE_PASS`/`BAS
 `tests/java/it/banta/basil/Tests.java` (plain JVM, no JUnit): nutrition maths, balancing, scaling, unit merging, timers,
 importer (JSON-LD, microdata, plain HTML), v1.9 migration formats, kitchen rollover, Cook & Log, use-it-up ranking,
 lead-time detection, training/rest targets, gap flags, barcode decoding on synthetic frames, Open Food Facts parsing.
+
+## 2.4 notes
+- Receipts correct the estimate per shop once that shop has 2+ receipts (`Kitchen.receiptFactor(receipts, stores, store)`).
+- Food thrown away twice in 60 days is flagged on the shopping list; the Kitchen names what's thrown away most.
+- "Share the week" (Android Plan tab, iPhone Week menu) shares the same text on both (`Data.weekText` / `B.weekText`,
+  checked by the parity test with a per-meal servings override and a partial-week list).
+- iPhone: tap a receipt to delete it; "Undo" after noting thrown-away food.
 
 ## 2.3 notes
 - **Sync merge:** `SyncMerge` (Java) and `B.mergeTables` (core.js) do a three-way merge per table and record against the
