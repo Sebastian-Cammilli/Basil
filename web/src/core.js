@@ -349,9 +349,18 @@
     return [Math.round(tdee / 10) * 10, days, Math.round(span)];
   };
   /** Median paid ÷ estimated of the last 6 receipts (newest first), clamped 0.5–2; 1 without 2 receipts (Kitchen.receiptFactor). */
+  /** Kitchen.receiptRatio: own-priced part (known_est) taken out of both sides; 0 = unusable. */
+  B.receiptRatio = function (x) {
+    var est = +x.estimate || 0, paid = +x.actual || 0, known = +x.known_est || 0;
+    if (est <= 1 || paid <= 0) return 0;
+    var model = est - known;
+    if (known > 0 && model >= 1 && paid > known) return (paid - known) / model;
+    return paid / est;
+  };
+  B.calibratedTotal = function (known, model, f) { return known + model * f; };
   B.receiptFactor = function (rows) {
     var r = [];
-    rows.forEach(function (x) { if (r.length < 6 && x.estimate > 1 && x.actual > 0) r.push(x.actual / x.estimate); });
+    rows.forEach(function (x) { var q = B.receiptRatio(x); if (r.length < 6 && q > 0) r.push(q); });
     if (r.length < 2) return 1;
     r.sort(function (a, b) { return a - b; });
     var n = r.length, m = n % 2 ? r[(n - 1) / 2] : (r[n / 2 - 1] + r[n / 2]) / 2;
@@ -360,7 +369,7 @@
   /** Per shop when it has 2+ usable receipts, else all (Kitchen.receiptFactor(receipts, stores, store)). */
   B.storeReceiptFactor = function (rows, store) {
     var mine = rows.filter(function (x) { return store && x.store === store; });
-    var usable = mine.filter(function (x) { return x.estimate > 1 && x.actual > 0; }).length;
+    var usable = mine.filter(function (x) { return B.receiptRatio(x) > 0; }).length;
     return usable >= 2 ? B.receiptFactor(mine) : B.receiptFactor(rows);
   };
   /** Ingredients thrown away at least min times, most often first (Kitchen.oftenWasted). */
@@ -781,6 +790,16 @@
     var sp = l.packs * l.ing.pack - l.qty;
     if (l.ing.unit === 'pc') return sp >= 1 ? Math.floor(sp) : 0;
     return sp >= Math.max(5, l.ing.pack * 0.1) ? B.round(sp, l.ing.unit) : 0;
+  };
+  /** Shopping.basket: {known, model} for the lines bought at st (all lines when the list isn't split). */
+  B.basket = function (s, lines, main, st) {
+    var known = 0, model = 0, sp = B.split(s, main);
+    lines.forEach(function (l) {
+      var at = sp ? B.storeFor(s, l, main) : main;
+      if ((at && at.id) !== (st && st.id)) return;
+      if (st && s._own[st.id + ':' + l.ing.id] != null) known += B.cost(s, l, st); else model += B.cost(s, l, st);
+    });
+    return { known: known, model: model };
   };
   B.total = function (s, lines, st) { return lines.reduce(function (t, l) { return t + B.cost(s, l, st); }, 0); };
   B.STAPLE_CATS = ['Pasta, Rice & Grains', 'Tins & Jars', 'Oils, Spices & Condiments', 'Frozen'];
@@ -1284,7 +1303,7 @@
     waste: ['ing', 'time'], water: ['day'], own_prices: ['store', 'ing'], products: ['code'], meta: ['key'], ingredient_aliases: ['alias'], aisle_order: ['store'] };
   B.deviceMeta = function (k) { k = String(k || ''); return k.indexOf('sync') === 0 || ['auditAt', 'backupAt', 'nudgeAt', 'firstUse'].indexOf(k) >= 0; };
   function canonRow(row, k, skipPos) {
-    return Object.keys(row).filter(function (n) { return !(n === 'id' && k[0] !== 'id') && !(skipPos && n === 'pos'); }).sort().map(function (n) {
+    return Object.keys(row).filter(function (n) { return !(n === 'id' && k[0] !== 'id') && !(skipPos && n === 'pos') && !(n === 'known_est' && !+row[n]); }).sort().map(function (n) {
       var v = row[n]; return n + '=' + (typeof v === 'number' ? String(v) : v === null ? 'null' : String(v)) + ';';
     }).join('');
   }
@@ -1320,6 +1339,50 @@
       return { c: canonRow(row, ['key'], false), rows: [row] };
     } catch (e) { return null; }
   }
+  var APPEND = ['food_log', 'weights', 'receipts', 'waste'], DELETE = {};
+  function one(e) { return e && e.rows.length ? e.rows[0] : null; }
+  // water: SyncMerge.mergeGlasses
+  B.mergeGlasses = function (b, l, r, noBase) {
+    if (l === r) return l;
+    if (l == null || r == null) {
+      if (b != null && b === l) return r;
+      if (b != null && b === r) return l;
+      return undefined;                       // clash
+    }
+    if (noBase) return Math.max(l, r);
+    if (b != null && b === l) return r;
+    if (b != null && b === r) return l;
+    var base = b == null ? 0 : b;
+    return Math.max(0, base + (l - base) + (r - base));
+  };
+  function mergeWaterRow(b, l, r, noBase) {
+    if (!l || !r) return null;
+    var m = B.mergeGlasses(b ? +b.glasses : null, +l.glasses, +r.glasses, noBase);
+    if (m === undefined || m === null) return null;
+    var o = Object.assign({}, l); o.glasses = m; return o;
+  }
+  // kitchen: SyncMerge.mergeQty (undefined = clash)
+  B.mergeQty = function (b, l, r) {
+    if (l == null && r == null) return 0;
+    if (b == null) { if (l == null || r == null) return l == null ? r : l; return Math.max(l, r); }
+    if (l == null) return r > b ? undefined : 0;
+    if (r == null) return l > b ? undefined : 0;
+    var m = b + (l - b) + (r - b);
+    return m <= 0.0001 ? 0 : m;
+  };
+  function mergeFridgeRow(b, l, r, noBase) {
+    if (noBase) return null;
+    var q = B.mergeQty(b ? +b.qty : null, l ? +l.qty : null, r ? +r.qty : null);
+    if (q === undefined) return null;
+    if (q <= 0.0001) return DELETE;
+    var o = Object.assign({}, l || r); o.qty = Math.round(q * 1000) / 1000;
+    if (l && r) {
+      var el = +l.expires || 0, er = +r.expires || 0;
+      o.expires = el === 0 ? er : er === 0 ? el : Math.min(el, er);
+      o.added = Math.min(+l.added || 0, +r.added || 0);
+    }
+    return o;
+  }
   /** base/local/remote: backup "tables" objects. Disjoint edits merge; same record changed on both sides = clash (local kept). */
   B.mergeTables = function (base, local, remote) {
     var res = { tables: {}, clashes: [], changedLocal: false, changedRemote: false }, names = B.TABLES.slice();
@@ -1330,16 +1393,33 @@
       var b = mergeIndex(base && base[t], t, k), l = mergeIndex(local[t], t, k), r = mergeIndex(remote[t], t, k);
       var keys = l.order.slice();
       r.order.concat(b.order).forEach(function (x) { if (keys.indexOf(x) < 0) keys.push(x); });
-      var out = [];
+      var out = [], shifted = [], noBase = !base;
       keys.forEach(function (key) {
-        var bb = b.m[key], ll = l.m[key], rr = r.m[key], bs = bb ? bb.c : null, ls = ll ? ll.c : null, rs = rr ? rr.c : null, take;
+        var bb = b.m[key], ll = l.m[key], rr = r.m[key], bs = bb ? bb.c : null, ls = ll ? ll.c : null, rs = rr ? rr.c : null, take, merged = false;
         if (ls === rs) take = ll; else if (ls === bs) take = rr; else if (rs === bs) take = ll;
         else {
-          take = t === 'meta' && ll && rr ? mergeSettingsRow(bb, ll, rr, key) : null;
-          if (!take) { take = ll || rr; res.clashes.push(t + ':' + key); }
+          take = null;
+          if (t === 'meta' && ll && rr) take = mergeSettingsRow(bb, ll, rr, key);
+          else if (t === 'water' || t === 'fridge') {
+            var row = t === 'water' ? mergeWaterRow(one(bb), one(ll), one(rr), noBase) : mergeFridgeRow(one(bb), one(ll), one(rr), noBase);
+            if (row === DELETE) merged = true;
+            else if (row) { take = { c: canonRow(row, k, false), rows: [row] }; merged = true; }
+          } else if (APPEND.indexOf(t) >= 0 && !bb && ll && rr) {
+            // same-millisecond additions on both phones: the row whose text sorts first keeps the time (SyncMerge)
+            var localFirst = ls <= rs;
+            take = localFirst ? ll : rr;
+            (localFirst ? rr : ll).rows.forEach(function (x) { shifted.push(JSON.parse(JSON.stringify(x))); });
+            merged = true;
+          }
+          if (!take && !merged) { take = ll || rr; res.clashes.push(t + ':' + key); }
         }
         if (take) take.rows.forEach(function (x) { out.push(x); });
       });
+      if (shifted.length) {
+        var keyOf = function (x) { return k.map(function (f) { var v = x[f]; return typeof v === 'number' ? String(Math.trunc(v)) : String(v); }).join('|'); };
+        var used = {}; out.forEach(function (x) { used[keyOf(x)] = 1; });
+        shifted.forEach(function (x) { do { x.time = +x.time + 1; } while (used[keyOf(x)]); used[keyOf(x)] = 1; out.push(x); });
+      }
       var mi = mergeIndex(out, t, k);
       if (!sameIndex(mi, l)) res.changedLocal = true;
       if (!sameIndex(mi, r)) res.changedRemote = true;

@@ -448,6 +448,10 @@
     });
   }
   // same text as Android's "Share the week" (B.weekText, checked by the parity test)
+  /** 4 random hex digits for new ids, so two phones never pick the same one offline. */
+  function randHex() {
+    try { return ('000' + (crypto.getRandomValues(new Uint16Array(1))[0]).toString(16)).slice(-4); } catch (e) { return ('000' + Math.floor(Math.random() * 65536).toString(16)).slice(-4); }
+  }
   function weekText() { return B.weekText(plan, S); }
   function archive() {
     if (!plan) return;
@@ -941,7 +945,7 @@
       if (!d.items.length) { toast(t('Add at least one ingredient')); return; }
       if (!d.meals) d.meals = 'LD';
       var k = 2 / servings;
-      var id = r && r.custom && !fork ? r.id : 'u_' + B.norm(d.name).replace(/[^a-z0-9]+/g, '_').slice(0, 24) + '_' + Date.now().toString(36);
+      var id = r && r.custom && !fork ? r.id : 'u_' + B.norm(d.name).replace(/[^a-z0-9]+/g, '_').slice(0, 24) + '_' + Date.now().toString(36) + randHex();
       var o = { id: id, name: d.name.trim(), meals: d.meals, time: d.time, pack: d.pack, items: d.items.map(function (x) { return [x.id, B.round(x.qty * k, B.ING[x.id].unit) || x.qty * k]; }),
         steps: d.steps.map(function (s) { return s.trim(); }).filter(Boolean) };
       if (d.cuisine && d.cuisine !== 'My recipe') o.cuisine = d.cuisine;
@@ -1123,28 +1127,40 @@
         btn('📍 ' + t('Nearest & cheapest'), function () { nearestShops(buyLines); }, 'small'),
         btn((S.bulkStaples ? '✓ ' : '') + t('Bulk staples (4 weeks)'), function () { S.bulkStaples = !S.bulkStaples; saveSettings(); render(); }, 'small')));
     }
-    // receipts: what the shop really cost (Kitchen.receiptFactor on Android)
-    var est = B.total(S, buyLines, act || null), recs = T('receipts').slice().sort(function (a, b) { return b.time - a.time; }), rf = B.storeReceiptFactor(recs, act ? act.id : null);
+    // receipts: each belongs to one shop and is compared with that shop's part of the list; typed prices stay exact
+    var recs = T('receipts').slice().sort(function (a, b) { return b.time - a.time; }), shops = [];
+    if (act && B.split(S, act)) buyLines.forEach(function (l) { var st = B.storeFor(S, l, act); if (st && shops.indexOf(st) < 0) shops.push(st); });
+    else if (act) shops.push(act);
+    var likely = 0, calibrated = false;
+    shops.forEach(function (st) { var bk = B.basket(S, buyLines, act, st), rf = B.storeReceiptFactor(recs, st.id); if (rf !== 1) calibrated = true; likely += B.calibratedTotal(bk.known, bk.model, rf); });
     var rc = h('div', { style: 'margin-top:10px;border-top:1px solid var(--line);padding-top:8px' }, h('b', null, '🧾 ' + t('Receipts')));
-    if (rf !== 1) {
-      var pct = Math.round((rf - 1) * 100);
-      add(rc, sub(pct >= 0 ? f('Your receipts run %d%% above Basil\'s estimates.', pct) : f('Your receipts run %d%% below Basil\'s estimates.', -pct)), h('div', { style: 'font-weight:600;color:var(--accent)' }, f('This list will likely cost about %s.', B.eur(est * rf))));
+    if (calibrated) {
+      if (shops.length === 1) { var pct = Math.round((B.storeReceiptFactor(recs, shops[0].id) - 1) * 100); add(rc, sub(pct >= 0 ? f('Your receipts run %d%% above Basil\'s estimates.', pct) : f('Your receipts run %d%% below Basil\'s estimates.', -pct))); }
+      else add(rc, sub(t('Corrected shop by shop from your receipts.')));
+      add(rc, h('div', { style: 'font-weight:600;color:var(--accent)' }, f('This list will likely cost about %s.', B.eur(likely))));
     } else add(rc, sub(t('After shopping, note what you paid: Basil learns how close its estimates are.')));
-    // tap a receipt to delete it (a typo, or a shop that wasn't this list)
+    // 🗑 deletes at once, with Undo (puts it back with the same time, so sync sees no change)
     recs.slice(0, 3).forEach(function (x) {
       var st = B.store(x.store);
-      add(rc, h('div', { class: 'sub tap', onclick: function () {
-        confirmSheet(t('Delete this receipt?'), B.eur(x.actual), t('Delete'), function () { state.tables.receipts = T('receipts').filter(function (y) { return y.time !== x.time; }); save(); render(); });
-      } }, fmtDate(x.time) + ' · ' + (st ? st.name : x.store) + ' · ' + B.eur(x.actual) + '  (' + f('estimate %s', B.eur(x.estimate)) + ')'));
+      add(rc, h('div', { class: 'row' }, h('span', { class: 'grow sub' }, fmtDate(x.time) + ' · ' + (st ? st.name : x.store) + ' · ' + B.eur(x.actual) + '  (' + f('estimate %s', B.eur(x.estimate)) + ')'),
+        h('button', { class: 'icon-btn', 'aria-label': t('Delete this receipt?'), onclick: function () {
+          state.tables.receipts = T('receipts').filter(function (y) { return y.time !== x.time; }); save(); render();
+          toast(t('Receipt deleted'), function () { state.tables.receipts = T('receipts').filter(function (y) { return y.time !== x.time; }).concat([x]); save(); render(); });
+        } }, '🗑')));
     });
-    add(rc, btn('＋ ' + t('What did I pay?'), function () {
+    function askPaid(st) {
+      var bk = B.basket(S, buyLines, act, st), est = bk.known + bk.model;
       var i = h('input', { type: 'number', inputmode: 'decimal', step: '0.01', placeholder: '€' });
-      sheet(t('What did I pay?'), h('div', null, sub(f('Basil estimated %s at %s.', B.eur(est), act ? act.name : t('your shop'))), i), t('Save'), function () {
+      sheet(t('What did I pay?'), h('div', null, sub(f('Basil estimated %s at %s.', B.eur(est), st ? st.name : t('your shop'))), i), t('Save'), function () {
         var v = parseFloat(String(i.value).replace(',', '.'));
         if (!(v > 0 && v <= 5000)) { toast(t('Enter a number')); return false; }
         var tm = Date.now(); T('receipts').forEach(function (x) { if (x.time >= tm) tm = x.time + 1; });
-        T('receipts').push({ time: tm, store: act ? act.id : '', estimate: Math.round(est * 100) / 100, actual: v }); save(); toast(t('Receipt saved')); render();
+        T('receipts').push({ time: tm, store: st ? st.id : '', estimate: Math.round(est * 100) / 100, actual: v, known_est: Math.round(bk.known * 100) / 100 }); save(); toast(t('Receipt saved')); render();
       });
+    }
+    add(rc, btn('＋ ' + t('What did I pay?'), function () {
+      if (shops.length <= 1) { askPaid(shops[0] || act || null); return; }
+      choose(t('Which shop is this receipt from?'), shops.map(function (st) { var bk = B.basket(S, buyLines, act, st); return st.name + ' · ' + f('estimate %s', B.eur(bk.known + bk.model)); }), function (k) { askPaid(shops[k]); });
     }, 'small'));
     add(sc, rc);
     // totals first on a phone; on a wide screen they head the right-hand column
@@ -1805,7 +1821,7 @@
     document.body.appendChild(a); a.click(); a.remove();
   }
   function backupRoot() {
-    var root = { app: 'Basil', format: 3, schema: 3, device: 'iPhone', appVersion: BASIL_VERSION, created: Date.now(), prefs: JSON.parse(JSON.stringify(state.prefs || {})), tables: {} };
+    var root = { app: 'Basil', format: 3, schema: 4, device: 'iPhone', appVersion: BASIL_VERSION, created: Date.now(), prefs: JSON.parse(JSON.stringify(state.prefs || {})), tables: {} };
     root.prefs.lang = { t: 'str', v: S.lang };
     B.TABLES.forEach(function (n) { if (n !== 'cache') root.tables[n] = T(n); });
     return root;
