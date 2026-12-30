@@ -954,4 +954,8 @@
     <string name="you_often_throw_this_away_buy_a_smaller">You often throw this away: buy a smaller pack or freeze some</string>
     <string name="most_often_s" formatted="false">Most often: %s</string>
     <string name="share_the_week">Share the week</string>
+    <string name="receipt_deleted">Receipt deleted</string>
+    <string name="marked_as_thrown_away">Marked as thrown away</string>
+    <string name="which_shop_is_this_receipt_from">Which shop is this receipt from?</string>
+    <string name="corrected_shop_by_shop_from_your_receipt">Corrected shop by shop from your receipts.</string>
 </resources>
