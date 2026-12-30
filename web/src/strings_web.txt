@@ -250,3 +250,92 @@ Can't reach the Basil server. Check that the computer is on, the server window i
 Tip: tap Share → Add to Home Screen so Basil opens like an app and iOS keeps your data.|Consiglio: tocca Condividi → Aggiungi alla schermata Home, così Basil si apre come un'app e iOS conserva i tuoi dati.
 Couldn't encrypt here: open Basil over https or use the app.|Qui non si può cifrare: apri Basil tramite https o usa l'app.
 Threw it away|L'ho buttato
+%d kcal left today|%d kcal rimaste oggi
+%d kcal planned|%d kcal previste
+%d of %d g protein|%d di %d g di proteine
+%d of %d in the trolley|%d di %d nel carrello
+%d of %d ingredients at home|%d ingredienti su %d in casa
+%d things|%d cose
+Add something: coffee, cat food…|Aggiungi: caffè, cibo per gatti…
+All nutrients|Tutti i nutrienti
+All recipes…|Tutte le ricette…
+Already use Basil?|Usi già Basil?
+At home|In casa
+Balance each day's calories, protein, carbs, fat, fibre and veg.|Equilibra calorie, proteine, carboidrati, grassi, fibre e verdure di ogni giorno.
+Balanced suggestions|Proposte equilibrate
+Batch-cook work lunches|Pranzi al lavoro cucinati tutti insieme
+Budget mode|Modalità risparmio
+Clear filters|Togli i filtri
+Colour|Colore
+Cook %d portions: %d are for later|Cucina %d porzioni: %d sono per dopo
+Cook extra at dinner for the next day's lunch|Cucina di più a cena per il pranzo del giorno dopo
+Cook once, eat again later or freeze some.|Cucini una volta, mangi di nuovo più avanti o congeli.
+Cook with these|Cucina con questi
+Cooked and eaten|Cucinato e mangiato
+Cuisines, dislikes, how weeks are planned|Cucine, gusti, come si pianifica la settimana
+Diet & allergies|Dieta e allergie
+Erases everything on this iPhone.|Cancella tutto da questo iPhone.
+Favour cheaper recipes.|Preferisce ricette più economiche.
+Favour fruit and veg in season in Italy.|Preferisce frutta e verdura di stagione in Italia.
+Finished|Finito
+Foods Basil doesn't know yet|Alimenti che Basil non conosce ancora
+Height (cm)|Altezza (cm)
+Household & meals|Casa e pasti
+Ingredients you dislike: no recipe with them is planned.|Ingredienti che non ti piacciono: nessuna ricetta che li usa viene pianificata.
+Language & look|Lingua e aspetto
+Last backup: %s|Ultimo backup: %s
+Last saved elsewhere: %s|Ultima copia altrove: %s
+Locked meals stay.|I pasti bloccati restano.
+Move down|Sposta giù
+Move up|Sposta su
+My prices (%d)|I miei prezzi (%d)
+Next day|Giorno dopo
+No copy outside this iPhone yet|Ancora nessuna copia fuori da questo iPhone
+No microwave at work|Niente microonde al lavoro
+No other recipe fits your settings for this meal.|Nessun'altra ricetta va bene per questo pasto con le tue impostazioni.
+No shops yet|Ancora nessun negozio
+Not in your kitchen list: %s|Non nella tua dispensa: %s
+Not logged yet|Non ancora registrato
+Nothing in the kitchen yet|La dispensa è ancora vuota
+Nothing to buy for these days.|Niente da comprare per questi giorni.
+Now: %s|Ora: %s
+OK|OK
+Off the list: plans use what you have first|Tolto dalla lista: si usa prima quello che hai
+Oils, spices and sauces show Full / Half / Low.|Oli, spezie e salse mostrano Pieno / Metà / Poco.
+One dish covers 2–3 work days.|Un piatto copre 2–3 giorni di lavoro.
+Only dishes that are good cold.|Solo piatti buoni anche freddi.
+Only logs it: nothing leaves the kitchen.|Lo registra soltanto: non toglie nulla dalla dispensa.
+Open recipe|Apri la ricetta
+Own calorie target (0 = estimate)|Obiettivo calorie personale (0 = stima)
+Packed lunches per work day (0 = buy lunch)|Pranzi da portare per giorno di lavoro (0 = lo compri)
+Pick your shops to see prices and compare them.|Scegli i tuoi negozi per vedere e confrontare i prezzi.
+Plan from what's in the kitchen|Pianifica con quello che c'è in casa
+Previous day|Giorno prima
+Prices you typed replace Basil's estimates.|I prezzi che scrivi sostituiscono le stime di Basil.
+Recently cooked|Cucinati di recente
+Seasonal produce|Frutta e verdura di stagione
+Share the list|Condividi la lista
+Shops, aisles & staples|Negozi, reparti e scorte
+Shops, prices and receipts|Negozi, prezzi e scontrini
+Show recurring nutrient gaps|Mostra le carenze ricorrenti
+Sort by|Ordina per
+Step %d of %d|Passo %d di %d
+Surprise me|Sorprendimi
+Sync & backup|Sincronizzazione e backup
+Tap one to have it planned again.|Tocca una ricetta per pianificarla di nuovo.
+Taste & planning|Gusti e pianificazione
+The list is made from the meals in your plan.|La lista nasce dai pasti del tuo piano.
+The whole week|Tutta la settimana
+Theme|Tema
+Tins, grains and frozen food.|Scatolame, cereali e surgelati.
+Try fewer filters or another word.|Prova con meno filtri o un'altra parola.
+Use first|Da usare
+Use soon (%d)|Da usare presto (%d)
+Uses up: %s|Finisce: %s
+Waiting for your choice|Aspetta la tua scelta
+Weekday cooking time limit (min, 0 = none)|Tempo massimo per cucinare nei feriali (min, 0 = nessuno)
+Weight (kg)|Peso (kg)
+Worth a look|Da tenere d'occhio
+Your additions|Le tue aggiunte
+Your shops|I tuoi negozi
+with the portions for later|con le porzioni per dopo

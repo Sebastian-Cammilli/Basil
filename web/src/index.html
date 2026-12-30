@@ -17,14 +17,14 @@
 </head>
 <body>
 <div id="app">
-  <header id="top"><div id="title">Basil</div><div id="topAction"></div></header>
+  <header id="top"><div id="topBack"></div><h1 id="title">Basil</h1><div id="topAction"></div></header>
   <main id="main"><div class="loading">🌿</div></main>
-  <nav id="tabs"></nav>
+  <nav id="tabs" aria-label="Basil"></nav>
 </div>
 <div id="overlay"></div>
 <div id="sheetHost"></div>
 <div id="timers"></div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script src="gen.js"></script>
 <script src="data.js"></script>
 <script src="core.js"></script>

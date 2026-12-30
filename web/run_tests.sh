@@ -6,6 +6,7 @@ cd "$(dirname "$0")"
 TMP=${TMPDIR:-/tmp}
 python3 build_web.py
 logic() {
+  python3 tests/strings_test.py
   python3 -c "import build_web as b, json; s,p=b.importer_data(); open('$TMP/basil_syn.js','w').write('global.BASIL_SYN=%s;global.BASIL_PIECE=%s;'%(json.dumps(s),json.dumps(p)))"
   SYN=$TMP/basil_syn.js node tests/core_test.js
   mkdir -p "$TMP/basil_parity"
