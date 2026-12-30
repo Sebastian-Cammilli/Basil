@@ -128,13 +128,34 @@ final class Kitchen {
      */
     static double receiptFactor(List<double[]> receipts) {
         List<Double> r = new ArrayList<Double>();
-        for (double[] x : receipts) { if (r.size() >= 6) break; if (x[1] > 1 && x[2] > 0) r.add(x[2] / x[1]); }
+        for (double[] x : receipts) {
+            if (r.size() >= 6) break;
+            double q = receiptRatio(x);
+            if (q > 0) r.add(q);
+        }
         if (r.size() < 2) return 1;
         Collections.sort(r);
         int n = r.size();
         double m = n % 2 == 1 ? r.get(n / 2) : (r.get(n / 2 - 1) + r.get(n / 2)) / 2;
         return Math.max(0.5, Math.min(2, m));
     }
+
+    /**
+     * How far Basil's own price model was off on one receipt {time, estimate, actual, knownEst}. knownEst is the part
+     * of the estimate that came from prices you typed (own prices): those are exact, so they're taken out of both
+     * sides and only the modelled part is compared. Receipts from 2.4 and earlier have no knownEst (0) and compare
+     * whole. Returns 0 for a receipt that can't be used.
+     */
+    static double receiptRatio(double[] x) {
+        double est = x[1], paid = x[2], known = x.length > 3 ? x[3] : 0;
+        if (est <= 1 || paid <= 0) return 0;
+        double model = est - known;
+        if (known > 0 && model >= 1 && paid > known) return (paid - known) / model;
+        return paid / est;
+    }
+
+    /** A shop's likely total: own prices as typed, the modelled part corrected by that shop's receipt factor. */
+    static double calibratedTotal(double known, double model, double factor) { return known + model * factor; }
 
     /**
      * The receipt factor for one shop: its own receipts when it has 2 or more, otherwise all receipts.
@@ -145,7 +166,7 @@ final class Kitchen {
             List<double[]> mine = new ArrayList<double[]>();
             for (int i = 0; i < receipts.size() && i < stores.size(); i++) if (store.equals(stores.get(i))) mine.add(receipts.get(i));
             int usable = 0;
-            for (double[] x : mine) if (x[1] > 1 && x[2] > 0) usable++;
+            for (double[] x : mine) if (receiptRatio(x) > 0) usable++;
             if (usable >= 2) return receiptFactor(mine);
         }
         return receiptFactor(receipts);

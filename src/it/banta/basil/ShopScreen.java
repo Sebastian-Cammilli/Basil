@@ -80,50 +80,92 @@ abstract class ShopScreen extends PlanScreen {
     }
 
     /** What the shop really cost: logged receipts show how far Basil's estimates run, and correct the next one. */
+    /**
+     * What the shop really cost. Each receipt belongs to one shop and is compared with that shop's own part of the
+     * list (with a split list, only the lines bought there), and prices you typed yourself are kept out of the
+     * correction, since they're already exact.
+     */
     void receiptCard(LinearLayout right, final List<Line> lines, final Store act) {
         final List<String> rs = new ArrayList<String>();
         final List<double[]> rec = prefs.receipts(rs);
-        final double est = Shopping.total(S, lines, act);
-        double f = Kitchen.receiptFactor(rec, rs, act == null ? null : act.id);
+        // the shops this list is bought at: the split's shops, or just the main one
+        final List<Store> shops = new ArrayList<Store>();
+        if (Shopping.split(S, act)) { for (Store st : Shopping.splitTotals(S, lines, act).keySet()) if (st != null) shops.add(st); }
+        else if (act != null) shops.add(act);
+        double likely = 0, plain = 0;
+        boolean calibrated = false;
+        for (Store st : shops) {
+            double[] b = Shopping.basket(S, lines, act, st);
+            double f = Kitchen.receiptFactor(rec, rs, st.id);
+            if (f != 1) calibrated = true;
+            likely += Kitchen.calibratedTotal(b[0], b[1], f);
+            plain += b[0] + b[1];
+        }
         LinearLayout c = card(right);
         c.addView(t("🧾 " + tr("Receipts"), 15, P.text, true));
-        if (f != 1) {
-            int pct = (int) Math.round((f - 1) * 100);
-            c.addView(t(pct >= 0 ? trf("Your receipts run %d%% above Basil's estimates.", pct) : trf("Your receipts run %d%% below Basil's estimates.", -pct), 13, P.sub, false), topMargin(2));
-            c.addView(t(trf("This list will likely cost about %s.", Data.eur(est * f)), 14, P.primary, true), topMargin(2));
+        if (calibrated) {
+            if (shops.size() == 1) {
+                double f = Kitchen.receiptFactor(rec, rs, shops.get(0).id);
+                int pct = (int) Math.round((f - 1) * 100);
+                c.addView(t(pct >= 0 ? trf("Your receipts run %d%% above Basil's estimates.", pct) : trf("Your receipts run %d%% below Basil's estimates.", -pct), 13, P.sub, false), topMargin(2));
+            } else c.addView(t(tr("Corrected shop by shop from your receipts."), 13, P.sub, false), topMargin(2));
+            c.addView(t(trf("This list will likely cost about %s.", Data.eur(likely)), 14, P.primary, true), topMargin(2));
         } else c.addView(t(tr("After shopping, note what you paid: Basil learns how close its estimates are."), 12, P.sub, false), topMargin(2));
         SimpleDateFormat df = new SimpleDateFormat("d MMM", Data.it ? Locale.ITALIAN : Locale.UK);
         for (int i = 0; i < Math.min(3, rec.size()); i++) {
             final double[] x = rec.get(i);
-            Store st = Data.store(rs.get(i));
-            TextView l = t(df.format(new Date((long) x[0])) + " · " + (st == null ? rs.get(i) : st.name) + " · " + Data.eur(x[2]) + "  (" + trf("estimate %s", Data.eur(x[1])) + ")", 12, P.sub, false);
-            l.setOnLongClickListener(new View.OnLongClickListener() {
-                public boolean onLongClick(View v) {
-                    confirm(tr("Delete this receipt?"), "", tr("Delete"), new Runnable() { public void run() { prefs.deleteReceipt((long) x[0]); show(true); } });
-                    return true;
+            final String sid = rs.get(i);
+            Store st = Data.store(sid);
+            LinearLayout r = row();
+            r.setGravity(Gravity.CENTER_VERTICAL);
+            r.addView(t(df.format(new Date((long) x[0])) + " · " + (st == null ? sid : st.name) + " · " + Data.eur(x[2]) + "  (" + trf("estimate %s", Data.eur(x[1])) + ")", 12, P.sub, false), weight());
+            TextView del = t("🗑", 14, P.sub, false);
+            del.setPadding(dp(10), dp(6), dp(6), dp(6));
+            del.setContentDescription(tr("Delete this receipt?"));
+            del.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    prefs.deleteReceipt((long) x[0]);
+                    show(true);
+                    // undo puts it back with the same time, so sync sees no change at all
+                    showUndoAction(tr("Receipt deleted"), new Runnable() { public void run() { prefs.restoreReceipt(x, sid); } });
                 }
             });
-            c.addView(l, topMargin(2));
+            r.addView(del);
+            c.addView(r, topMargin(2));
         }
         c.addView(smallButton("＋ " + tr("What did I pay?"), new View.OnClickListener() {
             public void onClick(View v) {
-                final EditText e = field("", "€", InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
-                FrameLayout box = new FrameLayout(ShopScreen.this);
-                box.setPadding(dp(20), dp(8), dp(20), 0);
-                box.addView(e);
-                dialog().setTitle(tr("What did I pay?")).setMessage(trf("Basil estimated %s at %s.", Data.eur(est), act == null ? tr("your shop") : act.name)).setView(box)
-                        .setPositiveButton(tr("Save"), new DialogInterface.OnClickListener() {
-                            public void onClick(DialogInterface d, int w) {
-                                double paid;
-                                try { paid = Double.parseDouble(e.getText().toString().replace(',', '.').replace("€", "").trim()); } catch (Exception ex2) { toast(tr("Enter a number")); return; }
-                                if (paid <= 0 || paid > 5000) { toast(tr("Enter a number")); return; }
-                                prefs.addReceipt(act == null ? "" : act.id, est, paid);
-                                toast(tr("Receipt saved"));
-                                show(true);
-                            }
-                        }).setNegativeButton(tr("Cancel"), null).show();
+                if (shops.size() <= 1) { askPaid(lines, act, shops.isEmpty() ? null : shops.get(0)); return; }
+                // a split list: one receipt per shop, so ask which shop this receipt is from
+                String[] names = new String[shops.size()];
+                for (int i = 0; i < shops.size(); i++) {
+                    double[] b = Shopping.basket(S, lines, act, shops.get(i));
+                    names[i] = shops.get(i).name + " · " + trf("estimate %s", Data.eur(b[0] + b[1]));
+                }
+                dialog().setTitle(tr("Which shop is this receipt from?")).setItems(names, new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) { askPaid(lines, act, shops.get(w)); }
+                }).setNegativeButton(tr("Cancel"), null).show();
             }
         }), wrapTop(8));
+    }
+
+    void askPaid(final List<Line> lines, Store act, final Store st) {
+        final double[] b = Shopping.basket(S, lines, act, st);
+        final EditText e = field("", "€", InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        FrameLayout box = new FrameLayout(ShopScreen.this);
+        box.setPadding(dp(20), dp(8), dp(20), 0);
+        box.addView(e);
+        dialog().setTitle(tr("What did I pay?")).setMessage(trf("Basil estimated %s at %s.", Data.eur(b[0] + b[1]), st == null ? tr("your shop") : st.name)).setView(box)
+                .setPositiveButton(tr("Save"), new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) {
+                        double paid;
+                        try { paid = Double.parseDouble(e.getText().toString().replace(',', '.').replace("€", "").trim()); } catch (Exception ex2) { toast(tr("Enter a number")); return; }
+                        if (paid <= 0 || paid > 5000) { toast(tr("Enter a number")); return; }
+                        prefs.addReceipt(st == null ? "" : st.id, Math.round((b[0] + b[1]) * 100) / 100.0, paid, Math.round(b[0] * 100) / 100.0);
+                        toast(tr("Receipt saved"));
+                        show(true);
+                    }
+                }).setNegativeButton(tr("Cancel"), null).show();
     }
 
     void buildShop(LinearLayout col) {

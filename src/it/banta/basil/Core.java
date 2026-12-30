@@ -1006,6 +1006,22 @@ final class Shopping {
         return false;
     }
 
+    /**
+     * One shop's basket: {known, model} = the cost of the lines bought there from your own typed prices, and from
+     * Basil's price model. With a split list only that shop's lines count; otherwise every line is bought at main.
+     */
+    static double[] basket(Settings s, List<Line> lines, Store main, Store st) {
+        double known = 0, model = 0;
+        boolean split = split(s, main);
+        for (Line l : lines) {
+            Store at = split ? storeFor(s, l, main) : main;
+            if (at != st && (at == null || st == null || !at.id.equals(st.id))) continue;
+            if (st != null && s.ownPrices.containsKey(st.id + ":" + l.ing.id)) known += cost(s, l, st);
+            else model += cost(s, l, st);
+        }
+        return new double[]{known, model};
+    }
+
     /** Total with the split, and per shop (in the order shops first appear). */
     static LinkedHashMap<Store, Double> splitTotals(Settings s, List<Line> lines, Store main) {
         LinkedHashMap<Store, Double> m = new LinkedHashMap<Store, Double>();

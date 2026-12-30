@@ -16,7 +16,7 @@ import java.util.*;
  * Settings live in the meta table (schema 2). Schema changes bump VERSION and add a step to onUpgrade.
  */
 final class Db extends SQLiteOpenHelper {
-    static final int VERSION = 3;
+    static final int VERSION = 4;
     static final String NAME = "basil.db";
 
     /** Every user table, in the order backups are written and restored. */
@@ -64,6 +64,19 @@ final class Db extends SQLiteOpenHelper {
         for (String s : ddl) db.execSQL(s);
         createV2(db);
         createV3(db);
+        createV4(db);
+    }
+
+    /**
+     * Schema 4 (Basil 2.5): receipts remember how much of the estimate came from your own typed prices, so only
+     * Basil's modelled part is calibrated. Adding a column with a default is atomic in SQLite and runs inside
+     * onUpgrade's transaction; old rows read 0, which means "compare the whole receipt", exactly as before.
+     */
+    static void createV4(SQLiteDatabase db) {
+        Cursor c = db.rawQuery("PRAGMA table_info(receipts)", null);
+        boolean has = false;
+        try { while (c.moveToNext()) if ("known_est".equals(c.getString(1))) has = true; } finally { c.close(); }
+        if (!has) db.execSQL("ALTER TABLE receipts ADD COLUMN known_est REAL NOT NULL DEFAULT 0");
     }
 
     /** Schema 3 (Basil 2.3): receipts (real spend per shop) and waste (thrown-away food), plus indexes for lookups. */
@@ -88,6 +101,7 @@ final class Db extends SQLiteOpenHelper {
     public void onUpgrade(SQLiteDatabase db, int from, int to) {
         if (from < 2) createV2(db);
         if (from < 3) createV3(db);
+        if (from < 4) createV4(db);
         // later steps: if (from < 3) { ... }
     }
 
@@ -495,14 +509,74 @@ final class Db extends SQLiteOpenHelper {
     /** {time, estimate, actual} newest first, plus the store in a parallel list. */
     List<double[]> receipts(List<String> stores) {
         List<double[]> l = new ArrayList<double[]>();
-        Cursor c = w().rawQuery("SELECT time, estimate, actual, store FROM receipts ORDER BY time DESC LIMIT 50", null);
-        try { while (c.moveToNext()) { l.add(new double[]{c.getLong(0), c.getDouble(1), c.getDouble(2)}); if (stores != null) stores.add(c.getString(3)); } } finally { c.close(); }
+        Cursor c = w().rawQuery("SELECT time, estimate, actual, store, known_est FROM receipts ORDER BY time DESC LIMIT 50", null);
+        try { while (c.moveToNext()) { l.add(new double[]{c.getLong(0), c.getDouble(1), c.getDouble(2), c.getDouble(4)}); if (stores != null) stores.add(c.getString(3)); } } finally { c.close(); }
         return l;
     }
 
-    void addReceipt(long time, String store, double estimate, double actual) {
+    /** Stores a receipt; time moves on to the next free millisecond so it never replaces another one. Returns the time used. */
+    long addReceipt(long time, String store, double estimate, double actual, double known) {
+        SQLiteDatabase db = w();
+        for (int i = 0; i < 1000; i++) {
+            Cursor c = db.rawQuery("SELECT 1 FROM receipts WHERE time=?", new String[]{String.valueOf(time)});
+            boolean taken = c.moveToFirst();
+            c.close();
+            if (!taken) break;
+            time++;
+        }
         ContentValues v = new ContentValues();
-        v.put("time", time); v.put("store", store == null ? "" : store); v.put("estimate", estimate); v.put("actual", actual);
+        v.put("time", time); v.put("store", store == null ? "" : store); v.put("estimate", estimate); v.put("actual", actual); v.put("known_est", known);
+        db.insertWithOnConflict("receipts", null, v, SQLiteDatabase.CONFLICT_ABORT);
+        return time;
+    }
+
+    /**
+     * Notes thrown-away food and takes it out of the kitchen in one transaction, so a crash or a sync in between can't
+     * leave a waste row without the stock change (or the reverse). after = the item as it should be now, or null to
+     * remove it. Returns the waste row's time (moved on past any row with the same time).
+     */
+    long wasteAndFridge(long time, String ing, double qty, String reason, FridgeItem after) {
+        SQLiteDatabase db = w();
+        db.beginTransaction();
+        try {
+            for (int i = 0; i < 1000; i++) {
+                Cursor c = db.rawQuery("SELECT 1 FROM waste WHERE time=? AND ing=?", new String[]{String.valueOf(time), ing});
+                boolean taken = c.moveToFirst();
+                c.close();
+                if (!taken) break;
+                time++;
+            }
+            ContentValues v = new ContentValues();
+            v.put("time", time); v.put("ing", ing); v.put("qty", qty); v.put("reason", reason == null ? "" : reason);
+            db.insert("waste", null, v);
+            if (after == null) db.delete("fridge", "id=?", new String[]{ing});
+            else putFridgeRow(db, after);
+            db.setTransactionSuccessful();
+        } finally { db.endTransaction(); }
+        return time;
+    }
+
+    /** Undoes wasteAndFridge for that one item only: removes the waste row and puts the item back as it was. */
+    void undoWaste(long time, String ing, FridgeItem before) {
+        SQLiteDatabase db = w();
+        db.beginTransaction();
+        try {
+            db.delete("waste", "time=? AND ing=?", new String[]{String.valueOf(time), ing});
+            putFridgeRow(db, before);
+            db.setTransactionSuccessful();
+        } finally { db.endTransaction(); }
+    }
+
+    static void putFridgeRow(SQLiteDatabase db, FridgeItem f) {
+        ContentValues v = new ContentValues();
+        v.put("id", f.id); v.put("qty", f.qty); v.put("added", f.added); v.put("expires", f.expires);
+        db.insertWithOnConflict("fridge", null, v, SQLiteDatabase.CONFLICT_REPLACE);
+    }
+
+    /** Puts a deleted receipt back exactly as it was (same time key, so sync sees no change). */
+    void restoreReceipt(double[] x, String store) {
+        ContentValues v = new ContentValues();
+        v.put("time", (long) x[0]); v.put("store", store == null ? "" : store); v.put("estimate", x[1]); v.put("actual", x[2]); v.put("known_est", x.length > 3 ? x[3] : 0);
         w().insertWithOnConflict("receipts", null, v, SQLiteDatabase.CONFLICT_REPLACE);
     }
 

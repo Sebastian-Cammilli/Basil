@@ -447,6 +447,10 @@ abstract class Ui extends Activity {
     abstract void save();
     abstract void show(boolean keepScroll);
     abstract void showUndo(String msg);
+    /** An undo bar that runs its own action (for changes outside the plan snapshot: receipts, thrown-away food). */
+    abstract void showUndoAction(String msg, Runnable undo);
+    /** Drops a pending undo action so a late tap can't overwrite newer edits. */
+    abstract void dropUndoAction();
     abstract void snap();
 
     /* implemented further down the screen chain */

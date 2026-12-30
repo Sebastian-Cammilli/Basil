@@ -53,10 +53,17 @@ final class Extras {
                     public void onClick(DialogInterface d, int w) {
                         if (w == 2) return;
                         double q = w == 0 ? f.qty : Kitchen.round(f.qty / 2, g.unit);
-                        a.prefs.addWaste(g.id, q, Kitchen.daysLeft(f, System.currentTimeMillis()) < 0 ? "expired" : "");
-                        if (w == 0 || f.qty - q <= 0) fridge.remove(f.id); else f.qty -= q;
-                        a.prefs.saveFridge(fridge); a.prefs.applyKitchen(a.S); a.show(true);
-                        a.toast(tr("Noted"));
+                        final FridgeItem before = new FridgeItem(f.id, f.qty, f.added);
+                        before.expires = f.expires;
+                        FridgeItem after = null;
+                        if (w != 0 && f.qty - q > 0) { after = new FridgeItem(f.id, f.qty - q, f.added); after.expires = f.expires; }
+                        // waste row + kitchen change in one transaction (Db.wasteAndFridge)
+                        final long t = a.prefs.wasteAndFridge(g.id, q, Kitchen.daysLeft(f, System.currentTimeMillis()) < 0 ? "expired" : "", after);
+                        a.prefs.applyKitchen(a.S);
+                        a.show(true);
+                        a.showUndoAction(tr("Marked as thrown away"), new Runnable() {
+                            public void run() { a.prefs.undoWaste(t, before.id, before); a.prefs.applyKitchen(a.S); }
+                        });
                     }
                 }).show();
     }
@@ -95,7 +102,7 @@ final class Extras {
             if (coarse) r.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
                     int l = Kitchen.stepDown(fridge, f, g);
-                    a.prefs.saveFridge(fridge); a.prefs.applyKitchen(a.S); a.show(true);
+                    a.dropUndoAction(); a.prefs.saveFridge(fridge); a.prefs.applyKitchen(a.S); a.show(true);
                     a.toast(Data.name(g) + ": " + levelName(l));
                 }
             });
@@ -104,7 +111,7 @@ final class Extras {
                     askQty(Data.name(g), g, f.qty, true, new Qty() {
                         public void set(double nq) {
                             if (nq <= 0) fridge.remove(f.id); else f.qty = nq;
-                            a.prefs.saveFridge(fridge); a.prefs.applyKitchen(a.S); a.show(true);
+                            a.dropUndoAction(); a.prefs.saveFridge(fridge); a.prefs.applyKitchen(a.S); a.show(true);
                         }
                     });
                 }
@@ -135,7 +142,7 @@ final class Extras {
                                 FridgeItem ex = fridge.get(g.id);
                                 if (ex != null) { ex.qty += nq; ex.added = Math.min(ex.added, System.currentTimeMillis()); }
                                 else fridge.put(g.id, new FridgeItem(g.id, nq, System.currentTimeMillis()));
-                                a.prefs.saveFridge(fridge); a.prefs.applyKitchen(a.S); a.show(true);
+                                a.dropUndoAction(); a.prefs.saveFridge(fridge); a.prefs.applyKitchen(a.S); a.show(true);
                             }
                         });
                     }
@@ -151,7 +158,7 @@ final class Extras {
         if (!fridge.isEmpty()) fb.addView(a.smallButton(tr("Clear all"), new View.OnClickListener() {
             public void onClick(View v) {
                 a.confirm(tr("Clear the fridge list?"), tr("Basil will stop counting these items as at home."), tr("Clear"), new Runnable() {
-                    public void run() { a.prefs.saveFridge(new HashMap<String, FridgeItem>()); a.prefs.applyKitchen(a.S); a.show(true); }
+                    public void run() { a.dropUndoAction(); a.prefs.saveFridge(new HashMap<String, FridgeItem>()); a.prefs.applyKitchen(a.S); a.show(true); }
                 });
             }
         }));
@@ -348,7 +355,7 @@ final class Extras {
                 done[0] = true;
                 int changed = 0;
                 for (Map.Entry<String, Integer> e : choice.entrySet()) if (e.getValue() != Kitchen.KEEP) { Kitchen.audit(fridge, e.getKey(), e.getValue()); changed++; }
-                a.prefs.saveFridge(fridge);
+                a.dropUndoAction(); a.prefs.saveFridge(fridge);
                 a.prefs.putMetaLong("auditAt", System.currentTimeMillis());
                 a.prefs.applyKitchen(a.S);
                 a.toast(changed == 0 ? tr("Kitchen checked") : trf("%d items updated", changed));
@@ -437,7 +444,7 @@ final class Extras {
                             Map<String, FridgeItem> f = a.prefs.fridge();
                             FridgeItem ex = f.get(l.ing.id);
                             if (ex != null) ex.qty += q; else f.put(l.ing.id, new FridgeItem(l.ing.id, q, System.currentTimeMillis()));
-                            a.prefs.saveFridge(f); a.prefs.applyKitchen(a.S); a.show(true);
+                            a.dropUndoAction(); a.prefs.saveFridge(f); a.prefs.applyKitchen(a.S); a.show(true);
                         }
                     });
                 } else if (st != null) askPrice(l, st);
@@ -841,7 +848,7 @@ final class Extras {
                 FridgeItem ex = f.get(g.id);
                 if (ex != null) { ex.qty += q; ex.added = System.currentTimeMillis(); }
                 else f.put(g.id, new FridgeItem(g.id, q, System.currentTimeMillis()));
-                a.prefs.saveFridge(f); a.prefs.applyKitchen(a.S); a.show(true);
+                a.dropUndoAction(); a.prefs.saveFridge(f); a.prefs.applyKitchen(a.S); a.show(true);
                 a.toast(trf("Added to the Kitchen: %s", Data.name(g)));
             }
         });

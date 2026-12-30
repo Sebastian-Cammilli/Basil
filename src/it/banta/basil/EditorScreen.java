@@ -356,7 +356,7 @@ abstract class EditorScreen extends SettingsScreen {
         if (d.meals.isEmpty()) { toast(tr("Pick at least one meal")); return; }
         if (d.items.isEmpty()) { toast(tr("Add at least one ingredient")); return; }
         Recipe r = new Recipe();
-        r.id = d.id != null ? d.id : "c_" + System.currentTimeMillis();
+        r.id = d.id != null ? d.id : "c_" + System.currentTimeMillis() + String.format(java.util.Locale.ROOT, "%04x", new java.security.SecureRandom().nextInt(0x10000)); // random tail: two phones never pick the same id offline
         r.name = d.name.trim();
         r.meals = d.meals;
         r.time = d.time;

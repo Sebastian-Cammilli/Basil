@@ -103,7 +103,7 @@ final class Migration {
     static final String[] LEGACY_KEYS = {"plan", "pastPlans", "checked", "extras", "notes", "custom", "fridge", "freezer", "history",
             "foodlog", "water", "weights", "ownPrices", "aisleOrder", "shopsJson", "shopsTime", "shopsLat", "shopsLon", "hc_days"};
 
-    static final int FORMAT = 3, SCHEMA = 3;
+    static final int FORMAT = 3, SCHEMA = 4;
 
     /** A typed value from a backup's prefs/data ({"t": "str"|"set"|"bool"|"int"|"long"|"float", "v": …}). */
     static Object unwrap(JSONObject w) throws Exception {

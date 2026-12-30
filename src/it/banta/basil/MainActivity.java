@@ -479,6 +479,7 @@ public class MainActivity extends CookScreen {
                 public void onClick(View v) {
                     if (!S.onboarded && idx != 5) { toast(tr("Finish setup first, then tap “Build my week”")); return; }
                     detail = null;
+                    dropUndoAction(); // a late Undo must not overwrite edits made elsewhere
                     tab = idx;
                     show(false);
                 }
@@ -620,6 +621,32 @@ public class MainActivity extends CookScreen {
         handler.removeCallbacksAndMessages(null);
         handler.postDelayed(new Runnable() { public void run() { if (undoBar == bar) hideUndo(); } }, 6000);
     }
+
+    Runnable undoAction;
+
+    void showUndoAction(String msg, final Runnable undo) {
+        if (undoBar != null) content.removeView(undoBar);
+        undoSnap = null;
+        undoAction = undo;
+        final TextView bar = t(msg + "     " + tr("UNDO"), 14, P.dark ? 0xFF111311 : 0xFFFFFFFF, true);
+        bar.setBackground(round(P.dark ? 0xFFE6E8E3 : 0xFF2B2F2A, 12, 0));
+        bar.setPadding(dp(16), dp(14), dp(16), dp(14));
+        bar.setElevation(dp(6));
+        bar.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Runnable r = undoAction;
+                undoAction = null;
+                hideUndo();
+                if (r != null) { r.run(); show(true); }
+            }
+        });
+        undoBar = bar;
+        content.addView(bar, undoParams());
+        handler.removeCallbacksAndMessages(null);
+        handler.postDelayed(new Runnable() { public void run() { if (undoBar == bar) { undoAction = null; hideUndo(); } } }, 6000);
+    }
+
+    void dropUndoAction() { if (undoAction != null) { undoAction = null; hideUndo(); } }
 
     void hideUndo() {
         if (undoBar != null) content.removeView(undoBar);

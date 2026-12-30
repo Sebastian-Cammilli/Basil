@@ -360,7 +360,10 @@ final class Prefs {
     /** Weight entries as {time, kg}, oldest first. */
     List<double[]> weights() { return db.weights(); }
     List<double[]> receipts(List<String> stores) { return db.receipts(stores); }
-    void addReceipt(String store, double estimate, double actual) { db.addReceipt(System.currentTimeMillis(), store, estimate, actual); }
+    long addReceipt(String store, double estimate, double actual, double known) { return db.addReceipt(System.currentTimeMillis(), store, estimate, actual, known); }
+    void restoreReceipt(double[] x, String store) { db.restoreReceipt(x, store); }
+    long wasteAndFridge(String ing, double qty, String reason, FridgeItem after) { return db.wasteAndFridge(System.currentTimeMillis(), ing, qty, reason, after); }
+    void undoWaste(long time, String ing, FridgeItem before) { db.undoWaste(time, ing, before); }
     void deleteReceipt(long time) { db.deleteReceipt(time); }
     List<double[]> waste(long since, List<String> ings) { return db.waste(since, ings); }
     void addWaste(String ing, double qty, String reason) { db.addWaste(System.currentTimeMillis(), ing, qty, reason); }

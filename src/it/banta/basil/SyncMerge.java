@@ -57,14 +57,21 @@ final class SyncMerge {
     /** Row text without device-local auto-increment ids, with keys sorted, numbers normalised. */
     static String canon(JSONObject row, String[] k, boolean skipPos) throws Exception {
         List<String> ks = new ArrayList<String>();
-        for (Iterator<String> it = row.keys(); it.hasNext();) { String n = it.next(); if (!(n.equals("id") && !k[0].equals("id")) && !(skipPos && n.equals("pos"))) ks.add(n); }
+        for (Iterator<String> it = row.keys(); it.hasNext();) { String n = it.next(); if (!(n.equals("id") && !k[0].equals("id")) && !(skipPos && n.equals("pos"))
+                && !(n.equals("known_est") && row.optDouble(n, 0) == 0)) ks.add(n); } // 2.4 receipts have no known_est: same as 0
         Collections.sort(ks);
         StringBuilder sb = new StringBuilder();
         for (String n : ks) {
             Object v = row.get(n);
-            sb.append(n).append('=').append(v instanceof Number ? String.valueOf(((Number) v).doubleValue()) : v == JSONObject.NULL ? "null" : String.valueOf(v)).append(';');
+            sb.append(n).append('=').append(v instanceof Number ? num(((Number) v).doubleValue()) : v == JSONObject.NULL ? "null" : String.valueOf(v)).append(';');
         }
         return sb.toString();
+    }
+
+    /** Numbers written the way JavaScript writes them (1 not 1.0), so both phones order rows the same way. */
+    static String num(double d) {
+        if (d == Math.rint(d) && Math.abs(d) < 1e15) return String.valueOf((long) d);
+        return String.valueOf(d);
     }
 
     static String keyOf(JSONObject row, String[] k) {
@@ -112,6 +119,8 @@ final class SyncMerge {
             keys.addAll(r.keySet());
             keys.addAll(b.keySet());
             JSONArray out = new JSONArray();
+            List<JSONObject> shifted = new ArrayList<JSONObject>(); // same-millisecond additions moved to a free time
+            boolean noBase = base == null;
             for (String key : keys) {
                 Object[] bb = b.get(key), ll = l.get(key), rr = r.get(key);
                 String bs = bb == null ? null : (String) bb[0], ls = ll == null ? null : (String) ll[0], rs = rr == null ? null : (String) rr[0];
@@ -121,12 +130,36 @@ final class SyncMerge {
                 else if (eq(rs, bs)) take = ll;          // only this phone changed (or deleted) it
                 else {
                     take = null;
+                    boolean merged = false;
                     if (t.equals("meta") && ll != null && rr != null) take = mergeSettingsRow(bb, ll, rr, res, key);
-                    if (take == null) { take = ll != null ? ll : rr; res.clashes.add(t + ":" + key); }
+                    else if (t.equals("water") || t.equals("fridge")) {
+                        JSONObject row = t.equals("water") ? mergeWaterRow(one(bb), one(ll), one(rr), noBase) : mergeFridgeRow(one(bb), one(ll), one(rr), noBase);
+                        if (row == DELETE) merged = true;               // both used it up: gone
+                        else if (row != null) { take = wrap(row, k, t); merged = true; }
+                    } else if (APPEND.contains(t) && bb == null && ll != null && rr != null) {
+                        // both phones added a different row in the same millisecond: keep both. The row whose text
+                        // sorts first keeps the time, so both phones end up with the same result whichever syncs first.
+                        boolean localFirst = ls.compareTo(rs) <= 0;
+                        take = localFirst ? ll : rr;
+                        JSONArray later = (JSONArray) (localFirst ? rr : ll)[1];
+                        for (int i = 0; i < later.length(); i++) shifted.add(new JSONObject(later.getJSONObject(i).toString()));
+                        merged = true;
+                    }
+                    if (take == null && !merged) { take = ll != null ? ll : rr; res.clashes.add(t + ":" + key); }
                 }
                 if (take == null) continue;
                 JSONArray rows = (JSONArray) take[1];
                 for (int i = 0; i < rows.length(); i++) out.put(rows.getJSONObject(i));
+            }
+            if (!shifted.isEmpty()) {
+                Set<String> used = new java.util.HashSet<String>();
+                for (int i = 0; i < out.length(); i++) used.add(keyOf(out.getJSONObject(i), k));
+                for (JSONObject row : shifted) {
+                    long tm = row.getLong("time");
+                    do { tm++; row.put("time", tm); } while (used.contains(keyOf(row, k)));
+                    used.add(keyOf(row, k));
+                    out.put(row);
+                }
             }
             Map<String, Object[]> m = index(out, t, k);
             if (!same(m, l)) res.changedLocal = true;
@@ -140,6 +173,89 @@ final class SyncMerge {
             res.tables.put(t, out);
         }
         return res;
+    }
+
+    /** Tables of things added over time, keyed by the moment they were added. */
+    static final Set<String> APPEND = new java.util.HashSet<String>(java.util.Arrays.asList("food_log", "weights", "receipts", "waste"));
+
+    /** Marker: the merged record is deleted. */
+    static final JSONObject DELETE = new JSONObject();
+
+    static JSONObject one(Object[] e) {
+        if (e == null) return null;
+        JSONArray rows = (JSONArray) e[1];
+        return rows.length() == 0 ? null : rows.optJSONObject(0);
+    }
+
+    static Object[] wrap(JSONObject row, String[] k, String t) throws Exception {
+        JSONArray rows = new JSONArray();
+        rows.put(row);
+        return new Object[]{canon(row, k, false), rows};
+    }
+
+    /**
+     * Water glasses for a day changed on both phones: the drinks logged on each are added up (base + both changes).
+     * With no shared copy at all, the larger count is kept, since adding could count the same glasses twice.
+     * A day cleared on one phone but changed on the other is a clash. Returns null for a clash.
+     */
+    static JSONObject mergeWaterRow(JSONObject b, JSONObject l, JSONObject r, boolean noBase) throws Exception {
+        if (l == null || r == null) return null;
+        Integer m = mergeGlasses(b == null ? null : b.optInt("glasses"), l.optInt("glasses"), r.optInt("glasses"), noBase);
+        if (m == null) return null;
+        JSONObject o = new JSONObject(l.toString());
+        o.put("glasses", m.intValue());
+        return o;
+    }
+
+    /** The water rule on plain numbers (null = no row). Returns null for a clash. */
+    static Integer mergeGlasses(Integer b, Integer l, Integer r, boolean noBase) {
+        if (l == null ? r == null : l.equals(r)) return l;
+        if (l == null || r == null) {
+            if (b != null && b.equals(l)) return r;
+            if (b != null && b.equals(r)) return l;
+            return null;                                   // cleared on one, changed on the other
+        }
+        if (noBase) return Math.max(l, r);
+        int base = b == null ? 0 : b;                      // a day neither phone had at the last sync starts at 0
+        if (b != null && b.equals(l)) return r;
+        if (b != null && b.equals(r)) return l;
+        return Math.max(0, base + (l - base) + (r - base));
+    }
+
+    /**
+     * A kitchen item changed on both phones: quantities combine as changes from the shared copy, so cooking on one
+     * phone and buying more on the other both count. Used up on one phone while the other only used some too: gone.
+     * Used up on one phone while the other bought more: a clash, so new stock is never thrown away silently.
+     * Added on both since the last sync: the larger amount, not the sum, because both phones often record the same
+     * shopping trip. The earliest real expiry date is kept. With no shared copy at all, a difference is a clash.
+     * Returns null for a clash, DELETE when the item is gone.
+     */
+    static JSONObject mergeFridgeRow(JSONObject b, JSONObject l, JSONObject r, boolean noBase) throws Exception {
+        if (noBase) return null;
+        Double q = mergeQty(b == null ? null : b.optDouble("qty"), l == null ? null : l.optDouble("qty"), r == null ? null : r.optDouble("qty"));
+        if (q == null) return null;
+        if (q <= 0.0001) return DELETE;
+        JSONObject o = new JSONObject((l != null ? l : r).toString());
+        o.put("qty", Math.round(q * 1000) / 1000.0);
+        if (l != null && r != null) {
+            long el = l.optLong("expires"), er = r.optLong("expires");
+            o.put("expires", el == 0 ? er : er == 0 ? el : Math.min(el, er));
+            o.put("added", Math.min(l.optLong("added"), r.optLong("added")));
+        }
+        return o;
+    }
+
+    /** The kitchen rule on plain quantities (null = no row). Returns null for a clash, 0 when used up. */
+    static Double mergeQty(Double b, Double l, Double r) {
+        if (l == null && r == null) return 0.0;
+        if (b == null) {
+            if (l == null || r == null) return l == null ? r : l;
+            return Math.max(l, r);
+        }
+        if (l == null) return r > b ? null : 0.0;
+        if (r == null) return l > b ? null : 0.0;
+        double m = b + (l - b) + (r - b);
+        return m <= 0.0001 ? 0.0 : m;
     }
 
     /**
