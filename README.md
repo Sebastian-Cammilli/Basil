@@ -1,4 +1,4 @@
-# Basil 2.4
+# Basil 2.5
 
 Offline-first Android meal planner: weekly plans, shopping list, kitchen (fridge/freezer), nutrition tracking,
 Health Connect, barcode scanning, cook mode. Package `it.banta.basil`, minSdk 26, **targetSdk 36**, Java compiled against API 36 (resources linked against 34).
@@ -52,6 +52,23 @@ Any failure stops the build. Signing passwords come from `BASIL_STORE_PASS`/`BAS
 `tests/java/it/banta/basil/Tests.java` (plain JVM, no JUnit): nutrition maths, balancing, scaling, unit merging, timers,
 importer (JSON-LD, microdata, plain HTML), v1.9 migration formats, kitchen rollover, Cook & Log, use-it-up ranking,
 lead-time detection, training/rest targets, gap flags, barcode decoding on synthetic frames, Open Food Facts parsing.
+
+## 2.5 notes
+- **Receipts by shop basket:** "What did I pay?" compares a receipt only with the lines bought at that shop (with a
+  split list it asks which shop). `receipts.known_est` (schema 4) keeps the part priced by your own typed prices,
+  which is left out of the correction: ratio = (paid − known) / (estimate − known), falling back to paid / estimate for
+  older rows or a modelled part under €1. Likely total = Σ shops (known + model × that shop's factor).
+- **Schema 4:** `ALTER TABLE receipts ADD COLUMN known_est REAL NOT NULL DEFAULT 0` inside `onUpgrade`; backups stay
+  format 3, older backups import with `known_est = 0`; the merge treats a missing `known_est` and 0 as equal.
+- **Undo on Android:** deleting a receipt (🗑) and noting thrown-away food both offer Undo. Thrown-away food is written
+  in one transaction (`Db.wasteAndFridge` / `Db.undoWaste`); Undo restores only that item and is dropped on a tab
+  switch or any other kitchen edit, so a late tap can't overwrite newer changes.
+- **Merge rules:** water glasses changed on both phones add up as changes from the shared copy (larger count when
+  there's no shared copy); kitchen quantities combine as changes (used up on both → gone; used up vs restocked →
+  clash; added on both since the last sync → the larger amount and the earlier expiry); rows added on both phones in
+  the same millisecond (`food_log`, `weights`, `receipts`, `waste`) are both kept, the one whose text sorts later
+  moved to the next free millisecond, identically on Android and iPhone. Shared cases: `tests/fixtures/merge-deltas.json`.
+- New own-recipe ids get 4 random hex digits.
 
 ## 2.4 notes
 - Receipts correct the estimate per shop once that shop has 2+ receipts (`Kitchen.receiptFactor(receipts, stores, store)`).
