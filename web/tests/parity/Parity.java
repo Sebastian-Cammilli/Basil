@@ -37,6 +37,21 @@ public class Parity {
                 for (Line l : lines) ls.put(l.ing.id + ":" + l.packs + ":" + Math.round(l.qty));
                 r.put("list", ls);
                 r.put("coop", Math.round(Shopping.total(s, lines, Data.store("coop")) * 100));
+                if (seed == 3 && !lines.isEmpty()) { // 2.5: split shop + own price baskets, calibrated per shop
+                    if (!s.stores.contains("coop")) s.stores.add("coop");
+                    if (!s.stores.contains("lidl")) s.stores.add("lidl");
+                    s.catStore.put(lines.get(0).ing.cat, "lidl");
+                    s.ownPrices.put("lidl:" + lines.get(0).ing.id, 2.5);
+                    List<double[]> rec = new ArrayList<double[]>(); List<String> rst = new ArrayList<String>();
+                    rec.add(new double[]{4, 30, 33, 5}); rst.add("lidl"); rec.add(new double[]{3, 20, 21, 0}); rst.add("lidl");
+                    rec.add(new double[]{2, 40, 38, 0}); rst.add("coop"); rec.add(new double[]{1, 50, 49, 10}); rst.add("coop");
+                    long tot = 0;
+                    for (String id : new String[]{"coop", "lidl"}) {
+                        double[] b = Shopping.basket(s, lines, Data.store("coop"), Data.store(id));
+                        tot += Math.round(Kitchen.calibratedTotal(b[0], b[1], Kitchen.receiptFactor(rec, rst, id)) * 100);
+                    }
+                    r.put("calibrated", tot);
+                }
                 out.put(r);
             }
         }

@@ -30,14 +30,23 @@ sc.forEach(o => {
     const lines = B.buildList(s, p);
     const list = lines.map(l => l.ing.id + ':' + l.packs + ':' + Math.round(l.qty));
     const coop = Math.round(B.total(s, lines, B.store('coop')) * 100);
+    let calibrated;
+    if (seed === 3 && lines.length) {
+      ['coop', 'lidl'].forEach(id => { if (s.stores.indexOf(id) < 0) s.stores.push(id); });
+      s.catStore = s.catStore || {}; s.catStore[lines[0].ing.cat] = 'lidl';
+      s._own['lidl:' + lines[0].ing.id] = 2.5;
+      const rec = [[4, 30, 33, 5, 'lidl'], [3, 20, 21, 0, 'lidl'], [2, 40, 38, 0, 'coop'], [1, 50, 49, 10, 'coop']].map(x => ({ time: x[0], estimate: x[1], actual: x[2], known_est: x[3], store: x[4] }));
+      calibrated = ['coop', 'lidl'].reduce((t, id) => { const b = B.basket(s, lines, B.store('coop'), B.store(id)); return t + Math.round(B.calibratedTotal(b.known, b.model, B.storeReceiptFactor(rec, id)) * 100); }, 0);
+    }
     const j = java.find(x => x.name === o.name && x.seed === seed);
-    const ok = JSON.stringify(plan) === JSON.stringify(j.plan) && JSON.stringify(list) === JSON.stringify(j.list) && coop === j.coop && text === j.text;
+    const ok = JSON.stringify(plan) === JSON.stringify(j.plan) && JSON.stringify(list) === JSON.stringify(j.list) && coop === j.coop && text === j.text && calibrated === j.calibrated;
     if (ok) same++; else {
       diff++;
       console.log('DIFF', o.name, 'seed', seed);
       plan.forEach((d, i) => { if (JSON.stringify(d) !== JSON.stringify(j.plan[i])) console.log('  day', i, 'web', d.join(' '), '| android', j.plan[i].join(' ')); });
       if (JSON.stringify(list) !== JSON.stringify(j.list)) console.log('  list web', list.length, 'android', j.list.length, list.filter(x => j.list.indexOf(x) < 0).slice(0, 5), j.list.filter(x => list.indexOf(x) < 0).slice(0, 5));
       if (coop !== j.coop) console.log('  coop', coop, j.coop);
+      if (calibrated !== j.calibrated) console.log('  calibrated', calibrated, j.calibrated);
       if (text !== j.text) console.log('  text web:\n' + text + '\n  android:\n' + j.text);
     }
   }
