@@ -540,7 +540,7 @@
       day.forEach(function (sl) {
         var r = !sl.rid || sl.skip || sl.leftover || sl.freezer ? null : B.BY_ID[sl.rid];
         if (!r) return;
-        var sc = B.servings(s, d, sl) / 2;
+        var sc = (B.servings(s, d, sl) + B.frozen(s, p, d, sl)) / 2;
         r.items.forEach(function (it) {
           var g = B.ING[it.id];
           if (!g || B.PERISHABLE.indexOf(g.cat) < 0 || has(s.pantry, it.id)) return;
@@ -748,7 +748,7 @@
       day.forEach(function (sl) {
         var r = !sl.rid || sl.skip || sl.freezer || sl.cooked ? null : B.BY_ID[sl.rid];
         if (!r) return;
-        var sc = B.servings(s, d, sl) / 2;
+        var sc = (B.servings(s, d, sl) + B.frozen(s, p, d, sl)) / 2;
         r.items.forEach(function (it) {
           if (has(s.pantry, it.id) || has(s.useUp, it.id)) return;
           if (need[it.id] == null) { need[it.id] = 0; order.push(it.id); }
@@ -861,6 +861,23 @@
     while (b < 6 && (x = B.find(p, b + 1, 'L')) && x.batch && x.rid === sl.rid) b++;
     return [a, b];
   };
+  /** Portions cooked with this meal for the freezer: the extra ones no later meal of the week uses (Planner.frozen). */
+  B.frozen = function (s, p, d, sl) {
+    var n = sl.extra || 0;
+    if (n <= 0 || !sl.rid) return 0;
+    for (var k = d + 1; k < 7; k++) p.days[k].forEach(function (x) { if (x.srcDay === d && x.rid === sl.rid) n -= B.servings(s, k, x); });
+    return Math.max(0, n);
+  };
+  /** Another recipe in a slot, with its links undone (Planner.replace). Call relink afterwards for a dinner. */
+  B.replace = function (s, p, d, sl, rid) {
+    if (sl.srcDay >= 0 && sl.srcDay < 7) p.days[sl.srcDay].some(function (o) {
+      if (!(o.extra > 0 && o.rid && o.rid === sl.rid)) return false;
+      o.extra = Math.max(0, o.extra - B.servings(s, d, sl)); return true;
+    });
+    if (sl.extra > 0 && sl.rid) for (var k = d + 1; k < 7; k++) p.days[k].forEach(function (x) { if (x.srcDay === d && x.rid === sl.rid) { x.srcDay = -1; x.locked = false; } });
+    sl.rid = rid; sl.srcDay = -1; sl.extra = 0;
+    sl.leftover = sl.batch = sl.freezer = sl.cooked = sl.skip = sl.locked = false;
+  };
   /** Slots eaten from what is cooked in slot sl: tomorrow's leftover lunch, the rest of a batch, extra portions. */
   B.linked = function (p, d, sl) {
     var out = [];
@@ -872,7 +889,7 @@
     return out;
   };
   B.cookPortions = function (s, p, d, sl) {
-    return B.linked(p, d, sl).reduce(function (n, l) { return n + B.servings(s, l[0], l[1]); }, B.servings(s, d, sl));
+    return B.linked(p, d, sl).reduce(function (n, l) { return n + B.servings(s, l[0], l[1]); }, B.servings(s, d, sl) + B.frozen(s, p, d, sl));
   };
   B.markCooked = function (p, d, sl) { sl.cooked = true; B.linked(p, d, sl).forEach(function (l) { l[1].cooked = true; }); };
   /** Takes {id: amount} out of the kitchen rows; returns the rows that are left. */

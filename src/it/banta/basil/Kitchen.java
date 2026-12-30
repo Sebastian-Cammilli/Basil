@@ -323,8 +323,7 @@ final class Kitchen {
         LinkedHashMap<String, Double> m = new LinkedHashMap<String, Double>();
         Recipe r = sl.rid == null ? null : Data.BY_ID.get(sl.rid);
         if (r == null) return m;
-        double portions = s.servings(d, sl);
-        for (int[] l : linked(p, d, sl)) portions += s.servings(l[0], p.days.get(l[0]).get(l[1]));
+        double portions = cookPortions(s, p, d, sl);
         for (Item it : r.items) {
             Double q = m.get(it.id);
             m.put(it.id, (q == null ? 0 : q) + it.qty * portions / 2.0);
@@ -333,7 +332,7 @@ final class Kitchen {
     }
 
     static int cookPortions(Settings s, Plan p, int d, Slot sl) {
-        int n = s.servings(d, sl);
+        int n = s.servings(d, sl) + Planner.frozen(s, p, d, sl);
         for (int[] l : linked(p, d, sl)) n += s.servings(l[0], p.days.get(l[0]).get(l[1]));
         return n;
     }

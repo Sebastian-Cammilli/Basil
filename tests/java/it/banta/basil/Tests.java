@@ -43,6 +43,7 @@ public class Tests {
         suite = "open food facts"; off();
         suite = "importer fallbacks"; importerFallbacks();
         TestsV21.all();
+        TestsV30.all();
         for (Runnable r : EXTRA) r.run();
 
         System.out.println("Tests: " + (run - failed) + "/" + run + " passed");

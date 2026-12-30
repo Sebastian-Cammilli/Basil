@@ -175,6 +175,30 @@ check(B.beforeUpload('', 'x') === 0 && B.beforeUpload('"a"', '"a"') === 0 && B.b
   check(B.mergeGlasses(2, 3, 4, false) === 5 && B.mergeGlasses(null, 6, 7, true) === 7 && B.mergeGlasses(2, null, 3, false) === undefined, 'glasses rules');
   check(B.mergeQty(500, 300, 750) === 550 && B.mergeQty(200, 50, null) === 0 && B.mergeQty(200, null, 450) === undefined, 'kitchen rules');
 }
+// 3.0: swap suggestions, replacing a meal, extra and frozen portions, cooking what is linked, ideas that use food up
+{
+  const S = B.settings(null); S.people = 2; S.leftovers = false; S.workDays = []; S.lunch = true; S._fridge = {}; S._urgent = {}; S._ratings = {}; S._recent = {}; S._own = {};
+  const start = B.weekStart(Date.now()), p = B.generate(S, null, start), at = (d, m) => p.days[d].find(x => x.meal === m);
+  const a = at(1, 'D'), was = a.rid, opts = B.options(S, p, 1, 'D', was, 4);
+  check(opts.length === 4 && new Set(opts).size === 4 && opts.indexOf(was) < 0, 'four different suggestions, never the meal already there');
+  check(opts.every(id => B.fits(B.BY_ID[id], S) && /D/.test(B.BY_ID[id].meals)), 'suggestions fit the diet and the meal');
+  const b = at(3, 'D'); b.rid = was; b.srcDay = 1; b.locked = true; a.extra = 2;
+  check(B.cookPortions(S, p, 1, a) === 4 && B.frozen(S, p, 1, a) === 0, 'extra portions eaten later are cooked once');
+  a.extra = 5;
+  check(B.frozen(S, p, 1, a) === 3 && B.cookPortions(S, p, 1, a) === 7, 'the rest goes to the freezer and is cooked too');
+  const it = B.BY_ID[was].items.find(x => !B.has(S.pantry, x.id)), with3 = B.needs(S, p).need[it.id];
+  a.extra = 2;
+  check(Math.abs(with3 - B.needs(S, p).need[it.id] - it.qty * 1.5) < 1e-6, 'and is on the shopping list');
+  B.markCooked(p, 1, a); check(a.cooked && b.cooked, 'cooking marks the linked meal too'); a.cooked = b.cooked = false;
+  B.replace(S, p, 3, b, opts[0]); check(a.extra === 0 && b.srcDay === -1 && !b.locked, 'swapping a linked meal: no extra cooked for it');
+  b.rid = was; b.srcDay = 1; a.extra = 2;
+  B.replace(S, p, 1, a, opts[0]); check(b.srcDay === -1 && b.rid === was && a.extra === 0 && a.rid === opts[0], 'swapping the cooked meal: the later one is cooked by itself');
+  const now = Date.now(), fr = {}, row = (id, days) => { fr[id] = { id, qty: 1000, added: now, expires: now + days * B.DAY + 3600000 }; };
+  row('spinach', 1); check(B.ideas(S, fr, now, 3).length > 0 && B.ideas(S, fr, now, 3).every(x => x.r.items.some(i => i.id === 'spinach')), 'ideas use what goes off soon');
+  row('spinach', -3); check(B.ideas(S, fr, now, 3).length === 0, 'nothing past its use-by is suggested');
+  const left = B.deduct([{ id: 'spinach', qty: 200 }, { id: 'carrot', qty: 300 }], { spinach: 198, carrot: 100 });
+  check(left.length === 1 && left[0].id === 'carrot' && left[0].qty === 200, 'used-up food leaves the kitchen');
+}
 // 2.3 passphrase backups: the Android-made fixture must open here; wrong passphrase refused; round trip
 const encDone = (async () => {
   const enc = fs.readFileSync(path.join(ROOT, 'tests/fixtures/encrypted-v20-backup.json'), 'utf8');

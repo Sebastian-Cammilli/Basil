@@ -803,6 +803,31 @@ final class Planner {
         if (!linkLeftover(s, p, d + 1, lunch)) lunch.rid = pick(s, p, d + 1, "L", null, rnd);
     }
 
+    /** Portions cooked with this meal for the freezer: the extra ones no later meal of the week uses. */
+    static int frozen(Settings s, Plan p, int d, Slot sl) {
+        if (sl.extra <= 0 || sl.rid == null) return 0;
+        int n = sl.extra;
+        for (int k = d + 1; k < 7; k++) for (Slot x : p.days.get(k)) if (x.srcDay == d && sl.rid.equals(x.rid)) n -= s.servings(k, x);
+        return Math.max(0, n);
+    }
+
+    /**
+     * Puts another recipe in a slot and undoes its links: later meals that were to eat this one's extra portions become
+     * normal meals (cooked and shopped for), and an extra portion no longer eaten here is no longer cooked.
+     * Call relink() afterwards for a dinner.
+     */
+    static void replace(Settings s, Plan p, int d, Slot sl, String rid) {
+        if (sl.srcDay >= 0 && sl.srcDay < 7) {
+            for (Slot o : p.days.get(sl.srcDay))
+                if (o.extra > 0 && o.rid != null && o.rid.equals(sl.rid)) { o.extra = Math.max(0, o.extra - s.servings(d, sl)); break; }
+        }
+        if (sl.extra > 0 && sl.rid != null)
+            for (int k = d + 1; k < 7; k++) for (Slot x : p.days.get(k))
+                if (x.srcDay == d && sl.rid.equals(x.rid)) { x.srcDay = -1; x.locked = false; }
+        sl.rid = rid; sl.srcDay = -1; sl.extra = 0;
+        sl.leftover = sl.batch = sl.freezer = sl.cooked = sl.skip = sl.locked = false;
+    }
+
     /** The lunch slot fed by this dinner's leftovers, or null. */
     static Slot leftoverFrom(Plan p, int d, Slot dinner) {
         if (!dinner.meal.equals("D") || dinner.skip) return null;
@@ -954,7 +979,7 @@ final class Shopping {
             // cooked slots are done: their ingredients were used (and taken out of the kitchen by Cook & Log)
             Recipe r = sl.rid == null || sl.skip || sl.freezer || sl.cooked ? null : Data.BY_ID.get(sl.rid);
             if (r == null) continue;
-            double scale = s.servings(d, sl) / 2.0;
+            double scale = (s.servings(d, sl) + Planner.frozen(s, p, d, sl)) / 2.0;
             for (Item it : r.items) {
                 if (s.pantry.contains(it.id) || s.useUp.contains(it.id)) continue;
                 Double q = need.get(it.id);
