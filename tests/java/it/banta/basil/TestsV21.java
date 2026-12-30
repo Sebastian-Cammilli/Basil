@@ -28,6 +28,7 @@ final class TestsV21 {
         Tests.suite = "quick log"; quickLog();
         Tests.suite = "2.2 sync & paste import"; v22();
         TestsV23.all();
+        TestsV25.all();
     }
 
     static void sync() {
