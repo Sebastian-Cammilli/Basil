@@ -152,6 +152,29 @@ check(B.beforeUpload('', 'x') === 0 && B.beforeUpload('"a"', '"a"') === 0 && B.b
   const w = ['milk', 'spinach', 'milk', 'bread', 'spinach', 'milk'].map(i => ({ ing: i }));
   check(B.oftenWasted(w, 2).join() === 'milk,spinach' && !B.oftenWasted(w, 4).length, 'often wasted');
 }
+{ // 2.5: same cases as TestsV25
+  const R = (t, store, e, a, k) => ({ time: t, store, estimate: e, actual: a, known_est: k });
+  const rs = [R(4000, 'coop', 30, 27, 0), R(3000, 'coop', 30, 27, 0), R(2000, 'lidl', 30, 32, 20), R(1000, 'lidl', 30, 32, 20)];
+  const lidl = B.storeReceiptFactor(rs, 'lidl'), coop = B.storeReceiptFactor(rs, 'coop');
+  check(Math.abs(lidl - 1.2) < 1e-9 && Math.abs(coop - 0.9) < 1e-9, 'receipt factor leaves own prices out');
+  check(Math.abs(B.calibratedTotal(15, 10, lidl) + B.calibratedTotal(10, 20, coop) - 55) < 1e-9, 'split calibrated total');
+  check(Math.abs(B.receiptRatio({ estimate: 20.5, actual: 21, known_est: 20 }) - 21 / 20.5) < 1e-9, 'tiny model part compares whole');
+  const cases = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/merge-deltas.json'), 'utf8'));
+  cases.forEach(c => {
+    const r = B.mergeTables(c.base, c.local, c.remote), sw = B.mergeTables(c.base, c.remote, c.local), ex = c.expect;
+    check(r.clashes.join() === ex.clashes.join(), c.name + ': clashes ' + r.clashes);
+    if (ex.water) check(r.tables.water.length === Object.keys(ex.water).length && r.tables.water.every(w => ex.water[w.day] === w.glasses), c.name);
+    if (ex.fridge) check(r.tables.fridge.length === Object.keys(ex.fridge).length && r.tables.fridge.every(x => Math.abs(ex.fridge[x.id] - x.qty) < 1e-6) && (!ex.expires || r.tables.fridge[0].expires === ex.expires), c.name);
+    if (ex.receiptTimes) {
+      const tt = t => t.receipts.map(x => String(x.time)).sort().join();
+      check(tt(r.tables) === ex.receiptTimes.map(String).sort().join() && JSON.stringify(r.tables.receipts.map(x => x.time + x.store).sort()) === JSON.stringify(sw.tables.receipts.map(x => x.time + x.store).sort()), c.name + ': same on both phones');
+    }
+    if (ex.keepsTime) check((r.tables.receipts.find(x => x.time === 1735550000000) || {}).store === ex.keepsTime, c.name + ': the same row keeps the time as on Android');
+    if (ex.unchanged) check(!r.changedRemote, c.name + ': nothing to upload');
+  });
+  check(B.mergeGlasses(2, 3, 4, false) === 5 && B.mergeGlasses(null, 6, 7, true) === 7 && B.mergeGlasses(2, null, 3, false) === undefined, 'glasses rules');
+  check(B.mergeQty(500, 300, 750) === 550 && B.mergeQty(200, 50, null) === 0 && B.mergeQty(200, null, 450) === undefined, 'kitchen rules');
+}
 // 2.3 passphrase backups: the Android-made fixture must open here; wrong passphrase refused; round trip
 const encDone = (async () => {
   const enc = fs.readFileSync(path.join(ROOT, 'tests/fixtures/encrypted-v20-backup.json'), 'utf8');
