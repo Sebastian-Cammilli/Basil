@@ -27,7 +27,9 @@ javac -encoding UTF-8 -nowarn -Xlint:-options -Xlint:-deprecation -d build/test 
 java -cp build/test it.banta.basil.Tests assets
 
 echo "== compile"
-javac -encoding UTF-8 -nowarn -Xlint:-options -source 8 -target 8 -bootclasspath $AJ -d build/classes build/gen/it/banta/basil/R.java build/gen/it/banta/basil/StringIds.java $SRC/*.java
+# A platform jar without java.* (e.g. Robolectric's android-all from Maven Central) takes those from the JDK's own Java 8 API list.
+if unzip -l $AJ java/lang/Object.class >/dev/null 2>&1; then BOOT="-source 8 -target 8 -bootclasspath $AJ"; else BOOT="--release 8 -cp $AJ"; fi
+javac -encoding UTF-8 -nowarn -Xlint:-options $BOOT -d build/classes build/gen/it/banta/basil/R.java build/gen/it/banta/basil/StringIds.java $SRC/*.java
 dalvik-exchange --dex --min-sdk-version=26 --output=build/apk/classes.dex build/classes
 cd build/apk && aapt add unsigned.apk classes.dex >/dev/null && cd ../..
 zipalign -f 4 build/apk/unsigned.apk build/apk/aligned.apk

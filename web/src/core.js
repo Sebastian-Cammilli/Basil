@@ -630,7 +630,15 @@
     var lunch = B.find(p, d + 1, 'L');
     return lunch && lunch.leftover && !lunch.skip && dinner.rid && dinner.rid === lunch.rid ? lunch : null;
   };
-  B.pick = function (s, p, d, meal, avoid, rnd) {
+  B.pick = function (s, p, d, meal, avoid, rnd) { var r = rank(s, p, d, meal, avoid, rnd); return r.length ? r[0].id : null; };
+  /** The best few different recipes for a slot (what "Swap" offers); never the one already there (Planner.options). */
+  B.options = function (s, p, d, meal, avoid, n, rnd) {
+    var out = [];
+    rank(s, p, d, meal, avoid, rnd).forEach(function (r) { if (out.length < n && r.id !== avoid) out.push(r.id); });
+    return out;
+  };
+  /** Every candidate for a slot, best first (a stable sort, so ties keep recipe order as on Android). */
+  function rank(s, p, d, meal, avoid, rnd) {
     rnd = rnd || Math.random;
     var weekday = d < 5, work = B.workLunch(s, d, meal), veg = B.veggieDay(s, d);
     var c = B.candidates(s, meal, weekday, true, work, true, veg);
@@ -639,7 +647,7 @@
     if (!c.length) c = B.candidates(s, meal, weekday, false, work, false, veg);
     if (!c.length) c = B.candidates(s, meal, weekday, false, false, false, veg);
     if (!c.length && veg) c = B.candidates(s, meal, weekday, false, false, false, false);
-    if (!c.length) return null;
+    if (!c.length) return [];
     var fishSoFar = 0, used = {}, chosen = {};
     p.days.forEach(function (day) {
       day.forEach(function (sl) {
@@ -652,7 +660,7 @@
     });
     var feedsLunch = meal === 'D' && s.leftovers && !s.batch && d < 6 && has(s.workDays, d + 1) && s.workLunches > 0 && s.lunch;
     var left = B.leftoverPacks(s, p), t = B.targets(s), m = p.month || B.month(p.start || Date.now());
-    var best = null, bestScore = -1e9;
+    var scored = [];
     c.forEach(function (r) {
       var sc = rnd();
       if (has(s.favs, r.id)) sc += 0.6;
@@ -701,10 +709,10 @@
           if (dd === d && b && b === B.base(o)) sc -= 0.5;
         });
       }
-      if (sc > bestScore) { bestScore = sc; best = r; }
+      scored.push([sc, r]);
     });
-    return best.id;
-  };
+    return scored.sort(function (a, b) { return b[0] - a[0]; }).map(function (x) { return x[1]; });
+  }
 
   /* plan JSON exactly as Android writes it (Legacy.planJson) */
   B.planJson = function (p) {
@@ -810,9 +818,7 @@
     return n;
   };
   B.packText = function (l) {
-    var g = l.ing, buy;
-    if (g.unit === 'pc') buy = g.pack > 1 ? l.packs + ' × ' + B.t('pack of') + ' ' + B.qty(g.pack, 'pc') : String(l.packs);
-    else buy = l.packs + ' × ' + B.qty(g.pack, g.unit);
+    var g = l.ing, buy = B.buyText(l);
     var s = B.qty(l.qty, g.unit) + ' ' + B.t('needed') + '  ·  ' + B.t('buy') + ' ' + buy, sp = B.spare(l);
     if (sp > 0) s += '  ·  ' + B.f('%s spare', B.qty(sp, g.unit));
     if (l.fromFridge > 0.5) s += '  ·  ' + B.f('%s from your fridge', B.qty(l.fromFridge, g.unit));
@@ -847,6 +853,73 @@
   };
 
   /* ---------------- importer (text lines → catalogue) ---------------- */
+  /* ---------------- cooking a planned meal (Kitchen.linked, cookPortions, deduct, markCooked) ---------------- */
+  B.batchInfo = function (p, d, sl) {
+    if (!sl.batch || !sl.rid) return null;
+    var a = d, b = d, x;
+    while (a > 0 && (x = B.find(p, a - 1, 'L')) && x.batch && x.rid === sl.rid) a--;
+    while (b < 6 && (x = B.find(p, b + 1, 'L')) && x.batch && x.rid === sl.rid) b++;
+    return [a, b];
+  };
+  /** Slots eaten from what is cooked in slot sl: tomorrow's leftover lunch, the rest of a batch, extra portions. */
+  B.linked = function (p, d, sl) {
+    var out = [];
+    if (!sl.rid) return out;
+    var lo = B.leftoverFrom(p, d, sl), b = B.batchInfo(p, d, sl), k, x;
+    if (lo) out.push([d + 1, lo]);
+    if (b && b[0] === d) for (k = d + 1; k <= b[1]; k++) { x = B.find(p, k, 'L'); if (x) out.push([k, x]); }
+    for (k = d + 1; k < 7; k++) p.days[k].forEach(function (y) { if (y.srcDay === d && y.rid === sl.rid) out.push([k, y]); });
+    return out;
+  };
+  B.cookPortions = function (s, p, d, sl) {
+    return B.linked(p, d, sl).reduce(function (n, l) { return n + B.servings(s, l[0], l[1]); }, B.servings(s, d, sl));
+  };
+  B.markCooked = function (p, d, sl) { sl.cooked = true; B.linked(p, d, sl).forEach(function (l) { l[1].cooked = true; }); };
+  /** Takes {id: amount} out of the kitchen rows; returns the rows that are left. */
+  B.deduct = function (rows, used) {
+    return rows.filter(function (f) {
+      if (!(used[f.id] > 0)) return true;
+      f.qty -= Math.min(f.qty, used[f.id]);
+      var g = B.ING[f.id];
+      return f.qty > (g ? (g.unit === 'pc' ? 0.2 : 5) : 0);
+    });
+  };
+  /** How much of a recipe the kitchen already covers (Kitchen.stock). fridge: id → {id,qty,added,expires}. */
+  B.stock = function (r, s, fridge, now) {
+    var st = { have: 0, total: 0, score: 0, urgent: false, missing: [] }, boost = 0;
+    r.items.forEach(function (it) {
+      var g = B.ING[it.id];
+      if (!g || g.cat === 'Oils, Spices & Condiments' || has(s.pantry, it.id)) return;
+      st.total++;
+      var f = fridge[it.id];
+      if (f && f.qty >= it.qty * s.people / 2 * 0.5) {
+        st.have++;
+        var left = B.daysLeft(f, now);
+        if (left <= 2) { boost += 0.25; st.urgent = true; } else if (left <= 4) boost += 0.1;
+      } else st.missing.push(it.id);
+    });
+    st.score = (st.total ? st.have / st.total : 0) + boost;
+    return st;
+  };
+  /** Lunches and dinners that use up what goes off soonest (Kitchen.ideas): best first, ties by id. Food past its use-by is never suggested. */
+  B.ideas = function (s, all, now, n) {
+    var out = [], fridge = {};
+    Object.keys(all).forEach(function (k) { if (B.daysLeft(all[k], now) >= 0) fridge[k] = all[k]; });
+    B.RECIPES.forEach(function (r) {
+      if (r.ready || !/[LD]/.test(r.meals) || !B.fits(r, s) || B.unverifiedBlocked(r, s) || has(s.hidden, r.id)) return;
+      var st = B.stock(r, s, fridge, now);
+      if (st.urgent) out.push({ r: r, st: st });
+    });
+    out.sort(function (a, b) { return b.st.score - a.st.score || (a.r.id < b.r.id ? -1 : 1); });
+    return out.slice(0, n);
+  };
+  /** What to pick up, in a few words: "2 × 500 g", "3", "1 × pack of 6" (Shopping.buyText). */
+  B.buyText = function (l) {
+    var g = l.ing;
+    if (g.unit === 'pc') return g.pack > 1 ? l.packs + ' × ' + B.t('pack of') + ' ' + B.qty(g.pack, 'pc') : String(l.packs);
+    return l.packs + ' × ' + B.qty(g.pack, g.unit);
+  };
+
   B.norm = function (s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/’/g, "'"); };
   B.SYN = (typeof BASIL_SYN !== 'undefined') ? BASIL_SYN : {};
   B.PIECE = (typeof BASIL_PIECE !== 'undefined') ? BASIL_PIECE : {};
@@ -1219,7 +1292,7 @@
   B.mealMinutes = function (m) { return m === 'B' ? 480 : m === 'A' ? 630 : m === 'L' ? 780 : m === 'E' ? 1020 : 1200; };
   function at(start, d, minutes) { var c = new Date(start); c.setDate(c.getDate() + d); c.setHours(Math.floor(minutes / 60), minutes % 60, 0, 0); return c.getTime(); }
   /** Earlier slot this one is eaten from (leftovers, batch, cooked extra): no separate cooking. */
-  B.fromEarlier = function (p, d, sl) { return sl.leftover || sl.srcDay >= 0 || (sl.batch && d > 0 && p.days[d - 1].some(function (o) { return o.batch && o.rid === sl.rid && o.meal === sl.meal; })); };
+  B.fromEarlier = function (p, d, sl) { return sl.leftover || sl.srcDay >= 0 || sl.freezer || (sl.batch && d > 0 && p.days[d - 1].some(function (o) { return o.batch && o.rid === sl.rid && o.meal === sl.meal; })); };
   /** Reminder events for a plan from now on: [{id, at, title, body}]. remindPrep / remindDinner / remindLead as on Android. */
   B.reminders = function (s, p, now) {
     var out = [];

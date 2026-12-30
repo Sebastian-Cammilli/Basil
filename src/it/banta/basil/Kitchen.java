@@ -393,4 +393,25 @@ final class Kitchen {
         st.score = (st.total == 0 ? 0 : st.have / (double) st.total) + boost;
         return st;
     }
+
+    /** A recipe that uses up something that goes off soon. */
+    static final class Idea { Recipe r; Stock st; }
+
+    /** Lunches and dinners that use up what goes off soonest: best first, ties by id. Food past its use-by is never suggested. */
+    static List<Idea> ideas(Settings s, Map<String, FridgeItem> all, long now, int n) {
+        List<Idea> out = new ArrayList<Idea>();
+        Map<String, FridgeItem> fridge = new HashMap<String, FridgeItem>();
+        for (FridgeItem f : all.values()) if (daysLeft(f, now) >= 0) fridge.put(f.id, f);
+        for (Recipe r : Data.RECIPES) {
+            if (r.ready || (r.meals.indexOf('L') < 0 && r.meals.indexOf('D') < 0) || !Data.fits(r, s)
+                    || Data.unverifiedBlocked(r, s) || s.hidden.contains(r.id)) continue;
+            Idea x = new Idea();
+            x.r = r; x.st = stock(r, s, fridge, now);
+            if (x.st.urgent) out.add(x);
+        }
+        Collections.sort(out, new Comparator<Idea>() {
+            public int compare(Idea a, Idea b) { int c = Double.compare(b.st.score, a.st.score); return c != 0 ? c : a.r.id.compareTo(b.r.id); }
+        });
+        return out.size() > n ? new ArrayList<Idea>(out.subList(0, n)) : out;
+    }
 }

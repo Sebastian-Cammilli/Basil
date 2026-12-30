@@ -36,6 +36,17 @@ public class Parity {
                 JSONArray ls = new JSONArray();
                 for (Line l : lines) ls.put(l.ing.id + ":" + l.packs + ":" + Math.round(l.qty));
                 r.put("list", ls);
+                // 3.0: swap suggestions, use-soon ideas and cooking a meal that feeds later ones
+                r.put("options", new JSONArray(Planner.options(s, p, 3, "D", p.days.get(3).isEmpty() ? null : p.days.get(3).get(p.days.get(3).size() - 1).rid, 4, new Random(seed))));
+                Map<String, FridgeItem> fr = new LinkedHashMap<String, FridgeItem>();
+                String[] ids = {"carrot", "spinach", "eggs", "ricotta", "chicken_breast", "courgette", "tofu", "mushrooms", "yogurt", "zucchini", "cherry_tomatoes"};
+                for (int k = 0; k < ids.length; k++) if (Data.ING.containsKey(ids[k])) { FridgeItem f = new FridgeItem(ids[k], 600, start); f.expires = start + (k % 4 - 1) * 86400000L + 1000; fr.put(f.id, f); }
+                JSONArray idj = new JSONArray();
+                for (Kitchen.Idea x : Kitchen.ideas(s, fr, start, 3)) idj.put(x.r.id + ":" + x.st.have + "/" + x.st.total);
+                r.put("ideas", idj);
+                JSONArray cp = new JSONArray();
+                for (int d = 0; d < 7; d++) for (Slot sl : p.days.get(d)) cp.put(Kitchen.cookPortions(s, p, d, sl) + (Kitchen.fromEarlier(p, d, sl) ? "e" : ""));
+                r.put("portions", cp);
                 r.put("coop", Math.round(Shopping.total(s, lines, Data.store("coop")) * 100));
                 if (seed == 3 && !lines.isEmpty()) { // 2.5: split shop + own price baskets, calibrated per shop
                     if (!s.stores.contains("coop")) s.stores.add("coop");

@@ -813,6 +813,19 @@ final class Planner {
 
     /** Pick a recipe for day d / meal m given the rest of the plan. */
     static String pick(Settings s, Plan p, int d, String meal, String avoid, Random rnd) {
+        List<Recipe> r = rank(s, p, d, meal, avoid, rnd);
+        return r.isEmpty() ? null : r.get(0).id;
+    }
+
+    /** The best few different recipes for a slot (what "Swap" offers); never the one already there. */
+    static List<String> options(Settings s, Plan p, int d, String meal, String avoid, int n, Random rnd) {
+        List<String> out = new ArrayList<String>();
+        for (Recipe r : rank(s, p, d, meal, avoid, rnd)) if (out.size() < n && !r.id.equals(avoid)) out.add(r.id);
+        return out;
+    }
+
+    /** Every candidate for a slot, best first (a stable sort, so ties keep recipe order). */
+    static List<Recipe> rank(Settings s, Plan p, int d, String meal, String avoid, Random rnd) {
         boolean weekday = d < 5;
         boolean work = s.workLunch(d, meal);
         boolean veg = s.veggieDay(d);
@@ -823,7 +836,7 @@ final class Planner {
         if (c.isEmpty()) c = candidates(s, meal, weekday, false, work, false, veg);
         if (c.isEmpty()) c = candidates(s, meal, weekday, false, false, false, veg);
         if (c.isEmpty() && veg) c = candidates(s, meal, weekday, false, false, false, false);
-        if (c.isEmpty()) return null;
+        if (c.isEmpty()) return c;
         int fishSoFar = 0;
         for (List<Slot> day : p.days) for (Slot sl : day) {
             if (sl.rid == null || sl.skip || sl.leftover || !Settings.isMain(sl.meal)) continue;
@@ -845,7 +858,7 @@ final class Planner {
         }
 
         Map<String, Double> leftover = leftoverPacks(s, p);
-        Recipe best = null; double bestScore = -1e9;
+        final Map<String, Double> scores = new HashMap<String, Double>();
         for (Recipe r : c) {
             double sc = rnd.nextDouble();
             if (s.favs.contains(r.id)) sc += 0.6;
@@ -910,9 +923,13 @@ final class Planner {
                     }
                 }
             }
-            if (sc > bestScore) { bestScore = sc; best = r; }
+            scores.put(r.id, sc);
         }
-        return best.id;
+        List<Recipe> ranked = new ArrayList<Recipe>(c);
+        Collections.sort(ranked, new Comparator<Recipe>() {
+            public int compare(Recipe a, Recipe b) { return Double.compare(scores.get(b.id), scores.get(a.id)); }
+        });
+        return ranked;
     }
 }
 
@@ -1069,12 +1086,17 @@ final class Shopping {
         return t;
     }
 
+    /** What to pick up, in a few words: "2 × 500 g", "3", "1 × pack of 6". */
+    static String buyText(Line l) {
+        Ing g = l.ing;
+        if (g.unit.equals("pc")) return g.pack > 1 ? l.packs + " × " + Tr.t("pack of") + " " + Data.qty(g.pack, "pc") : String.valueOf(l.packs);
+        return l.packs + " × " + Data.qty(g.pack, g.unit);
+    }
+
     static String packText(Line l) {
         Ing g = l.ing;
         String need = Data.qty(l.qty, g.unit) + " " + Tr.t("needed");
-        String buy;
-        if (g.unit.equals("pc")) buy = g.pack > 1 ? l.packs + " × " + Tr.t("pack of") + " " + Data.qty(g.pack, "pc") : String.valueOf(l.packs);
-        else buy = l.packs + " × " + Data.qty(g.pack, g.unit);
+        String buy = buyText(l);
         String s = need + "  ·  " + Tr.t("buy") + " " + buy;
         double sp = spare(l);
         if (sp > 0) s += "  ·  " + String.format(Tr.t("%s spare"), Data.qty(sp, g.unit));
