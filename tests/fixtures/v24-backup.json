@@ -1,0 +1,53 @@
+{
+ "app": "Basil",
+ "format": 3,
+ "schema": 3,
+ "device": "Android test",
+ "revision": 4,
+ "prefs": {},
+ "tables": {
+  "meta": [
+   {
+    "key": "settings",
+    "value": "{\"people\": 2, \"stores\": [\"coop\", \"lidl\"]}"
+   }
+  ],
+  "receipts": [
+   {
+    "time": 1766500000000,
+    "store": "coop",
+    "estimate": 48.2,
+    "actual": 51.0
+   },
+   {
+    "time": 1766600000000,
+    "store": "lidl",
+    "estimate": 24.1,
+    "actual": 22.9
+   }
+  ],
+  "waste": [
+   {
+    "id": 1,
+    "time": 1766550000000,
+    "ing": "spinach",
+    "qty": 250,
+    "reason": "expired"
+   }
+  ],
+  "fridge": [
+   {
+    "id": "milk",
+    "qty": 1000,
+    "added": 1766400000000,
+    "expires": 0
+   }
+  ],
+  "water": [
+   {
+    "day": "20261229",
+    "glasses": 5
+   }
+  ]
+ }
+}

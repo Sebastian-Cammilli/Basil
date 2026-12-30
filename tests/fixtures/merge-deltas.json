@@ -1,0 +1,383 @@
+[
+ {
+  "name": "water: both added",
+  "base": {
+   "water": [
+    {
+     "day": "20261230",
+     "glasses": 2
+    }
+   ]
+  },
+  "local": {
+   "water": [
+    {
+     "day": "20261230",
+     "glasses": 3
+    }
+   ]
+  },
+  "remote": {
+   "water": [
+    {
+     "day": "20261230",
+     "glasses": 4
+    }
+   ]
+  },
+  "expect": {
+   "water": {
+    "20261230": 5
+   },
+   "clashes": []
+  }
+ },
+ {
+  "name": "water: no shared copy takes the larger",
+  "base": null,
+  "local": {
+   "water": [
+    {
+     "day": "20261230",
+     "glasses": 6
+    }
+   ]
+  },
+  "remote": {
+   "water": [
+    {
+     "day": "20261230",
+     "glasses": 7
+    }
+   ]
+  },
+  "expect": {
+   "water": {
+    "20261230": 7
+   },
+   "clashes": []
+  }
+ },
+ {
+  "name": "water: cleared vs added is a clash",
+  "base": {
+   "water": [
+    {
+     "day": "20261230",
+     "glasses": 2
+    }
+   ]
+  },
+  "local": {
+   "water": []
+  },
+  "remote": {
+   "water": [
+    {
+     "day": "20261230",
+     "glasses": 3
+    }
+   ]
+  },
+  "expect": {
+   "clashes": [
+    "water:20261230"
+   ]
+  }
+ },
+ {
+  "name": "water: day new on both since last sync adds up",
+  "base": {
+   "water": []
+  },
+  "local": {
+   "water": [
+    {
+     "day": "20261230",
+     "glasses": 2
+    }
+   ]
+  },
+  "remote": {
+   "water": [
+    {
+     "day": "20261230",
+     "glasses": 1
+    }
+   ]
+  },
+  "expect": {
+   "water": {
+    "20261230": 3
+   },
+   "clashes": []
+  }
+ },
+ {
+  "name": "fridge: cooked on one, bought on the other",
+  "base": {
+   "fridge": [
+    {
+     "id": "chicken_breast",
+     "qty": 500,
+     "added": 100,
+     "expires": 0
+    }
+   ]
+  },
+  "local": {
+   "fridge": [
+    {
+     "id": "chicken_breast",
+     "qty": 300,
+     "added": 100,
+     "expires": 0
+    }
+   ]
+  },
+  "remote": {
+   "fridge": [
+    {
+     "id": "chicken_breast",
+     "qty": 750,
+     "added": 100,
+     "expires": 0
+    }
+   ]
+  },
+  "expect": {
+   "fridge": {
+    "chicken_breast": 550
+   },
+   "clashes": []
+  }
+ },
+ {
+  "name": "fridge: used up on both",
+  "base": {
+   "fridge": [
+    {
+     "id": "chicken_breast",
+     "qty": 200,
+     "added": 100,
+     "expires": 0
+    }
+   ]
+  },
+  "local": {
+   "fridge": [
+    {
+     "id": "chicken_breast",
+     "qty": 50,
+     "added": 100,
+     "expires": 0
+    }
+   ]
+  },
+  "remote": {
+   "fridge": []
+  },
+  "expect": {
+   "fridge": {},
+   "clashes": []
+  }
+ },
+ {
+  "name": "fridge: used up vs restocked is a clash",
+  "base": {
+   "fridge": [
+    {
+     "id": "chicken_breast",
+     "qty": 200,
+     "added": 100,
+     "expires": 0
+    }
+   ]
+  },
+  "local": {
+   "fridge": []
+  },
+  "remote": {
+   "fridge": [
+    {
+     "id": "chicken_breast",
+     "qty": 450,
+     "added": 100,
+     "expires": 0
+    }
+   ]
+  },
+  "expect": {
+   "clashes": [
+    "fridge:chicken_breast"
+   ]
+  }
+ },
+ {
+  "name": "fridge: added on both keeps the larger and the earlier expiry",
+  "base": {
+   "fridge": []
+  },
+  "local": {
+   "fridge": [
+    {
+     "id": "chicken_breast",
+     "qty": 300,
+     "added": 200,
+     "expires": 1767500000000
+    }
+   ]
+  },
+  "remote": {
+   "fridge": [
+    {
+     "id": "chicken_breast",
+     "qty": 400,
+     "added": 150,
+     "expires": 1767400000000
+    }
+   ]
+  },
+  "expect": {
+   "fridge": {
+    "chicken_breast": 400
+   },
+   "expires": 1767400000000,
+   "clashes": []
+  }
+ },
+ {
+  "name": "fridge: no shared copy is a clash",
+  "base": null,
+  "local": {
+   "fridge": [
+    {
+     "id": "chicken_breast",
+     "qty": 300,
+     "added": 100,
+     "expires": 0
+    }
+   ]
+  },
+  "remote": {
+   "fridge": [
+    {
+     "id": "chicken_breast",
+     "qty": 400,
+     "added": 100,
+     "expires": 0
+    }
+   ]
+  },
+  "expect": {
+   "clashes": [
+    "fridge:chicken_breast"
+   ]
+  }
+ },
+ {
+  "name": "receipts: same millisecond on both phones keeps both",
+  "base": {
+   "receipts": []
+  },
+  "local": {
+   "receipts": [
+    {
+     "time": 1735550000000,
+     "store": "lidl",
+     "estimate": 24,
+     "actual": 25
+    }
+   ]
+  },
+  "remote": {
+   "receipts": [
+    {
+     "time": 1735550000000,
+     "store": "coop",
+     "estimate": 50,
+     "actual": 52
+    }
+   ]
+  },
+  "expect": {
+   "receiptTimes": [
+    1735550000000,
+    1735550000001
+   ],
+   "clashes": [],
+   "keepsTime": "lidl"
+  }
+ },
+ {
+  "name": "receipts: deleted on one phone",
+  "base": {
+   "receipts": [
+    {
+     "time": 1000,
+     "store": "lidl",
+     "estimate": 20,
+     "actual": 21
+    }
+   ]
+  },
+  "local": {
+   "receipts": []
+  },
+  "remote": {
+   "receipts": [
+    {
+     "time": 1000,
+     "store": "lidl",
+     "estimate": 20,
+     "actual": 21
+    }
+   ]
+  },
+  "expect": {
+   "receiptTimes": [],
+   "clashes": []
+  }
+ },
+ {
+  "name": "receipts: 2.4 row without known_est equals 0",
+  "base": {
+   "receipts": [
+    {
+     "time": 1000,
+     "store": "lidl",
+     "estimate": 20,
+     "actual": 21
+    }
+   ]
+  },
+  "local": {
+   "receipts": [
+    {
+     "time": 1000,
+     "store": "lidl",
+     "estimate": 20,
+     "actual": 21,
+     "known_est": 0
+    }
+   ]
+  },
+  "remote": {
+   "receipts": [
+    {
+     "time": 1000,
+     "store": "lidl",
+     "estimate": 20,
+     "actual": 21
+    }
+   ]
+  },
+  "expect": {
+   "receiptTimes": [
+    1000
+   ],
+   "clashes": [],
+   "unchanged": true
+  }
+ }
+]
