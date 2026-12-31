@@ -60,8 +60,8 @@ Run the server again with the new version and open Basil from the Home Screen wh
 The same server keeps one shared copy of Basil's data, so both phones stay in step over the hotspot. There's no cloud account involved.
 
 1. Start the server as above. It prints a line like `Sync with Basil on Android: … http://172.20.10.3:8000/dav/`.
-2. **Android:** Basil → Settings → WebDAV. Enter that address and leave user and password empty. Confirm "Use plain http?" for your network once. Then use **Upload** to send your data and **Restore** to get the iPhone's.
-3. **iPhone:** Basil → Settings → Sync → **Sync now**. Turn on **Sync by itself** and it syncs whenever Basil opens or closes while the server is reachable.
+2. **Android:** Basil → Settings → Sync & backup. Enter that address and leave user and password empty. Confirm "Use plain http?" for your network once. Then use **Upload** to send your data and **Restore** to get the iPhone's.
+3. **iPhone:** Basil → Settings → Sync & backup → **Sync now**. Turn on **Sync by itself** and it syncs whenever Basil opens or closes while the server is reachable.
 
 If only one phone changed, sync just copies its data across. If both changed, Basil merges them record by record: food logged on one phone and groceries ticked on the other simply combine, and settings merge setting by setting. It only asks when the *same* thing changed on both phones (for example both edited this week's plan). Then you choose which phone wins those items; everything else is still merged. The server keeps the last 20 versions in `sync/history/`, so a wrong choice can be undone by importing one of those files.
 
