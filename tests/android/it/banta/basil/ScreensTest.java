@@ -26,6 +26,7 @@ public class ScreensTest {
         a.goTab(3); s(a, p + "-nutrition"); a.openFolds.addAll(Arrays.asList("nutrients", "balance", "watch")); a.show(false); down(a, 2000); s(a, p + "-nutrition-open");
         a.goTab(5); s(a, p + "-settings"); for (String t : SettingsScreen.TOPICS) { a.setTopic = t; a.openFolds.add("aisles"); a.show(false); s(a, p + "-set-" + t); }
         for (String x : bad) System.out.println("LAYOUT " + x);
+        Assert.assertTrue(bad.toString(), bad.isEmpty());
     }
     @Test @Config(qualifiers = F) public void folded() throws Exception { all("f", "en", "light"); }
     @Test @Config(qualifiers = U) public void unfolded() throws Exception { all("u", "en", "light"); }
@@ -33,4 +34,17 @@ public class ScreensTest {
     @Test @Config(qualifiers = "it-" + U + "") public void unfoldedItalianDark() throws Exception { all("uid", "it", "dark"); }
     @Test @Config(qualifiers = UL, fontScale = 1.3f) public void landscapeBigText() throws Exception { all("ulb", "en", "light"); }
     @Test @Config(qualifiers = F, fontScale = 1.3f) public void foldedBigText() throws Exception { all("fb", "it", "dark"); }
+    /** Pages with hardly anything on them, on a phone, the unfolded Fold and a small tablet. */
+    void shortPages() throws Exception {
+        String only = System.getProperty("only", ""); Assume.assumeTrue(only.isEmpty() || Arrays.asList(only.split(",")).contains("short"));
+        MainActivity a = seeded("en", "light");
+        List<String> bad = new ArrayList<String>();
+        for (List<Slot> day : a.plan.days) for (Slot s : day) s.skip = !(day == a.plan.days.get(6) && s.meal.equals("L"));
+        a.prefs.savePlan(a.plan); a.prefs.saveFridge(new LinkedHashMap<String, FridgeItem>()); a.prefs.saveFreezer(new ArrayList<FrozenPortion>()); a.prefs.saveExtras(new ArrayList<String>());
+        for (int t : new int[]{0, 1, 2, 4, 3, 5}) { a.goTab(t); Harness.idle(); Harness.healthy(a); for (String x : Harness.layout(a, Harness.top(a))) bad.add(t + " " + x); }
+        Assert.assertTrue(bad.toString(), bad.isEmpty());
+    }
+    @Test @Config(qualifiers = F) public void shortPagesPhone() throws Exception { shortPages(); }
+    @Test @Config(qualifiers = "w690dp-h829dp-420dpi") public void shortPagesUnfolded() throws Exception { shortPages(); }
+    @Test @Config(qualifiers = "w600dp-h960dp-xhdpi") public void shortPagesTablet() throws Exception { shortPages(); }
 }

@@ -69,7 +69,8 @@ final class NutriScreen {
         LinearLayout sc = a.card(col);
         LinearLayout kr = a.row();
         kr.setGravity(Gravity.CENTER_VERTICAL);
-        boolean stack = a.getResources().getConfiguration().fontScale > 1.15f && a.widthDp() / (a.side != null ? 2 : 1) < 420;
+        int room = a.widthDp() / (a.side != null ? 2 : 1);
+        boolean stack = room < 320 || a.getResources().getConfiguration().fontScale > 1.15f && room < 420;
         if (stack) { kr.setOrientation(LinearLayout.VERTICAL); kr.setGravity(Gravity.CENTER_HORIZONTAL); }
         long left = Math.round(T.kcal - n.kcal);
         LinearLayout rl = a.box();
@@ -563,6 +564,8 @@ final class NutriScreen {
         final float dens = a.getResources().getDisplayMetrics().density;
         View v = new View(a) {
             final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            // its own height, whatever the layout offers: on a short page a plain View would stretch to fill the screen
+            @Override protected void onMeasure(int w, int h) { setMeasuredDimension(MeasureSpec.getSize(w), a.dp(avgFrac >= 0 ? 12 : 8)); }
             @Override protected void onDraw(android.graphics.Canvas c) {
                 float w = getWidth(), h = getHeight(), top = h - 8 * dens, r = 4 * dens;
                 p.setColor(P.line);
@@ -577,8 +580,6 @@ final class NutriScreen {
                 }
             }
         };
-        v.setLayoutParams(new LinearLayout.LayoutParams(-1, a.dp(avgFrac >= 0 ? 12 : 8)));
-        v.setMinimumHeight(a.dp(avgFrac >= 0 ? 12 : 8));
         return v;
     }
 

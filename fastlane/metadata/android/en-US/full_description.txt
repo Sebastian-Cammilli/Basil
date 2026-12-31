@@ -1,0 +1,34 @@
+Basil plans your week of meals, writes the shopping list and helps you use up what you already have. It works offline, in English and Italian, with no account, no ads and no tracking.
+
+PLAN
+• A weekly plan built around your diet, allergies, tastes, cooking time and work lunches
+• Swap a meal with one tap, choose any recipe, lock the ones you like
+• Cook once, eat again: extra portions for later in the week or for the freezer
+
+SHOP
+• One list in the order of your supermarket's aisles
+• Rough price estimates to compare common chains in Italy, with your own prices and receipts
+• Move what you bought to the kitchen in one tap
+
+COOK
+• Over 200 recipes, plus your own: type them in or import from a link
+• Step-by-step cook mode with timers
+• Amounts that scale to your servings or to what you have
+
+KITCHEN
+• Fridge, cupboard and freezer with use-by dates
+• Recipe ideas for food that needs using soon
+• Barcode scanning with Open Food Facts
+
+NUTRITION
+• Calories, protein, carbs, fat, fibre, salt, fruit and veg against your targets
+• Water and weight
+• Optional: steps, workouts, weight and water from Health Connect, and your logged meals sent back to it
+
+YOURS
+• Data stays on your phone. Optional backup files and sync with your own WebDAV server
+• Made for phones, foldables and tablets, light and dark, with a home screen widget
+
+Prices are estimates, not live offers. Basil isn't affiliated with any supermarket. Nutrition values are estimates per serving. Always check labels if you have an allergy.
+
+Basil is not a medical device and does not diagnose, treat, cure or prevent any medical condition. Ask a doctor or dietitian for medical or dietary advice.

@@ -1,6 +1,6 @@
 #!/bin/sh
 # The real app on a computer: Robolectric runs Android 8, 14 and 16 framework code on the JVM and draws real screenshots.
-#   sh tests/android/run.sh                 everything (about a minute, three parts side by side)
+#   sh tests/android/run.sh                 everything (one to two minutes, three parts side by side)
 #   sh tests/android/run.sh UpgradeTest     one class; ScreensTest:f,fi runs only those screen setups
 # Needs JDK 17+, aapt2, Maven once (to download Robolectric into build/robo) and sdk/android-34.jar + android-36.jar.
 # Screenshots land in build/robo/shots. This is not a phone: camera, notifications, Health Connect and the widget still need one.
@@ -26,7 +26,7 @@ CP="$O/stubs:$O/cfg:${L}build/classes"
 javac -nowarn -d $O/tests -cp "$CP:$A" $T/it/banta/basil/*.java 2>$O/javac.log || { cat $O/javac.log; exit 1; }
 OPEN=; for m in java.lang java.util java.io java.net java.nio java.lang.reflect sun.nio.ch java.text jdk.internal.access; do OPEN="$OPEN --add-opens java.base/$m=ALL-UNNAMED"; done
 export CP A OPEN O
-[ $# -gt 0 ] || set -- InteractTest UpgradeTest ScreensTest:f,fi ScreensTest:u,uid ScreensTest:ulb,fb
+[ $# -gt 0 ] || set -- InteractTest UpgradeTest ScreensTest:f,fi ScreensTest:u,uid ScreensTest:ulb,fb ScreensTest:short StoreShots
 printf '%s\n' "$@" | xargs -P 3 -I{} sh -c 'x={}; c=${x%%:*}; o=${x#$c}; o=${o#:}
   java -Xmx3g -XX:TieredStopAtLevel=1 -Donly=$o -Dshots=$O/shots -Drobolectric.offline=true -Drobolectric.usePreinstrumentedJars=false -Drobolectric.dependency.dir=$O/dep $OPEN \
     --add-opens java.desktop/java.awt.font=ALL-UNNAMED -cp "$O/tests:$CP:$A" org.junit.runner.JUnitCore it.banta.basil.$c > "$O/$x.log" 2>&1 && echo "ok      $x" || { echo "FAILED  $x (see $O/$x.log)"; exit 1; }'

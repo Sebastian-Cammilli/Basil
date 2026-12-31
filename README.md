@@ -24,8 +24,7 @@ Any failure stops the build. Signing passwords come from `BASIL_STORE_PASS`/`BAS
   only if Android 13 support matters; enable R8 (strings are looked up through the generated `StringIds`, so no keep rules are needed for them).
 - **targetSdk 36 consequences handled:** edge-to-edge insets (`MainActivity.applyInsets`), predictive back
   (`OnBackInvokedCallback`, only registered when Back stays inside the app), per-app language (`locales_config`).
-- **Google Play:** `USE_EXACT_ALARM` (kitchen timers) is restricted on Play to alarm/timer apps; fine for sideloading,
-  review it before publishing.
+- **Google Play:** `play/build_bundle.sh` makes the Play bundle, without `USE_EXACT_ALARM`. Forms, signing and listing: `play/README.md`.
 
 ## Code map
 

@@ -1096,4 +1096,11 @@
     <string name="you_can_change_all_of_this_later_in_sett">Puoi cambiare tutto più tardi nelle Impostazioni.</string>
     <string name="your_week_is_planned">La tua settimana è pronta</string>
     <string name="fruit_veg_2">frutta e verdura</string>
+    <string name="privacy_policy">Informativa sulla privacy</string>
+    <string name="basil_is_not_a_medical_device_and_does_n">Basil non è un dispositivo medico e non diagnostica, tratta, cura o previene alcuna condizione medica. Per consigli medici o dietetici rivolgiti a un medico o a un dietista.</string>
+    <string name="kitchen_timers_may_ring_a_few_minutes_la">I timer di cucina possono suonare con qualche minuto di ritardo quando Basil è chiusa</string>
+    <string name="allow_exact_timers">Consenti timer precisi</string>
+    <string name="ring_on_time_even_when_basil_is_closed">Suonare in orario anche con Basil chiusa?</string>
+    <string name="allow_alarms_reminders_for_basil_without">Consenti \"Sveglie e promemoria\" a Basil. Senza, un timer può suonare con qualche minuto di ritardo se chiudi l\'app.</string>
+    <string name="open_settings">Apri impostazioni</string>
 </resources>

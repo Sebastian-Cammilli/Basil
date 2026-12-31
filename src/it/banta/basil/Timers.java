@@ -18,7 +18,9 @@ import java.util.TreeMap;
 
 /**
  * Kitchen timers started from recipe steps. A counting-down notification while running, and an alarm-sound
- * notification when done. Uses exact alarms when the system allows them (USE_EXACT_ALARM on Android 13+).
+ * notification when done. Uses exact alarms when the system allows them (USE_EXACT_ALARM on Android 13+; the Google
+ * Play version can't have that permission and asks for "Alarms & reminders" instead). Without either, the timer still
+ * rings on time while Basil is running and may be a few minutes late when it isn't.
  */
 public class Timers extends BroadcastReceiver {
     static final String DONE = "it.banta.basil.TIMER_DONE", CANCEL = "it.banta.basil.TIMER_CANCEL", ADD1 = "it.banta.basil.TIMER_ADD1";
@@ -43,7 +45,9 @@ public class Timers extends BroadcastReceiver {
 
     static void cancel(Context c, String label) {
         int id = idFor(label);
-        ((AlarmManager) c.getSystemService(Context.ALARM_SERVICE)).cancel(pi(c, DONE, id, label));
+        AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+        am.cancel(pi(c, DONE, id, label));
+        dropLocal(am, id);
         ((NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE)).cancel(id);
         running(c).edit().remove(label).apply();
     }
@@ -73,6 +77,18 @@ public class Timers extends BroadcastReceiver {
         return PendingIntent.getBroadcast(c, id + (CANCEL.equals(action) ? 100000 : ADD1.equals(action) ? 200000 : 0), i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
+    static boolean precise(Context c) {
+        return Build.VERSION.SDK_INT < 31 || ((AlarmManager) c.getSystemService(Context.ALARM_SERVICE)).canScheduleExactAlarms();
+    }
+
+    /** Exact alarms that live only as long as the app process: they need no permission. */
+    private static final Map<Integer, AlarmManager.OnAlarmListener> LOCAL = new java.util.HashMap<Integer, AlarmManager.OnAlarmListener>();
+
+    private static void dropLocal(AlarmManager am, int id) {
+        AlarmManager.OnAlarmListener l = LOCAL.remove(id);
+        if (l != null) am.cancel(l);
+    }
+
     /** Starts (or restarts) a labelled timer. Returns false if notifications are blocked. */
     static boolean start(Context c, int minutes, String label) { return startAt(c, System.currentTimeMillis() + minutes * 60000L, label); }
 
@@ -83,9 +99,24 @@ public class Timers extends BroadcastReceiver {
         int minutes = (int) Math.max(1, Math.round((end - System.currentTimeMillis()) / 60000.0));
         AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
         PendingIntent done = pi(c, DONE, id, label);
-        boolean exact = Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms();
-        if (exact) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, end, done);
-        else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, end, done);
+        dropLocal(am, id);
+        if (precise(c)) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, end, done);
+        else {
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, end, done);   // the safety net if Basil is closed
+            final Context app = c.getApplicationContext();
+            final PendingIntent net = done;
+            final int fid = id;
+            final String fl = label;
+            AlarmManager.OnAlarmListener l = new AlarmManager.OnAlarmListener() {
+                public void onAlarm() {
+                    LOCAL.remove(fid);
+                    ((AlarmManager) app.getSystemService(Context.ALARM_SERVICE)).cancel(net);
+                    ring(app, fid, fl);
+                }
+            };
+            LOCAL.put(id, l);
+            am.setExact(AlarmManager.RTC_WAKEUP, end, "basil-timer", l, new android.os.Handler(android.os.Looper.getMainLooper()));
+        }
         if (!canNotify(c)) return false;
         PendingIntent open = PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification n = new Notification.Builder(c, RUNNING)
@@ -114,8 +145,15 @@ public class Timers extends BroadcastReceiver {
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (CANCEL.equals(intent.getAction())) { cancel(c, label); return; }
         if (ADD1.equals(intent.getAction())) { addMinute(c, label); return; }
-        if (!DONE.equals(intent.getAction()) || !canNotify(c)) return;
+        if (!DONE.equals(intent.getAction())) return;
+        dropLocal((AlarmManager) c.getSystemService(Context.ALARM_SERVICE), id);
+        ring(c, id, label);
+    }
+
+    static void ring(Context c, int id, String label) {
+        if (!canNotify(c)) return;
         channels(c);
+        NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         PendingIntent open = PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification n = new Notification.Builder(c, RINGING)
                 .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)

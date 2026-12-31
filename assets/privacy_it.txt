@@ -1,0 +1,32 @@
+# Informativa sulla privacy di Basil
+Ultimo aggiornamento: 31 dicembre 2026. Riguarda l'app Basil per Android (it.banta.basil), realizzata dallo sviluppatore indicato nelle sue pagine Google Play e GitHub.
+
+# In breve
+Basil non ha account, pubblicità, statistiche o tracciamento, e lo sviluppatore non gestisce alcun server e non riceve i tuoi dati. Piani, diario alimentare, peso, ricette e impostazioni sono salvati sul tuo telefono. I dati escono dal telefono solo nei casi elencati qui sotto.
+
+# Dati sulla salute
+Con il tuo permesso, Basil legge passi, calorie attive, allenamenti, peso e acqua da Health Connect (per esempio da Samsung Health o da un orologio). Li usa solo sul telefono, per mostrarti la giornata e, se vuoi, per adattare il tuo obiettivo di calorie.
+Con il tuo permesso, Basil scrive in Health Connect i pasti e l'acqua che registri, così possono mostrarli le altre app che hai autorizzato.
+Il peso che registri o che viene letto resta nella memoria di Basil e fa parte dei tuoi backup. I dati sulla salute non vengono mai venduti, usati per la pubblicità o inviati allo sviluppatore. Puoi togliere l'accesso in qualsiasi momento in Health Connect.
+
+# Cosa può uscire dal telefono
+Negozi vicini: quando tocchi "Trova negozi vicini", la tua posizione approssimativa viene inviata al servizio di ricerca di OpenStreetMap overpass-api.de per trovare i supermercati. Il risultato e quella posizione restano sul telefono, non allo sviluppatore.
+Codici a barre: quando scansioni o scrivi un codice che Basil non conosce ancora, il codice viene inviato a Open Food Facts (world.openfoodfacts.org).
+Importazione di ricette: quando importi una ricetta da un link, Basil scarica quella pagina web.
+Offerte e mappe: si aprono nel browser o nell'app di mappe, che hanno le proprie informative.
+Come per ogni richiesta su internet, questi servizi vedono il tuo indirizzo IP.
+Sincronizzazione: se imposti la sincronizzazione WebDAV, una copia dei tuoi dati di Basil, diario alimentare e peso compresi, viene inviata al server che indichi. Basil usa una connessione cifrata (https), tranne verso un indirizzo della tua rete privata se lo permetti.
+Backup: un file di backup esportato va dove scegli tu, e puoi proteggerlo con una passphrase.
+Backup di Android: se nelle impostazioni del telefono è attivo il backup di Google, Android può includere i dati di Basil nel tuo backup Google. Puoi disattivarlo lì.
+
+# Fotocamera e notifiche
+La fotocamera serve solo a leggere i codici a barre. Le immagini sono elaborate sul telefono e mai salvate o inviate. Le notifiche servono per i promemoria e i timer che attivi.
+
+# Conservazione e cancellazione
+I dati restano finché non li cancelli in Basil o non svuoti la memoria dell'app. Disinstallare Basil li elimina dal telefono. File esportati, copie di sincronizzazione, backup Google e dati in Health Connect vanno cancellati dove si trovano.
+
+# Minori
+Basil non è rivolta ai bambini.
+
+# Contatti e modifiche
+Domande: usa l'indirizzo di contatto nella pagina Google Play di Basil, oppure apri una segnalazione su https://github.com/Sebastian-Cammilli/Basil/issues (le segnalazioni sono pubbliche: non inserire dati personali). Le modifiche a questa informativa vengono pubblicate in questa pagina e nell'app.

@@ -54,6 +54,7 @@ class Harness {
             if (y != null && t.length() > 0) { if (t.getHeight() > 0 && y.getHeight() > t.getHeight() - t.getPaddingTop() - t.getPaddingBottom() + 3 && !(t instanceof EditText)) l.add("clipped: " + name(v));
                 if (y.getLineCount() > 3 && t.length() < y.getLineCount() * 7) l.add("squeezed: " + name(v)); if (t.getWidth() == 0) l.add("zero width: " + name(v)); } }
         if (v.hasOnClickListeners() && v.getHeight() > 0 && (v.getHeight() < a.dp(34) || v.getWidth() < a.dp(34))) l.add("small target " + Math.round(v.getWidth() * 100 / a.dp(100)) + "x" + Math.round(v.getHeight() * 100 / a.dp(100)) + ": " + name(v));
+        if (!(v instanceof ViewGroup) && v.getWidth() > a.dp(20) && v.getHeight() > a.dp(300) && !(v instanceof TextView)) l.add("stretched to " + v.getHeight() + "px: " + name(v));
         if (v instanceof HorizontalScrollView) hs = true;
         if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) check(a, ((ViewGroup) v).getChildAt(i), l, win, hs);
     }

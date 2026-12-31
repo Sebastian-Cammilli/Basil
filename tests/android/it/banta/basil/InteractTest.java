@@ -90,4 +90,25 @@ public class InteractTest {
         }
         a.prefs.saveCustom(a.prefs.loadCustom()); Assert.assertEquals("still there after saving", 2, a.prefs.loadCustom().size()); Assert.assertFalse(a.prefs.loadCustom().get(0).unverified.isEmpty());
     }
+    /** Play version: no exact-alarm permission. The timer still rings on time while Basil runs, once, and Cancel really cancels. */
+    @Test public void timersWithoutExactAlarms() {
+        Shadows.shadowOf(a.getApplication()).grantPermissions("android.permission.POST_NOTIFICATIONS");
+        android.app.AlarmManager am = (android.app.AlarmManager) a.getSystemService("alarm"); android.app.NotificationManager nm = (android.app.NotificationManager) a.getSystemService("notification"); ShadowNotificationManager sn = Shadows.shadowOf(nm);
+        for (boolean ok : new boolean[]{false, true}) {
+            ShadowAlarmManager.setCanScheduleExactAlarms(ok); Assert.assertEquals(ok, Timers.precise(a)); int before = Shadows.shadowOf(am).getScheduledAlarms().size(), id = Timers.idFor("Pasta");
+            Timers.start(a, 5, "Pasta"); Assert.assertEquals(ok ? 1 : 2, Shadows.shadowOf(am).getScheduledAlarms().size() - before); Assert.assertEquals(Timers.RUNNING, sn.getNotification(id).getChannelId());
+            Timers.addMinute(a, "Pasta"); Assert.assertEquals("no leftovers after +1", ok ? 1 : 2, Shadows.shadowOf(am).getScheduledAlarms().size() - before);
+            Timers.cancel(a, "Pasta"); Assert.assertEquals(before, Shadows.shadowOf(am).getScheduledAlarms().size()); Assert.assertNull(sn.getNotification(id));
+        }
+        ShadowAlarmManager.setCanScheduleExactAlarms(false); int before = Shadows.shadowOf(am).getScheduledAlarms().size(); Timers.start(a, 5, "Rice");
+        for (ShadowAlarmManager.ScheduledAlarm x : Shadows.shadowOf(am).getScheduledAlarms()) if (x.onAlarmListener != null) { x.onAlarmListener.onAlarm(); break; }
+        Assert.assertEquals(Timers.RINGING, sn.getNotification(Timers.idFor("Rice")).getChannelId());
+        for (ShadowAlarmManager.ScheduledAlarm x : Shadows.shadowOf(am).getScheduledAlarms()) if (x.operation != null) Assert.assertNotEquals("no second ring", Timers.DONE, Shadows.shadowOf(x.operation).getSavedIntent().getAction());
+        a.goTab(2); a.startTimer(3, "Tea"); Harness.idle(); android.app.AlertDialog d = (android.app.AlertDialog) ShadowDialog.getLatestDialog(); Assert.assertTrue(d.isShowing()); d.getButton(-1).performClick(); Harness.idle();
+        android.content.Intent i = Shadows.shadowOf(a).getNextStartedActivity(); Assert.assertEquals("android.settings.REQUEST_SCHEDULE_EXACT_ALARM", i.getAction());
+        a.startTimer(4, "Tea"); Harness.idle(); Assert.assertFalse("asked once", ShadowDialog.getLatestDialog().isShowing()); ShadowAlarmManager.setCanScheduleExactAlarms(true);
+    }
+    @Test public void privacyInBothLanguages() {
+        for (String l : new String[]{"en", "it"}) { a.S.lang = l; a.save(); Strings.reset(); HealthRationale h = Robolectric.buildActivity(HealthRationale.class).setup().get(); String t = Harness.texts(h.getWindow().getDecorView()); Assert.assertTrue(t, t.contains(l.equals("it") ? "Informativa sulla privacy" : "Basil privacy policy") && t.contains("overpass-api.de") && !t.contains("# ")); h.finish(); }
+    }
 }

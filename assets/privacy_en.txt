@@ -1,0 +1,32 @@
+# Basil privacy policy
+Last updated: 31 December 2026. It covers the Basil app for Android (it.banta.basil), made by the developer named on its Google Play and GitHub pages.
+
+# In short
+Basil has no accounts, ads, analytics or tracking, and the developer runs no server and receives none of your data. Your plans, food log, weight, recipes and settings are stored on your phone. Data leaves the phone only in the cases listed below.
+
+# Health data
+With your permission, Basil reads steps, active calories, workouts, weight and water from Health Connect (for example from Samsung Health or a watch). It uses them only on your phone, to show your day and, if you choose, to adjust your calorie target.
+With your permission, Basil writes the meals and water you log to Health Connect, so other apps you have allowed can show them.
+Weight you record or read is kept in Basil's own storage and is part of your backups. Health data is never sold, used for advertising, or sent to the developer. You can remove access at any time in Health Connect.
+
+# What can leave your phone
+Nearby shops: when you tap "Find shops near me", your approximate location is sent to the OpenStreetMap search service overpass-api.de to find supermarkets. The result and that location are kept on your phone, not by the developer.
+Barcodes: when you scan or type a product code that Basil doesn't know yet, the code is sent to Open Food Facts (world.openfoodfacts.org).
+Recipe import: when you import a recipe from a link, Basil downloads that web page.
+Shop offers and maps: these open in your browser or maps app, which have their own privacy policies.
+As with any internet request, these services see your IP address.
+Sync: if you set up WebDAV sync, a copy of your Basil data, food log and weight included, is sent to the server you enter. Basil uses an encrypted connection (https), except to an address on your own private network if you allow it.
+Backups: a backup file you export goes where you choose, and you can lock it with a passphrase.
+Android backup: if Google backup is on in your phone's settings, Android may include Basil's data in your own Google backup. You can turn this off there.
+
+# Camera and notifications
+The camera is used only to read barcodes. Pictures are processed on the phone and never saved or sent. Notifications are used for the reminders and timers you turn on.
+
+# Keeping and deleting data
+Your data stays until you delete it in Basil or clear the app's storage. Uninstalling Basil removes it from the phone. Delete exported files, sync copies, Google backups and records in Health Connect where they are kept.
+
+# Children
+Basil is not directed at children.
+
+# Contact and changes
+Questions: use the contact address on Basil's Google Play page, or open an issue at https://github.com/Sebastian-Cammilli/Basil/issues (issues are public, so don't include personal data). Changes to this policy are published on this page and in the app.

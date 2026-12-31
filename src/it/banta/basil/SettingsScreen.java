@@ -715,6 +715,8 @@ abstract class SettingsScreen extends RecipeScreen {
         c.addView(t("Basil " + BuildInfo.VERSION, 16, P.text, true));
         c.addView(t(trf("%d recipes · works offline", Data.RECIPES.size()), 14, P.sub, false), topMargin(2));
         c.addView(t(tr("Everything stays on this phone unless you set up sync."), 14, P.sub, false), topMargin(6));
+        c.addView(t(tr("Basil is not a medical device and does not diagnose, treat, cure or prevent any medical condition. Ask a doctor or dietitian for medical or dietary advice."), 13, P.sub, false), topMargin(6));
+        c.addView(smallButton(tr("Privacy policy"), new View.OnClickListener() { public void onClick(View v) { startActivity(new Intent(SettingsScreen.this, HealthRationale.class)); } }), wrapTop(8));
     }
 
     static String hhmm(int minutes) { return String.format(Locale.ROOT, "%02d:%02d", minutes / 60, minutes % 60); }
@@ -1009,6 +1011,10 @@ abstract class SettingsScreen extends RecipeScreen {
                 catch (Exception e) { toast(tr("No app can open this")); }
             }
         }), wrapTop(4));
+        if (!Timers.precise(this)) {
+            c.addView(t("• " + tr("Kitchen timers may ring a few minutes late when Basil is closed"), 13, P.text, false), topMargin(6));
+            c.addView(smallButton(tr("Allow exact timers"), new View.OnClickListener() { public void onClick(View v) { openPreciseTimers(); } }), wrapTop(4));
+        }
         c.addView(t((next > 0 ? trf("Next reminder: %s", df.format(new Date(next))) : tr("No daily reminders on")), 13, P.text, false), topMargin(6));
         if (Sync.configured(this)) {
             long last = Sync.last(this);

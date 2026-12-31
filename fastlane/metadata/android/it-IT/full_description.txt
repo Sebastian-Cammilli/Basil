@@ -1,0 +1,34 @@
+Basil pianifica i pasti della settimana, scrive la lista della spesa e ti aiuta a usare quello che hai già. Funziona offline, in italiano e in inglese, senza account, pubblicità o tracciamento.
+
+PIANO
+• Un piano settimanale costruito su dieta, allergie, gusti, tempo in cucina e pranzi al lavoro
+• Cambia un pasto con un tocco, scegli qualsiasi ricetta, blocca quelle che ti piacciono
+• Cucini una volta, mangi due: porzioni extra per i giorni dopo o per il freezer
+
+SPESA
+• Una sola lista, nell'ordine delle corsie del tuo supermercato
+• Stime dei prezzi per confrontare le catene più comuni in Italia, con i tuoi prezzi e scontrini
+• Quello che hai comprato passa in dispensa con un tocco
+
+CUCINA
+• Oltre 200 ricette, più le tue: scrivile o importale da un link
+• Modalità cucina passo passo con i timer
+• Quantità adattate alle porzioni o a quello che hai
+
+DISPENSA
+• Frigo, dispensa e freezer con le date di scadenza
+• Idee per gli alimenti da usare presto
+• Lettura dei codici a barre con Open Food Facts
+
+NUTRIZIONE
+• Calorie, proteine, carboidrati, grassi, fibre, sale, frutta e verdura rispetto ai tuoi obiettivi
+• Acqua e peso
+• Facoltativo: passi, allenamenti, peso e acqua da Health Connect, e i pasti registrati inviati a Health Connect
+
+TUOI
+• I dati restano sul telefono. Backup su file e sincronizzazione con il tuo server WebDAV, se vuoi
+• Per telefoni, pieghevoli e tablet, tema chiaro e scuro, con widget per la schermata Home
+
+I prezzi sono stime, non offerte in tempo reale. Basil non è affiliata ad alcun supermercato. I valori nutrizionali sono stime per porzione. In caso di allergie controlla sempre le etichette.
+
+Basil non è un dispositivo medico e non diagnostica, tratta, cura o previene alcuna condizione medica. Per consigli medici o dietetici rivolgiti a un medico o a un dietista.

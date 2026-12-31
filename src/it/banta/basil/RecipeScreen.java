@@ -613,6 +613,7 @@ abstract class RecipeScreen extends ShopScreen {
         if (Timers.canNotify(this)) {
             Timers.start(this, minutes, label);
             toast(trf("Timer set: %s", timeLabel(minutes)));
+            askPreciseTimers();
             return;
         }
         if (android.os.Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, REQ_NOTIFY);
@@ -626,6 +627,19 @@ abstract class RecipeScreen extends ShopScreen {
         } catch (Exception e) {
             toast(tr("No clock app can set timers"));
         }
+    }
+
+    /** Google Play version only: the system switch for exact timers starts off. Asked once, after the timer has started. */
+    void askPreciseTimers() {
+        if (Timers.precise(this) || Timers.running(this).getBoolean("asked", false)) return;
+        Timers.running(this).edit().putBoolean("asked", true).apply();
+        confirm(tr("Ring on time even when Basil is closed?"), tr("Allow \"Alarms & reminders\" for Basil. Without it, a timer may ring a few minutes late if you close the app."), tr("Open settings"),
+                new Runnable() { public void run() { openPreciseTimers(); } });
+    }
+
+    void openPreciseTimers() {
+        try { startActivity(new Intent("android.settings.REQUEST_SCHEDULE_EXACT_ALARM", android.net.Uri.parse("package:" + getPackageName()))); }
+        catch (Exception e) { toast(tr("No app can open this")); }
     }
 
     /** Scale the whole recipe from the amount of one ingredient you actually have. */
