@@ -89,7 +89,7 @@ abstract class CookScreen extends EditorScreen {
                 long now = System.currentTimeMillis();
                 for (int i = 0; i < left.size(); i++) {
                     long s = Math.max(0, (ends.get(i) - now + 999) / 1000);
-                    left.get(i).setText(s == 0 ? "⏰ 0:00" : String.format(java.util.Locale.ROOT, "%d:%02d", s / 60, s % 60));
+                    left.get(i).setText(s == 0 ? "0:00" : String.format(java.util.Locale.ROOT, "%d:%02d", s / 60, s % 60));
                 }
                 bar.postDelayed(this, 1000);
             }
@@ -112,10 +112,7 @@ abstract class CookScreen extends EditorScreen {
 
         LinearLayout top = row();
         top.setGravity(Gravity.CENTER_VERTICAL);
-        TextView x = t("✕", 22, fg, true);
-        x.setPadding(dp(4), dp(6), dp(16), dp(6));
-        x.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { cookRid = null; show(false); } });
-        top.addView(x);
+        top.addView(iconBtn(R.drawable.ic_close, tr("Close"), fg, new View.OnClickListener() { public void onClick(View v) { cookRid = null; show(false); } }));
         TextView ttl = t(Data.name(r), 17, fg, true);
         ttl.setSingleLine(true);
         ttl.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -209,7 +206,7 @@ abstract class CookScreen extends EditorScreen {
         if (!times.isEmpty()) {
             FlowLayout tf = new FlowLayout(this, dp(10));
             for (final int mins : times) {
-                TextView tb = t("⏱  " + timeLabel(mins), 20, P.onPrimary, true);
+                TextView tb = t(timeLabel(mins), 20, P.onPrimary, true);
                 tb.setPadding(dp(18), dp(12), dp(18), dp(12));
                 tb.setBackground(ripple(P.primary, 26));
                 tb.setOnClickListener(new View.OnClickListener() {

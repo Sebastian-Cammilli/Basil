@@ -38,7 +38,7 @@ final class NutriScreen {
 
     void build(LinearLayout col) {
         final Pal P = a.P;
-        a.header(col, tr("Nutrition"), tr("Track what you eat and keep your meals balanced."));
+        a.title(tr("Nutrition"), null);
         final Health.Day hd = Health.available() ? Health.cached(a, Nutrition.dayKey(day)) : null;
         final Nutrition.Targets T = hd == null ? Nutrition.targets(a.S) : Nutrition.targets(a.S, hd.activeKcal, hd.exMinutes, hd.strength);
         autoSync();
@@ -48,20 +48,16 @@ final class NutriScreen {
         final boolean isToday = key.equals(Nutrition.dayKey(System.currentTimeMillis()));
         LinearLayout nav = a.row();
         nav.setGravity(Gravity.CENTER_VERTICAL);
-        TextView prev = a.t("‹", 26, P.primary, true);
-        prev.setPadding(a.dp(14), 0, a.dp(14), a.dp(2));
-        prev.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { day -= DAY; a.show(true); } });
-        nav.addView(prev);
-        String lbl = (isToday ? tr("Today") + ", " : "") + new SimpleDateFormat("EEEE d MMMM", loc()).format(new Date(day));
-        TextView dl = a.t(lbl, 16, P.text, true);
+        nav.addView(a.iconBtn(R.drawable.ic_back, tr("Previous day"), new View.OnClickListener() { public void onClick(View v) { day -= DAY; a.show(true); } }));
+        TextView dl = a.t(isToday ? tr("Today") : new SimpleDateFormat("EEEE d MMMM", loc()).format(new Date(day)), 16, P.text, true);
         dl.setGravity(Gravity.CENTER);
+        dl.setMinHeight(a.dp(44));
         dl.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { day = System.currentTimeMillis(); a.show(true); } });
         nav.addView(dl, a.weight());
-        TextView next = a.t("›", 26, isToday ? P.line : P.primary, true);
-        next.setPadding(a.dp(14), 0, a.dp(14), a.dp(2));
-        if (!isToday) next.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { day += DAY; a.show(true); } });
+        View next = a.iconBtn(R.drawable.ic_next, tr("Next day"), new View.OnClickListener() { public void onClick(View v) { day += DAY; a.show(true); } });
+        if (isToday) next.setVisibility(View.INVISIBLE);
         nav.addView(next);
-        col.addView(nav, a.topMargin(4));
+        a.under.addView(nav);
 
         final List<Nutrition.Entry> log = a.prefs.foodLog();
         Nutrition.Nut n = Nutrition.total(log, key);
@@ -69,109 +65,82 @@ final class NutriScreen {
         final Nutrition.Nut avg = Nutrition.weekAverage(log, day, avgDays);
         final boolean showAvg = avgDays[0] >= 2;
 
-        // ---- totals
+        // ---- totals: energy, the three macros and water; the rest folds away
         LinearLayout sc = a.card(col);
         LinearLayout kr = a.row();
         kr.setGravity(Gravity.CENTER_VERTICAL);
         long left = Math.round(T.kcal - n.kcal);
-        Look.Ring ring = new Look.Ring(a, (float) (n.kcal / T.kcal), P.line, n.kcal > T.kcal * 1.1 ? P.warn : P.primary, P.text, P.sub,
-                String.valueOf(Math.round(n.kcal)), "/ " + T.kcal + " kcal");
-        kr.addView(ring, new LinearLayout.LayoutParams(a.fdp(120), a.fdp(120)));
-        kr.addView(a.space(14));
-        LinearLayout kt = new LinearLayout(a);
-        kt.setOrientation(LinearLayout.VERTICAL);
-        kt.addView(a.t(left >= 0 ? trf("%d left", left) : trf("%d over", -left), 22, left >= 0 ? P.primary : P.warn, true));
-        kt.addView(a.t(tr("kcal for today"), 12, P.sub, false));
-        if (showAvg) kt.addView(a.t(trf("7-day average %d kcal", Math.round(avg.kcal)), 12, P.sub, false));
-        if (T.dayType == 1) kt.addView(a.t("🏋️ " + tr("Training day targets"), 12, P.primary, true), a.topMargin(4));
-        else if (T.dayType == 0) kt.addView(a.t("🛋 " + tr("Rest day targets"), 12, P.sub, true), a.topMargin(4));
-        kt.addView(a.t(breakdownLine(hd), 11, P.sub, false), a.topMargin(4));
-        LinearLayout mini = a.row();
-        mini.addView(miniStat(Math.round(n.prot) + "g", tr("Protein"), P.primary), a.weight());
-        mini.addView(miniStat(Math.round(n.carb) + "g", tr("Carbs"), P.gold), a.weight());
-        mini.addView(miniStat(Math.round(n.fat) + "g", tr("Fat"), P.warn), a.weight());
-        kt.addView(mini, a.topMargin(10));
+        LinearLayout rl = a.box();
+        rl.setGravity(Gravity.CENTER_HORIZONTAL);
+        rl.addView(new Look.Ring(a, (float) (n.kcal / T.kcal), P.line, n.kcal > T.kcal * 1.1 ? P.warn : P.primary, P.text, P.sub,
+                String.valueOf(Math.round(n.kcal)), trf("of %d", T.kcal)), new LinearLayout.LayoutParams(a.dp(100), a.dp(100)));
+        rl.addView(a.t(left >= 0 ? trf("%d left", left) : trf("%d over", -left), 13, left >= 0 ? P.primary : P.warn, true), a.wrapTop(4));
+        kr.addView(rl);
+        kr.addView(a.space(16));
+        LinearLayout kt = a.box();
+        kt.addView(macro(tr("Protein"), n.prot, T.protMin, 0, "g", 'm', showAvg ? avg.prot : -1));
+        kt.addView(macro(tr("Carbs"), n.carb, T.carbLo, T.carbHi, "g", 'r', showAvg ? avg.carb : -1), a.topMargin(8));
+        kt.addView(macro(tr("Fat"), n.fat, T.fatLo, T.fatHi, "g", 'r', showAvg ? avg.fat : -1), a.topMargin(8));
         kr.addView(kt, a.weight());
         sc.addView(kr);
-        adaptiveRow(sc, log);
-        sc.addView(macro(tr("Protein"), n.prot, T.protMin, 0, "g", 'm', showAvg ? avg.prot : -1), a.topMargin(16));
-        sc.addView(macro(tr("Carbs"), n.carb, T.carbLo, T.carbHi, "g", 'r', showAvg ? avg.carb : -1), a.topMargin(8));
-        sc.addView(macro(tr("Fat"), n.fat, T.fatLo, T.fatHi, "g", 'r', showAvg ? avg.fat : -1), a.topMargin(8));
-        sc.addView(macro(tr("Fibre"), n.fibre, T.fibreMin, 0, "g", 'm', showAvg ? avg.fibre : -1), a.topMargin(8));
-        sc.addView(macro(tr("Sugars"), n.sugar, T.sugarMax, 0, "g", 'x', showAvg ? avg.sugar : -1), a.topMargin(8));
-        sc.addView(macro(tr("Salt"), n.salt, T.saltMax, 0, "g", 'x', showAvg ? avg.salt : -1), a.topMargin(8));
-        sc.addView(macro(tr("Fruit & veg"), n.fv / 80.0, T.fvMin / 80.0, 0, tr("portions"), 'm', showAvg ? avg.fv / 80.0 : -1), a.topMargin(8));
+        if (T.dayType >= 0) sc.addView(a.t(T.dayType == 1 ? tr("Training day targets") : tr("Rest day targets"), 13, P.primary, true), a.topMargin(8));
 
-        // water
         final int w = a.prefs.water(key);
-        LinearLayout wr = a.row();
-        wr.setGravity(Gravity.CENTER_VERTICAL);
-        StringBuilder drops = new StringBuilder();
-        for (int i = 0; i < Math.max(T.water, w); i++) drops.append(i < w ? "💧" : "○");
-        wr.addView(a.t(tr("Water") + "  " + w + "/" + T.water, 14, P.text, true));
-        wr.addView(a.t("  " + drops, 13, P.primary, false), a.weight());
-        TextView minus = roundBtn("−"), plus = roundBtn("+");
-        minus.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
-            if (w > 0) { a.prefs.saveWater(key, w - 1); if (a.S.hcMeals) Health.deleteWater(a, key, w); a.show(true); } } });
-        plus.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
-            a.prefs.saveWater(key, w + 1); if (a.S.hcMeals) Health.writeWater(a, key, w + 1); a.show(true); } });
-        wr.addView(minus, new LinearLayout.LayoutParams(a.fdp(36), a.fdp(36)));
-        wr.addView(a.space(6));
-        wr.addView(plus, new LinearLayout.LayoutParams(a.fdp(36), a.fdp(36)));
-        sc.addView(wr, a.topMargin(12));
-        sc.addView(a.t(tr("One glass ≈ 250 ml."), 11, P.sub, false));
-        gapCard(col, log, T);
+        LinearLayout wl = a.box();
+        wl.addView(new View(a), new LinearLayout.LayoutParams(1, a.dp(6)));
+        LinearLayout wr = a.item(wl, null);
+        wr.addView(a.icon(R.drawable.ic_drop, P.primary, 22));
+        wr.addView(a.space(10));
+        wr.addView(a.t(tr("Water") + " · " + w + " / " + T.water, 15, P.text, false), a.weight());
+        wr.addView(a.stepper(w, 0, 40, "", "", new MainActivity.Stepper() {
+            public void set(int v) {
+                a.prefs.saveWater(key, v);
+                if (a.S.hcMeals) { if (v < w) Health.deleteWater(a, key, w); else Health.writeWater(a, key, v); }
+                a.show(true);
+            }
+        }));
+        sc.addView(wl);
 
-        watchCard(a.side(col), hd, T);
+        LinearLayout nb = a.fold(col, "nutrients", tr("All nutrients"), tr("Fibre") + " " + Math.round(n.fibre) + " g · " + tr("Salt") + " " + Nutrition.one(n.salt) + " g · " + trf("%s portions fruit & veg", Nutrition.portions(n.fv)));
+        if (nb != null) {
+            nb.addView(macro(tr("Fibre"), n.fibre, T.fibreMin, 0, "g", 'm', showAvg ? avg.fibre : -1), a.topMargin(4));
+            nb.addView(macro(tr("Sugars"), n.sugar, T.sugarMax, 0, "g", 'x', showAvg ? avg.sugar : -1), a.topMargin(8));
+            nb.addView(macro(tr("Salt"), n.salt, T.saltMax, 0, "g", 'x', showAvg ? avg.salt : -1), a.topMargin(8));
+            nb.addView(macro(tr("Fruit & veg"), n.fv / 80.0, T.fvMin / 80.0, 0, tr("portions"), 'm', showAvg ? avg.fv / 80.0 : -1), a.topMargin(8));
+            if (showAvg) nb.addView(a.t(trf("7-day average %d kcal", Math.round(avg.kcal)) + " · " + trf("Marks show your 7-day average (%d days logged).", avgDays[0]), 12, P.sub, false), a.topMargin(8));
+            nb.addView(a.t(breakdownLine(hd), 12, P.sub, false), a.topMargin(4));
+            nb.addView(a.t(tr("One glass ≈ 250 ml."), 12, P.sub, false), a.topMargin(2));
+        }
 
         // ---- from the plan
         final int pd = Nutrition.planDay(a.plan, day);
         if (pd >= 0) {
-            a.section(col, "📅 " + tr("Planned for this day"));
-            LinearLayout pc = a.card(col);
             final List<Slot> todo = new ArrayList<Slot>();
-            for (final Slot sl : a.plan.days.get(pd)) {
-                final Recipe r = Nutrition.recipe(sl);
-                LinearLayout row = a.row();
-                row.setGravity(Gravity.CENTER_VERTICAL);
-                row.setPadding(0, a.dp(5), 0, a.dp(5));
-                LinearLayout tt = new LinearLayout(a);
-                tt.setOrientation(LinearLayout.VERTICAL);
-                tt.addView(a.t(Data.mealName(sl.meal), 12, P.sub, false));
-                tt.addView(a.t(r == null ? tr("skipped") : Data.name(r), 15, r == null ? P.sub : P.text, false));
-                if (r != null) tt.addView(a.t(Math.round(r.kcal) + " kcal · " + tr("P") + " " + Math.round(r.prot) + " g · " + trf("%s portions fruit & veg", Nutrition.portions(r.fv)), 12, P.sub, false));
-                row.addView(tt, a.weight());
-                if (r != null) {
-                    final String ref = Nutrition.planRef(a.plan, pd, sl.meal);
-                    final boolean done = Nutrition.logged(log, ref);
-                    if (!done) todo.add(sl);
-                    TextView b = a.chip(done ? "✓ " + tr("Eaten") : tr("Eaten?"), done);
-                    b.setOnClickListener(new View.OnClickListener() {
-                        public void onClick(View v) {
-                            if (done) { removeRef(log, ref); a.prefs.saveFoodLog(log); a.show(true); }
-                            else eatenDialog(log, r, sl.meal, key, ref);
-                        }
-                    });
-                    row.addView(b);
+            for (Slot sl : a.plan.days.get(pd)) if (Nutrition.recipe(sl) != null && !Nutrition.logged(log, Nutrition.planRef(a.plan, pd, sl.meal))) todo.add(sl);
+            if (!todo.isEmpty()) {
+                a.head(col, isToday ? tr("Planned today") : tr("Planned"), todo.size() < 2 ? null : a.ib(R.drawable.ic_check, tr("Log all as eaten"), Ui.LINK, new View.OnClickListener() {
+                    public void onClick(View v) { logSlots(pd, todo); }
+                }));
+                LinearLayout pc = a.card(col);
+                pc.setPadding(a.dp(14), a.dp(2), a.dp(10), a.dp(2));
+                for (final Slot sl : todo) {
+                    final Recipe r = Nutrition.recipe(sl);
+                    LinearLayout row = a.item(pc, null);
+                    LinearLayout tt = a.box();
+                    tt.addView(a.t(Data.mealName(sl.meal), 13, P.sub, false));
+                    tt.addView(a.t(Data.name(r), 15, P.text, false));
+                    row.addView(tt, a.weight());
+                    row.addView(a.ib(R.drawable.ic_check, tr("Eaten"), Ui.SMALL, new View.OnClickListener() {
+                        public void onClick(View v) { eatenDialog(log, r, sl.meal, key, Nutrition.planRef(a.plan, pd, sl.meal)); }
+                    }));
                 }
-                pc.addView(row);
             }
-            if (todo.size() > 1) pc.addView(a.smallButton("✓  " + tr("Log all as eaten"), new View.OnClickListener() {
-                public void onClick(View v) {
-                    for (Slot sl : todo) {
-                        Recipe r = Nutrition.recipe(sl);
-                        if (r != null) add(log, Nutrition.fromRecipe(r, 1, sl.meal, key, Nutrition.planRef(a.plan, pd, sl.meal)));
-                    }
-                    a.prefs.saveFoodLog(log); a.show(true);
-                }
-            }), a.wrapTop(8));
-            if (Nutrition.plannedShare(a.S) < 0.99)
-                pc.addView(a.t(tr("Meals Basil doesn't plan (like breakfast, if it's off) can be added below."), 11, P.sub, false), a.topMargin(6));
         }
 
         // ---- logged
-        a.section(col, "🍽 " + tr("What you ate"));
+        a.head(col, tr("Food log"), null);
         LinearLayout lc = a.card(col);
+        lc.setPadding(a.dp(14), a.dp(2), a.dp(6), a.dp(12));
         List<Nutrition.Entry> today = new ArrayList<Nutrition.Entry>();
         for (Nutrition.Entry e : log) if (e.day.equals(key)) today.add(e);
         Collections.sort(today, new Comparator<Nutrition.Entry>() {
@@ -180,28 +149,18 @@ final class NutriScreen {
                 return c != 0 ? c : Long.compare(x.time, y.time);
             }
         });
-        if (today.isEmpty()) lc.addView(a.t(tr("Nothing logged yet. Tick planned meals above, or add food below."), 14, P.sub, false));
-        String lastMeal = null;
+        if (today.isEmpty()) lc.addView(a.t(tr("Nothing logged for this day."), 14, P.sub, false), a.topMargin(10));
+        LinearLayout ll = a.box();
         for (final Nutrition.Entry e : today) {
-            if (!e.meal.equals(lastMeal)) {
-                lc.addView(a.t(mealLabel(e.meal), 12, P.primary, true), a.topMargin(lastMeal == null ? 0 : 8));
-                lastMeal = e.meal;
-            }
-            LinearLayout row = a.row();
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(0, a.dp(3), 0, a.dp(3));
-            row.addView(a.t(e.name, 14, P.text, false), a.weight());
-            row.addView(a.t(Math.round(e.n.kcal) + " kcal", 13, P.sub, false));
-            TextView x = a.t("✕", 15, P.sub, false);
-            x.setPadding(a.dp(12), a.dp(4), a.dp(4), a.dp(4));
-            x.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { remove(log, e); a.prefs.saveFoodLog(log); a.show(true); }
-            });
-            row.addView(x);
-            lc.addView(row);
+            LinearLayout row = a.item(ll, null);
+            row.addView(a.texts(e.name, false, mealLabel(e.meal) + " · " + Math.round(e.n.kcal) + " kcal · " + trf("%d g protein", Math.round(e.n.prot)), P.sub), a.weight());
+            row.addView(a.iconBtn(R.drawable.ic_close, tr("Remove"), P.sub, new View.OnClickListener() {
+                public void onClick(View v) { a.snap(); remove(log, e); a.prefs.saveFoodLog(log); a.show(true); a.showUndo(tr("Removed")); }
+            }));
         }
+        lc.addView(ll);
         FlowLayout ab = new FlowLayout(a, a.dp(8));
-        ab.addView(a.smallButton("＋  " + tr("Food"), new View.OnClickListener() {
+        ab.addView(a.ib(R.drawable.ic_plus, tr("Food"), Ui.SMALL, new View.OnClickListener() {
             public void onClick(View v) {
                 a.ex.pickIngredient(tr("Add food"), new Extras.IngPick() {
                     public void picked(final Ing g) {
@@ -209,7 +168,7 @@ final class NutriScreen {
                             public void set(final double q) {
                                 if (q <= 0) return;
                                 chooseMeal(new MainActivity.Stepper() {
-                                    public void set(int m) { add(log, Nutrition.fromIng(g, q, String.valueOf(MEAL_ORDER.charAt(m)), key)); a.prefs.saveFoodLog(log); a.show(true); }
+                                    public void set(int m) { log1(log, Nutrition.fromIng(g, q, String.valueOf(MEAL_ORDER.charAt(m)), key)); }
                                 });
                             }
                         });
@@ -217,25 +176,25 @@ final class NutriScreen {
                 });
             }
         }));
-        ab.addView(a.smallButton("＋  " + tr("Recipe"), new View.OnClickListener() {
+        ab.addView(a.ib(R.drawable.ic_recipes, tr("Recipe"), Ui.SMALL, new View.OnClickListener() {
             public void onClick(View v) {
-                pickRecipe(new RecipePick() {
+                pickRecipe(null, new RecipePick() {
                     public void picked(Recipe r) { eatenDialog(log, r, null, key, r.id); }
                 });
             }
         }));
-        ab.addView(a.smallButton("📷  " + tr("Scan"), new View.OnClickListener() {
+        ab.addView(a.ib(R.drawable.ic_scan, tr("Scan"), Ui.SMALL, new View.OnClickListener() {
             public void onClick(View v) { a.ex.startScan(0); }
         }));
-        ab.addView(a.smallButton("＋  " + tr("Quick entry"), new View.OnClickListener() {
+        ab.addView(a.ib(R.drawable.ic_edit, tr("Quick entry"), Ui.SMALL, new View.OnClickListener() {
             public void onClick(View v) { quickEntry(log, key); }
         }));
-        col.addView(ab, a.topMargin(8));
+        lc.addView(ab, a.topMargin(10));
         quickLog(col, log, key);
 
         // ---- last 7 days (second pane on wide windows)
         final LinearLayout right = a.side(col);
-        a.section(right, "📈 " + tr("Last 7 days"));
+        a.head(right, tr("Last 7 days"), null);
         LinearLayout wc = a.card(right);
         float[] vals = new float[7];
         String[] labels = new String[7];
@@ -261,17 +220,17 @@ final class NutriScreen {
             if (wk.salt > T.saltMax * 1.1) notes.add(tr("salt is high"));
             if (wk.sugar > T.sugarMax * 1.1) notes.add(tr("sugars are high"));
             if (wk.kcal > 0 && wk.fat * 9 / wk.kcal > 0.38) notes.add(tr("fat is on the high side"));
-            if (!notes.isEmpty()) wc.addView(a.t("⚠ " + MainActivity.join(notes, ", "), 13, P.warn, false), a.topMargin(4));
-            else wc.addView(a.t("👍 " + tr("Nicely balanced on average."), 13, P.primary, false), a.topMargin(4));
+            if (!notes.isEmpty()) wc.addView(a.t(MainActivity.join(notes, ", "), 13, P.warn, false), a.topMargin(4));
+            else wc.addView(a.t(tr("Nicely balanced on average."), 13, P.primary, false), a.topMargin(4));
         }
 
-        // ---- plan balance
+        adaptiveRow(wc, log);
+        gapCard(right, log, T);
         if (a.plan != null && !a.isEmpty(a.plan)) planBalance(right, T);
-
-        // ---- weight
         weight(right);
+        watchCard(right, hd, T);
 
-        col.addView(a.t(tr("Values are estimates per serving from standard food tables (CREA, USDA), so treat them as a guide. Salt doesn't include what you add at the table. Targets use Italian LARN reference ranges and WHO advice for salt and fruit & veg. If you follow a diet from a doctor or dietitian, set your own calorie target in Settings."), 11, P.sub, false), a.topMargin(14));
+        right.addView(a.t(tr("Values are estimates per serving from standard food tables (CREA, USDA), so treat them as a guide. Salt doesn't include what you add at the table. Targets use Italian LARN reference ranges and WHO advice for salt and fruit & veg. If you follow a diet from a doctor or dietitian, set your own calorie target in Settings."), 11, P.sub, false), a.topMargin(14));
     }
 
     /* ---------- Galaxy Watch / Samsung Health via Health Connect ---------- */
@@ -315,8 +274,9 @@ final class NutriScreen {
 
     void watchCard(LinearLayout col, Health.Day d, Nutrition.Targets T) {
         final Pal P = a.P;
-        a.section(col, "⌚ " + tr("Galaxy Watch & Samsung Health"));
-        LinearLayout c = a.card(col);
+        String sum = !Health.available() || !Health.connected(a) ? tr("Not connected") : d.steps < 0 ? tr("Connected") : String.format(Locale.ITALY, "%,d", d.steps) + " " + tr("steps");
+        LinearLayout c = a.fold(col, "watch", tr("Galaxy Watch & Samsung Health"), sum);
+        if (c == null) return;
         if (!Health.available()) {
             c.addView(a.t(tr("Needs Android 14 or newer (Health Connect is built in from Android 14)."), 13, P.sub, false));
             return;
@@ -330,23 +290,23 @@ final class NutriScreen {
             return;
         }
         LinearLayout tiles = a.row();
-        tiles.addView(tile("👟", d.steps < 0 ? "–" : String.format(Locale.ITALY, "%,d", d.steps), tr("steps")), a.weight());
+        tiles.addView(tile(d.steps < 0 ? "–" : String.format(Locale.ITALY, "%,d", d.steps), tr("steps")), a.weight());
         tiles.addView(a.space(8));
-        tiles.addView(tile("🔥", d.activeKcal < 0 ? "–" : String.valueOf(Math.round(d.activeKcal)), tr("active kcal")), a.weight());
+        tiles.addView(tile(d.activeKcal < 0 ? "–" : String.valueOf(Math.round(d.activeKcal)), tr("active kcal")), a.weight());
         tiles.addView(a.space(8));
-        tiles.addView(tile("🏋️", d.exMinutes <= 0 ? "–" : d.exMinutes + "′", tr("workout")), a.weight());
+        tiles.addView(tile(d.exMinutes <= 0 ? "–" : d.exMinutes + "′", tr("workout")), a.weight());
         c.addView(tiles);
         if (!d.workouts.isEmpty()) c.addView(a.t(d.workouts, 13, P.text, false), a.topMargin(8));
-        if (d.strength) c.addView(a.t("💪 " + trf("Strength session today: aim for at least %d g of protein, with some within a couple of hours after training.", Math.round(T.protMin)), 12, P.primary, false), a.topMargin(4));
-        if (d.waterL > 0) c.addView(a.t("💧 " + trf("%s L of water in Health Connect today (all apps)", String.format(Locale.ROOT, "%.1f", d.waterL)), 12, P.sub, false), a.topMargin(4));
+        if (d.strength) c.addView(a.t(trf("Strength session today: aim for at least %d g of protein, with some within a couple of hours after training.", Math.round(T.protMin)), 12, P.primary, false), a.topMargin(4));
+        if (d.waterL > 0) c.addView(a.t(trf("%s L of water in Health Connect today (all apps)", String.format(Locale.ROOT, "%.1f", d.waterL)), 12, P.sub, false), a.topMargin(4));
         if (a.S.hcActivity && d.activeKcal >= 0 && a.S.kcalCustom == 0)
-            c.addView(a.t("🎯 " + trf("Today's target %d kcal follows your activity", T.kcal), 12, P.primary, false), a.topMargin(4));
+            c.addView(a.t(trf("Today's target %d kcal follows your activity", T.kcal), 12, P.primary, false), a.topMargin(4));
         String when = d.synced > 0 ? new SimpleDateFormat("HH:mm", loc()).format(new Date(d.synced)) : "–";
         LinearLayout br = a.row();
         br.setGravity(Gravity.CENTER_VERTICAL);
         br.addView(a.t(trf("Synced %s", when), 11, P.sub, false), a.weight());
         final String key = Nutrition.dayKey(day);
-        br.addView(a.smallButton("↻  " + tr("Sync"), new View.OnClickListener() {
+        br.addView(a.smallButton(tr("Sync"), new View.OnClickListener() {
             public void onClick(View v) { sync(key, true); }
         }));
         br.addView(a.space(6));
@@ -357,17 +317,16 @@ final class NutriScreen {
         c.addView(a.t(tr("The watch syncs to Samsung Health on its own schedule, so the latest steps can take a while to appear."), 11, P.sub, false), a.topMargin(4));
     }
 
-    View tile(String icon, String value, String label) {
+    View tile(String value, String label) {
         final Pal P = a.P;
         LinearLayout t = new LinearLayout(a);
         t.setOrientation(LinearLayout.VERTICAL);
         t.setGravity(Gravity.CENTER);
         t.setPadding(a.dp(6), a.dp(10), a.dp(6), a.dp(10));
         t.setBackground(a.round(P.tint, 14, 0));
-        TextView i = a.t(icon, 18, P.text, false); i.setGravity(Gravity.CENTER);
         TextView v = a.t(value, 18, P.onTint, true); v.setGravity(Gravity.CENTER);
         TextView l = a.t(label, 11, P.onTint, false); l.setGravity(Gravity.CENTER);
-        t.addView(i); t.addView(v); t.addView(l);
+        t.addView(v); t.addView(l);
         return t;
     }
 
@@ -391,7 +350,7 @@ final class NutriScreen {
         Nutrition.Targets cur = Nutrition.targets(a.S);
         LinearLayout r = a.row();
         r.setGravity(Gravity.CENTER_VERTICAL);
-        r.addView(a.t("📈 " + trf("From your log: you use about %d kcal a day (%d days logged, weight over %d days).", ad[0], ad[1], ad[2]), 12, P.sub, false), a.weight());
+        r.addView(a.t(trf("From your log: you use about %d kcal a day (%d days logged, weight over %d days).", ad[0], ad[1], ad[2]), 12, P.sub, false), a.weight());
         if (Math.abs(target - cur.kcal) >= 50) r.addView(a.smallButton(trf("Use %d", target), new View.OnClickListener() {
             public void onClick(View v) {
                 a.S.kcalCustom = target;
@@ -413,7 +372,7 @@ final class NutriScreen {
         final Pal P = a.P;
         LinearLayout c = a.card(col);
         c.setBackground(a.round(Pal.blend(P.gold, P.card, P.dark ? 0.85f : 0.88f), 20, 0));
-        c.addView(a.t("💡 " + tr("Patterns this week"), 14, P.text, true));
+        c.addView(a.t(tr("Worth a look"), 14, P.text, true));
         for (Nutrition.Gap g : gaps) {
             String head, tip;
             if (g.what.equals("protein")) { head = trf("Protein under target on %d of %d logged days.", g.days, g.of); tip = tr("Eggs, Greek yogurt, legumes, fish or tofu in one more meal a day would close most of it."); }
@@ -436,10 +395,10 @@ final class NutriScreen {
 
     void planBalance(LinearLayout col, Nutrition.Targets T) {
         final Pal P = a.P;
-        a.section(col, "⚖️ " + tr("Your planned week"));
+        LinearLayout c = a.fold(col, "balance", tr("Your planned week"), tr("How balanced each day is, with swaps that help."));
+        if (c == null) return;
         double share = Nutrition.plannedShare(a.S);
-        if (share < 0.99) col.addView(a.t(trf("Planned meals cover about %d%% of your day, so targets are scaled to match.", Math.round(share * 100)), 12, P.sub, false));
-        LinearLayout c = a.card(col);
+        if (share < 0.99) c.addView(a.t(trf("Planned meals cover about %d%% of your day, so targets are scaled to match.", Math.round(share * 100)), 12, P.sub, false));
         SimpleDateFormat dd = new SimpleDateFormat("EEE d", loc());
         int sum = 0, days = 0;
         for (int d = 0; d < 7; d++) {
@@ -452,7 +411,7 @@ final class NutriScreen {
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setPadding(0, a.dp(6), 0, a.dp(2));
             row.addView(a.t(dd.format(new Date(a.plan.start + d * DAY)), 14, P.text, true), new LinearLayout.LayoutParams(a.dp(64), -2));
-            row.addView(a.t(Math.round(n.kcal) + " kcal · " + Math.round(n.prot) + " g " + tr("protein") + " · " + Nutrition.portions(n.fv) + " 🥦", 13, P.sub, false), a.weight());
+            row.addView(a.t(Math.round(n.kcal) + " kcal · " + Math.round(n.prot) + " g " + tr("protein") + " · " + Nutrition.portions(n.fv) + " " + tr("fruit & veg"), 13, P.sub, false), a.weight());
             row.addView(a.t(score + "", 15, score >= 80 ? P.primary : score >= 60 ? P.gold : P.warn, true));
             c.addView(row);
             List<Nutrition.Tip> tips = Nutrition.review(a.S, a.plan, d);
@@ -461,12 +420,12 @@ final class NutriScreen {
                 LinearLayout tr2 = a.row();
                 tr2.setGravity(Gravity.CENTER_VERTICAL);
                 tr2.setPadding(a.dp(64), 0, 0, a.dp(2));
-                tr2.addView(a.t(tip.slot == null ? tip.text : "↻ " + tip.text, 12, ti == 0 ? P.warn : P.text, false), a.weight());
+                tr2.addView(a.t(tip.slot == null ? tip.text : tip.text, 12, ti == 0 ? P.warn : P.text, false), a.weight());
                 if (tip.slot != null) {
                     TextView b = a.smallButton(tr("Swap"), new View.OnClickListener() {
                         public void onClick(View v) {
                             a.snap();
-                            tip.slot.rid = tip.swapRid;
+                            Planner.replace(a.S, a.plan, tip.day, tip.slot, tip.swapRid);
                             if (tip.slot.meal.equals("D")) Planner.relink(a.S, a.plan, tip.day, a.rnd);
                             a.prefs.savePlan(a.plan);
                             a.show(true);
@@ -482,24 +441,47 @@ final class NutriScreen {
             int avg = Math.round(sum / (float) days);
             c.addView(a.t(trf("Balance score %d/100", avg) + "  ·  " + (avg >= 85 ? tr("well balanced") : avg >= 65 ? tr("room to improve") : tr("unbalanced")), 14, avg >= 85 ? P.primary : P.text, true), a.topMargin(8));
         }
-        c.addView(a.smallButton("⚖️  " + tr("Rebalance my week"), new View.OnClickListener() {
-            public void onClick(View v) {
-                a.snap();
-                int n = Nutrition.rebalance(a.S, a.plan, a.rnd);
-                if (n == 0) { a.toast(tr("Already as balanced as your settings allow")); return; }
-                a.prefs.savePlan(a.plan);
-                a.show(true);
-                a.showUndo(Tr.pl("meals_swapped", n, "%d meal swapped", "%d meals swapped"));
-            }
-        }), a.wrapTop(8));
+        c.addView(a.ib(R.drawable.ic_nutrition, tr("Rebalance my week"), Ui.SMALL, new View.OnClickListener() { public void onClick(View v) { rebalance(); } }), a.wrapTop(8));
         c.addView(a.t(tr("The score compares each day with your calorie, protein, carb, fat, fibre, sugar, salt and fruit & veg targets. Locked meals, leftovers and batch-cooked lunches are never swapped."), 11, P.sub, false), a.topMargin(6));
+    }
+
+    void rebalance() {
+        a.snap();
+        int n = Nutrition.rebalance(a.S, a.plan, a.rnd);
+        if (n == 0) { a.dropUndoAction(); a.toast(tr("Already as balanced as your settings allow")); return; }
+        a.prefs.savePlan(a.plan);
+        a.show(true);
+        a.showUndo(Tr.pl("meals_swapped", n, "%d meal swapped", "%d meals swapped"));
+    }
+
+    /** Logs planned meals of one day, one serving each. */
+    void logSlots(int d, List<Slot> slots) {
+        a.snap();
+        List<Nutrition.Entry> log = a.prefs.foodLog();
+        String key = Nutrition.dayKey(a.dayMs(d));
+        for (Slot sl : slots) {
+            Recipe r = Nutrition.recipe(sl);
+            if (r != null) add(log, Nutrition.fromRecipe(r, 1, sl.meal, key, Nutrition.planRef(a.plan, d, sl.meal)));
+        }
+        a.prefs.saveFoodLog(log);
+        a.show(true);
+        a.showUndo(tr("Logged"));
+    }
+
+    /** Adds one entry, with Undo. */
+    void log1(List<Nutrition.Entry> log, Nutrition.Entry e) {
+        a.snap();
+        add(log, e);
+        a.prefs.saveFoodLog(log);
+        a.show(true);
+        a.showUndo(tr("Logged"));
     }
 
     /* ---------- weight ---------- */
 
     void weight(LinearLayout col) {
         final Pal P = a.P;
-        a.section(col, "⚖️ " + tr("Weight"));
+        a.head(col, tr("Weight"), null);
         final List<double[]> ws = a.prefs.weights();
         LinearLayout c = a.card(col);
         if (ws.isEmpty()) c.addView(a.t(tr("Log your weight now and then to see the trend. It also keeps your calorie and protein targets up to date."), 13, P.sub, false));
@@ -523,7 +505,7 @@ final class NutriScreen {
             }
         }
         LinearLayout br = a.row();
-        br.addView(a.smallButton("＋  " + tr("Log weight"), new View.OnClickListener() {
+        br.addView(a.ib(R.drawable.ic_plus, tr("Log weight"), Ui.SMALL, new View.OnClickListener() {
             public void onClick(View v) {
                 final EditText e = a.field(ws.isEmpty() ? String.valueOf(a.S.weightKg) : String.format(Locale.ROOT, "%.1f", ws.get(ws.size() - 1)[1]), "kg",
                         InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
@@ -558,21 +540,6 @@ final class NutriScreen {
     }
 
     /* ---------- helpers ---------- */
-
-    View miniStat(String v, String label, int color) {
-        LinearLayout l = new LinearLayout(a);
-        l.setOrientation(LinearLayout.VERTICAL);
-        l.addView(a.t(v, 15, color, true));
-        l.addView(a.t(label, 11, a.P.sub, false));
-        return l;
-    }
-
-    TextView roundBtn(String s) {
-        TextView b = a.t(s, 18, a.P.primary, true);
-        b.setGravity(Gravity.CENTER);
-        b.setBackground(a.ripple(a.P.tint, 18));
-        return b;
-    }
 
     /** "Base 1850 + Watch 320 − Goal 280 = 1890 kcal" */
     String breakdownLine(Health.Day hd) {
@@ -642,7 +609,6 @@ final class NutriScreen {
         box.addView(r);
         double denom = kind == 'r' ? hi : lo;
         box.addView(bar(frac, color, avg >= 0 && denom > 0 ? avg / denom : -1), a.topMargin(3));
-        if (avg >= 0) box.addView(a.t("│ " + trf("7-day avg %s", portions || (unit.equals("g") && lo < 10 && kind == 'x') ? String.format(Locale.ROOT, "%.1f", avg) : String.valueOf(Math.round(avg))), 10, P.sub, false));
         return box;
     }
 
@@ -675,7 +641,7 @@ final class NutriScreen {
         col.addView(a.t(tr("Log again with one tap"), 12, a.P.sub, true), a.topMargin(10));
         FlowLayout fl = new FlowLayout(a, a.dp(6));
         for (final Nutrition.Entry t : freq) {
-            TextView ch = a.chip("↺ " + t.name + " · " + Math.round(t.n.kcal), false);
+            TextView ch = a.chip(t.name + " · " + Math.round(t.n.kcal), false);
             ch.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
                     add(log, Nutrition.copy(t, key, key.equals(Nutrition.dayKey(now)) ? System.currentTimeMillis() : day));
@@ -687,7 +653,7 @@ final class NutriScreen {
             fl.addView(ch);
         }
         if (!yest.isEmpty()) {
-            TextView ch = a.chip("📋 " + trf("Same as yesterday (%d)", yest.size()), false);
+            TextView ch = a.chip(trf("Same as yesterday (%d)", yest.size()), false);
             ch.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
                     long t0 = key.equals(Nutrition.dayKey(now)) ? System.currentTimeMillis() : day;
@@ -718,14 +684,14 @@ final class NutriScreen {
     /** How much of a recipe was eaten: half, one, one and a half or two servings. */
     void eatenDialog(final List<Nutrition.Entry> log, final Recipe r, final String meal, final String key, final String ref) {
         final double[] amt = {0.5, 1, 1.5, 2};
-        String[] opts = {tr("Half a serving"), tr("One serving"), tr("One and a half servings"), tr("Two servings"), "🍲 " + tr("A share of the whole pot…")};
+        String[] opts = {tr("Half a serving"), tr("One serving"), tr("One and a half servings"), tr("Two servings"), tr("A share of the whole pot…")};
         a.dialog().setTitle(Data.name(r) + " · " + Math.round(r.kcal) + " kcal / " + tr("serving"))
                 .setItems(opts, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, final int w) {
                         if (w == 4) { potShare(log, r, meal, key, ref); return; }
-                        if (meal != null) { add(log, Nutrition.fromRecipe(r, amt[w], meal, key, ref)); a.prefs.saveFoodLog(log); a.show(true); return; }
+                        if (meal != null) { log1(log, Nutrition.fromRecipe(r, amt[w], meal, key, ref)); return; }
                         chooseMeal(new MainActivity.Stepper() {
-                            public void set(int m) { add(log, Nutrition.fromRecipe(r, amt[w], String.valueOf(MEAL_ORDER.charAt(m)), key, ref)); a.prefs.saveFoodLog(log); a.show(true); }
+                            public void set(int m) { log1(log, Nutrition.fromRecipe(r, amt[w], String.valueOf(MEAL_ORDER.charAt(m)), key, ref)); }
                         });
                     }
                 }).setNegativeButton(tr("Cancel"), null).show();
@@ -756,16 +722,16 @@ final class NutriScreen {
         hs.addView(g);
         box.addView(a.t(tr("How much of it did you eat?"), 13, P.sub, false), a.topMargin(8));
         box.addView(hs);
-        a.dialog().setTitle("🍲 " + Data.name(r)).setView(box)
+        a.dialog().setTitle(Data.name(r)).setView(box)
                 .setPositiveButton(tr("Log it"), new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int w) {
                         int n;
                         try { n = Integer.parseInt(pot.getText().toString().trim()); } catch (Exception e) { a.toast(tr("Enter a number")); return; }
                         if (n < 1 || n > 40) { a.toast(tr("Enter a number")); return; }
                         final double sv = Math.round(n * share[Math.max(0, g.getCheckedRadioButtonId() - 100)] * 100) / 100.0;
-                        if (meal != null) { add(log, Nutrition.fromRecipe(r, sv, meal, key, ref)); a.prefs.saveFoodLog(log); a.show(true); a.toast(trf("Logged %s servings", Data.trim(sv))); return; }
+                        if (meal != null) { log1(log, Nutrition.fromRecipe(r, sv, meal, key, ref)); a.toast(trf("Logged %s servings", Data.trim(sv))); return; }
                         chooseMeal(new MainActivity.Stepper() {
-                            public void set(int m) { add(log, Nutrition.fromRecipe(r, sv, String.valueOf(MEAL_ORDER.charAt(m)), key, ref)); a.prefs.saveFoodLog(log); a.show(true); }
+                            public void set(int m) { log1(log, Nutrition.fromRecipe(r, sv, String.valueOf(MEAL_ORDER.charAt(m)), key, ref)); }
                         });
                     }
                 }).setNegativeButton(tr("Cancel"), null).show();
@@ -811,7 +777,7 @@ final class NutriScreen {
                         e.name = name.getText().toString().trim().isEmpty() ? tr("Quick entry") : name.getText().toString().trim();
                         e.day = key; e.ref = ""; e.time = System.currentTimeMillis();
                         chooseMeal(new MainActivity.Stepper() {
-                            public void set(int m) { e.meal = String.valueOf(MEAL_ORDER.charAt(m)); add(log, e); a.prefs.saveFoodLog(log); a.show(true); }
+                            public void set(int m) { e.meal = String.valueOf(MEAL_ORDER.charAt(m)); log1(log, e); }
                         });
                     }
                 }).setNegativeButton(tr("Cancel"), null).show();
@@ -823,14 +789,20 @@ final class NutriScreen {
 
     interface RecipePick { void picked(Recipe r); }
 
-    void pickRecipe(final RecipePick cb) {
-        final List<Recipe> all = new ArrayList<Recipe>(Data.RECIPES);
+    /** Search a recipe by name. With a meal, only recipes for that meal, and those that fit the diet first. */
+    void pickRecipe(final String meal, final RecipePick cb) {
+        final List<Recipe> all = new ArrayList<Recipe>();
+        for (Recipe r : Data.RECIPES) if (meal == null || r.meals.contains(meal)) all.add(r);
         Collections.sort(all, new Comparator<Recipe>() {
-            public int compare(Recipe x, Recipe y) { return Data.name(x).compareToIgnoreCase(Data.name(y)); }
+            public int compare(Recipe x, Recipe y) {
+                boolean fx = Data.fits(x, a.S), fy = Data.fits(y, a.S);
+                if (meal != null && fx != fy) return fx ? -1 : 1;
+                return Data.name(x).compareToIgnoreCase(Data.name(y));
+            }
         });
         final List<Recipe> shown = new ArrayList<Recipe>(all);
         final List<String> names = new ArrayList<String>();
-        for (Recipe r : shown) names.add(Data.name(r));
+        for (Recipe r : shown) names.add(label(r, meal));
         LinearLayout box = new LinearLayout(a);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(a.dp(16), a.dp(8), a.dp(16), 0);
@@ -840,14 +812,14 @@ final class NutriScreen {
         final ArrayAdapter<String> ad = new ArrayAdapter<String>(a, android.R.layout.simple_list_item_1, names);
         lv.setAdapter(ad);
         box.addView(lv, new LinearLayout.LayoutParams(-1, a.dp(360)));
-        final AlertDialog dlg = a.dialog().setTitle(tr("Add a recipe you ate")).setView(box).setNegativeButton(tr("Cancel"), null).create();
+        final AlertDialog dlg = a.dialog().setTitle(meal == null ? tr("Choose a recipe…") : Data.mealName(meal)).setView(box).setNegativeButton(tr("Cancel"), null).create();
         search.addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s, int x, int y, int z) { }
             public void onTextChanged(CharSequence s, int x, int y, int z) { }
             public void afterTextChanged(Editable e) {
                 String q = Importer.norm(e.toString().trim());
                 shown.clear(); names.clear();
-                for (Recipe r : all) if (q.isEmpty() || Importer.norm(Data.name(r)).contains(q)) { shown.add(r); names.add(Data.name(r)); }
+                for (Recipe r : all) if (q.isEmpty() || Importer.norm(Data.name(r)).contains(q)) { shown.add(r); names.add(label(r, meal)); }
                 ad.notifyDataSetChanged();
             }
         });
@@ -856,6 +828,8 @@ final class NutriScreen {
         });
         dlg.show();
     }
+
+    private String label(Recipe r, String meal) { return Data.name(r) + (meal != null && !Data.fits(r, a.S) ? "  ·  ⚠ " + Data.whyNot(r, a.S) : ""); }
 
     /** Small bar chart (with a target line) or line chart, drawn directly. */
     static final class Chart extends View {

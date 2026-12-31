@@ -54,79 +54,68 @@ abstract class RecipeScreen extends ShopScreen {
     /* ================= RECIPES ================= */
 
     void buildRecipes(LinearLayout col) {
-        int n = 0;
-        int total = 0;
-        for (Recipe r : Data.RECIPES) if (!r.ready) { total++; if (Data.fits(r, S)) n++; }
-        header(col, tr("Recipes"), trf("%d of %d match your settings", n, total));
-        LinearLayout nb = row();
-        nb.addView(button("＋  " + tr("New recipe"), true, new View.OnClickListener() {
-            public void onClick(View v) { draft = new Draft(); show(false); }
-        }), weight());
-        nb.addView(space(8));
-        nb.addView(button("🔗  " + tr("Import from link"), false, new View.OnClickListener() {
-            public void onClick(View v) { ex.askImportUrl(null); }
-        }), weight());
-        col.addView(nb, topMargin(10));
+        title(tr("Recipes"), null, iconBtn(R.drawable.ic_plus, tr("Add a recipe"), new View.OnClickListener() {
+            public void onClick(View v) {
+                List<Act> l = new ArrayList<Act>();
+                l.add(new Act(R.drawable.ic_edit, tr("New recipe"), null, new Runnable() { public void run() { draft = new Draft(); show(false); } }));
+                l.add(new Act(R.drawable.ic_share, tr("Import from link"), null, new Runnable() { public void run() { ex.askImportUrl(null); } }));
+                menu(tr("Add a recipe"), null, l);
+            }
+        }));
         EditText et = new EditText(this);
         et.setHint(tr("Search recipes or ingredients"));
         et.setTextColor(P.text);
         et.setHintTextColor(P.sub);
+        et.setTextSize(15);
         et.setSingleLine(true);
         et.setText(query);
-        et.setBackground(round(P.card, 12, P.line));
-        et.setPadding(dp(14), dp(10), dp(14), dp(10));
+        et.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
+        et.setBackground(round(P.card, 14, P.line));
+        et.setPadding(dp(14), dp(12), dp(14), dp(12));
         et.addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
             public void onTextChanged(CharSequence s, int a, int b, int c) { }
             public void afterTextChanged(Editable e) { query = e.toString(); fillRecipeList(); }
         });
-        col.addView(et, topMargin(4));
-        FlowLayout fl = new FlowLayout(this, dp(8));
-        final TextView m = chip(tr("Matches my diet"), onlyMatching);
-        m.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { onlyMatching = !onlyMatching; setChip(m, onlyMatching); fillRecipeList(); }
-        });
-        final TextView f = chip("★ " + tr("Favourites"), onlyFavs);
-        f.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { onlyFavs = !onlyFavs; setChip(f, onlyFavs); fillRecipeList(); }
-        });
-        fl.addView(m);
-        fl.addView(f);
-        final TextView mine = chip("✎ " + tr("My recipes"), onlyMine);
-        mine.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { onlyMine = !onlyMine; setChip(mine, onlyMine); fillRecipeList(); }
-        });
-        fl.addView(mine);
-        final TextView rd = chip("🛒 " + tr("Ready meals"), onlyReady);
-        rd.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { onlyReady = !onlyReady; setChip(rd, onlyReady); fillRecipeList(); }
-        });
-        fl.addView(rd);
-        final TextView bl = chip("⚖️ " + tr("Balanced plate"), onlyBalanced);
-        bl.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { onlyBalanced = !onlyBalanced; setChip(bl, onlyBalanced); fillRecipeList(); }
-        });
-        fl.addView(bl);
-        col.addView(fl, topMargin(10));
-        final FlowLayout sf = new FlowLayout(this, dp(8));
-        final String[] sorts = {tr("A–Z"), tr("Quickest"), tr("Cheapest"), "🧊 " + tr("Use it up")};
-        for (int i = 0; i < sorts.length; i++) {
-            final int k = i;
-            TextView c = chip(sorts[i], sortMode == i);
-            c.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    sortMode = k;
-                    for (int j = 0; j < sf.getChildCount(); j++) setChip((TextView) sf.getChildAt(j), j == sortMode);
-                    fillRecipeList();
-                }
-            });
-            sf.addView(c);
-        }
-        col.addView(sf, topMargin(8));
+        col.addView(et, topMargin(2));
+        filterRow = chipRow(col, 8);
+        fillFilters();
         recipeList = new LinearLayout(this);
         recipeList.setOrientation(LinearLayout.VERTICAL);
-        col.addView(recipeList, topMargin(6));
+        col.addView(recipeList, topMargin(4));
         fillRecipeList();
+    }
+
+    LinearLayout filterRow;
+
+    void fillFilters() {
+        filterRow.removeAllViews();
+        final String[] meals = {"B", "L", "D", "A"}, mealNames = {tr("Breakfast"), tr("Lunch"), tr("Dinner"), tr("Snacks")};
+        for (int i = 0; i < meals.length; i++) {
+            final String m = meals[i];
+            TextView c = chip(mealNames[i], mealFilter.equals(m));
+            c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { mealFilter = mealFilter.equals(m) ? "" : m; fillFilters(); fillRecipeList(); } });
+            addChip(filterRow, c);
+        }
+        View dv = new View(this);
+        dv.setBackgroundColor(P.line);
+        LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(dp(1), dp(28));
+        dl.setMargins(0, dp(6), dp(8), 0);
+        filterRow.addView(dv, dl);
+        String[] names = {tr("Matches my diet"), tr("Favourites"), tr("≤ 30 min"), tr("Balanced plate"), tr("My recipes"), tr("Ready meals")};
+        boolean[] on = {onlyMatching, onlyFavs, onlyQuick, onlyBalanced, onlyMine, onlyReady};
+        for (int i = 0; i < names.length; i++) {
+            final int k = i;
+            TextView c = chip(names[i], on[i]);
+            c.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    if (k == 0) onlyMatching = !onlyMatching; else if (k == 1) onlyFavs = !onlyFavs; else if (k == 2) onlyQuick = !onlyQuick;
+                    else if (k == 3) onlyBalanced = !onlyBalanced; else if (k == 4) onlyMine = !onlyMine; else onlyReady = !onlyReady;
+                    fillFilters(); fillRecipeList();
+                }
+            });
+            addChip(filterRow, c);
+        }
     }
 
     void fillRecipeList() {
@@ -138,8 +127,10 @@ abstract class RecipeScreen extends ShopScreen {
             if (onlyMatching && !Data.fits(r, S)) continue;
             if (onlyFavs && !S.favs.contains(r.id)) continue;
             if (onlyMine && !r.custom) continue;
-            if (onlyReady != r.ready) continue;
+            if (onlyReady ? !r.ready : r.ready && !onlyMine) continue;
             if (onlyBalanced && !Nutrition.balancedPlate(r)) continue;
+            if (onlyQuick && r.time > 30) continue;
+            if (mealFilter.equals("A") ? r.meals.indexOf('A') < 0 && r.meals.indexOf('E') < 0 : !r.meals.contains(mealFilter)) continue;
             if (!q.isEmpty() && !matches(r, q)) continue;
             list.add(r);
         }
@@ -149,48 +140,64 @@ abstract class RecipeScreen extends ShopScreen {
             Map<String, FridgeItem> fr = prefs.fridge();
             long now = System.currentTimeMillis();
             for (Recipe r : list) stock.put(r.id, Kitchen.stock(r, S, fr, now));
-            if (fr.isEmpty()) recipeList.addView(t(tr("Your Kitchen list is empty. Add what's in the fridge (Kitchen tab) or move shopping there, and this ranks recipes by what you already have."), 13, P.sub, false));
         }
         Collections.sort(list, new Comparator<Recipe>() {
             public int compare(Recipe a, Recipe b) {
                 if (sortMode == 3) { int c = Double.compare(stock.get(b.id).score, stock.get(a.id).score); if (c != 0) return c; }
+                if (sortMode == 4) { int c = Double.compare(rating(b), rating(a)); if (c != 0) return c; }
                 if (sortMode == 1 && a.time != b.time) return a.time - b.time;
                 if (sortMode == 2 && a.cost != b.cost) return Double.compare(a.cost, b.cost);
                 return Data.name(a).compareToIgnoreCase(Data.name(b));
             }
         });
-        for (final Recipe r : list) {
-            LinearLayout c = card(recipeList);
-            c.setPadding(dp(12), dp(12), dp(14), dp(12));
-            LinearLayout hr = row();
-            hr.setGravity(Gravity.CENTER_VERTICAL);
-            hr.addView(Look.thumb(this, r, 56));
-            hr.addView(space(12));
-            LinearLayout tx = new LinearLayout(this);
-            tx.setOrientation(LinearLayout.VERTICAL);
-            LinearLayout top = row();
-            top.addView(t(Data.name(r), 16, P.text, true), weight());
-            if (S.favs.contains(r.id)) top.addView(t("★", 16, P.gold, false));
-            tx.addView(top);
-            tx.addView(t(meta(r) + " · " + mealsText(r), 12, P.sub, false), topMargin(2));
-            List<String> lb = trList(Data.labels(r));
-            if (!lb.isEmpty()) tx.addView(t(join(lb, " · "), 12, P.primary, false), topMargin(3));
-            Kitchen.Stock ks = stock.get(r.id);
-            if (ks != null && ks.total > 0) {
-                String line = (ks.urgent ? "⏰ " : "🧊 ") + trf("%d of %d at home", ks.have, ks.total);
-                if (!ks.missing.isEmpty()) {
-                    List<String> miss = new ArrayList<String>();
-                    for (String id : ks.missing) { Ing g = Data.ING.get(id); if (g != null && miss.size() < 4) miss.add(Data.name(g).toLowerCase(Data.it ? Locale.ITALIAN : Locale.UK)); }
-                    line += " · " + tr("missing") + ": " + join(miss, ", ") + (ks.missing.size() > 4 ? "…" : "");
+        final String[] sorts = {tr("A–Z"), tr("Quickest"), tr("Cheapest"), tr("Use it up"), tr("Top rated")};
+        LinearLayout cr = row();
+        cr.setGravity(Gravity.CENTER_VERTICAL);
+        cr.setPadding(dp(4), 0, 0, 0);
+        cr.addView(t(trf("%d recipes", list.size()), 13, P.sub, false), weight());
+        cr.addView(ib(R.drawable.ic_sort, sorts[Math.max(0, Math.min(4, sortMode))], LINK, new View.OnClickListener() {
+            public void onClick(View v) {
+                List<Act> l = new ArrayList<Act>();
+                for (int i = 0; i < sorts.length; i++) {
+                    final int k = i;
+                    Act a = new Act(0, sorts[i], null, new Runnable() { public void run() { sortMode = k; fillRecipeList(); } });
+                    a.on = k == sortMode;
+                    l.add(a);
                 }
-                tx.addView(t(line, 12, ks.missing.isEmpty() ? P.primary : ks.urgent ? P.gold : P.text, ks.missing.isEmpty()), topMargin(3));
+                menu(tr("Sort by"), null, l);
             }
-            hr.addView(tx, weight());
-            c.addView(hr);
-            c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDetail(r); } });
+        }));
+        recipeList.addView(cr);
+        if (sortMode == 3 && prefs.fridge().isEmpty()) recipeList.addView(t(tr("Your Kitchen list is empty. Add what's in the fridge (Kitchen tab) or move shopping there, and this ranks recipes by what you already have."), 13, P.sub, false));
+        if (list.isEmpty()) {
+            LinearLayout e = card(recipeList);
+            e.addView(t(tr("No recipes found."), 16, P.text, true));
+            e.addView(t(tr("Try fewer filters or another word."), 13, P.sub, false));
+            e.addView(smallButton(tr("Clear filters"), new View.OnClickListener() {
+                public void onClick(View v) { query = ""; mealFilter = ""; onlyMatching = onlyFavs = onlyQuick = onlyBalanced = onlyMine = onlyReady = false; show(false); }
+            }), wrapTop(10));
+            return;
         }
-        if (list.isEmpty()) recipeList.addView(t(tr("No recipes found."), 15, P.sub, false), topMargin(12));
+        Store st = activeStore();
+        double idx = st == null ? 1.0 : st.index;
+        LinearLayout c = card(recipeList);
+        c.setPadding(dp(6), dp(6), dp(6), dp(6));
+        for (final Recipe r : list) {
+            LinearLayout hr = item(c, new View.OnClickListener() { public void onClick(View v) { openDetail(r); } });
+            hr.setPadding(dp(8), dp(8), dp(8), dp(8));
+            if (detail == r) hr.setBackground(ripple(P.tint, 12));
+            hr.addView(Look.thumb(this, r, 46));
+            hr.addView(space(12));
+            double rt = rating(r);
+            String sub = r.time + " min · " + Math.round(r.kcal) + " kcal · " + (sortMode == 2 ? "≈" + Data.eur(r.cost * idx) : tr(r.cuisine)) + (rt > 0 ? " · ★ " + Data.trim(Math.round(rt * 10) / 10.0) : "");
+            LinearLayout tx = texts((S.favs.contains(r.id) ? "♥ " : "") + Data.name(r), true, sub, P.sub);
+            Kitchen.Stock ks = stock.get(r.id);
+            if (ks != null && ks.total > 0) tx.addView(t(trf("%d of %d ingredients at home", ks.have, ks.total), 13, ks.have > 0 ? P.primary : P.sub, ks.missing.isEmpty()));
+            hr.addView(tx, weight());
+        }
     }
+
+    double rating(Recipe r) { Double d = S.ratings.get(r.id); return d == null ? 0 : d; }
 
     boolean matches(Recipe r, String q) {
         if (Data.name(r).toLowerCase(Locale.ROOT).contains(q) || r.name.toLowerCase(Locale.ROOT).contains(q)
@@ -200,12 +207,6 @@ abstract class RecipeScreen extends ShopScreen {
             if (g.name.toLowerCase(Locale.ROOT).contains(q) || g.nameIt.toLowerCase(Locale.ROOT).contains(q)) return true;
         }
         return false;
-    }
-
-    String mealsText(Recipe r) {
-        List<String> l = new ArrayList<String>();
-        for (char c : r.meals.toCharArray()) l.add(Data.mealName(String.valueOf(c)).toLowerCase(Data.it ? Locale.ITALIAN : Locale.UK));
-        return join(l, "/");
     }
 
     /* ================= DETAIL ================= */
@@ -222,21 +223,41 @@ abstract class RecipeScreen extends ShopScreen {
 
     void buildDetail(LinearLayout col) {
         final Recipe r = detail;
-        TextView back = t("←  " + tr("Back"), 15, P.primary, true);
-        back.setPadding(dp(4), dp(8), dp(12), dp(8));
-        back.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { onBackPressed(); } });
-        col.addView(back);
-        TextView banner = t(Look.emoji(r), 64, P.text, false);
-        banner.setGravity(Gravity.CENTER);
-        banner.setBackground(round(Look.tileColor(r, P), 24, 0));
-        col.addView(banner, new LinearLayout.LayoutParams(-1, dp(150)));
-        TextView ttl = t(Data.name(r), 26, P.text, true);
-        ttl.setPadding(dp(2), dp(12), 0, 0);
-        col.addView(ttl);
+        final boolean fav = S.favs.contains(r.id);
+        View.OnClickListener back = new View.OnClickListener() { public void onClick(View v) { goBack(); } };
+        View heart = iconBtn(R.drawable.ic_heart, tr("Favourite"), fav ? P.warn : P.text, new View.OnClickListener() {
+            public void onClick(View v) {
+                if (fav) S.favs.remove(r.id); else S.favs.add(r.id);
+                prefs.saveSettings(S);
+                show(true);
+            }
+        });
+        heart.setSelected(fav);
+        if (fav) heart.setBackground(ripple(P.warnBg, 22));
+        View more = iconBtn(R.drawable.ic_more, tr("More"), new View.OnClickListener() { public void onClick(View v) { recipeMenu(r); } });
+        LinearLayout hr = row();
+        hr.setGravity(Gravity.CENTER_VERTICAL);
+        if (wide()) { // beside the list: its own small title row
+            hr.addView(iconBtn(R.drawable.ic_close, tr("Close"), back));
+            hr.addView(space(1), weight());
+            hr.addView(heart);
+            hr.addView(more);
+            col.addView(hr);
+        } else {
+            title("", back, heart, more);
+        }
+        LinearLayout tr0 = row();
+        tr0.setGravity(Gravity.CENTER_VERTICAL);
+        tr0.addView(Look.thumb(this, r, 64));
+        tr0.addView(space(14));
         Store st = activeStore();
         double idx = st == null ? 1.0 : st.index;
-        col.addView(t(trf("%d min · %s · %d kcal · %d g protein · ≈%s per serving", r.time, tr(r.cuisine),
-                Math.round(r.kcal), Math.round(r.prot), Data.eur(r.cost * idx)), 13, P.sub, false), topMargin(4));
+        LinearLayout ht = new LinearLayout(this);
+        ht.setOrientation(LinearLayout.VERTICAL);
+        ht.addView(t(Data.name(r), 22, P.text, true));
+        ht.addView(t(r.time + " min · " + tr(r.cuisine) + " · ≈" + Data.eur(r.cost * idx) + tr("/serving"), 13, P.sub, false), topMargin(2));
+        tr0.addView(ht, weight());
+        col.addView(tr0, topMargin(2));
         FlowLayout fl = new FlowLayout(this, dp(6));
         for (String l : trList(Data.labels(r))) {
             TextView c = t(l, 12, P.onTint, false);
@@ -244,20 +265,26 @@ abstract class RecipeScreen extends ShopScreen {
             c.setPadding(dp(10), dp(4), dp(10), dp(4));
             fl.addView(c);
         }
-        col.addView(fl, topMargin(10));
-        nutritionCard(col, r);
+        if (fl.getChildCount() > 0) col.addView(fl, topMargin(10));
+        LinearLayout acts = row();
+        acts.addView(ib(R.drawable.ic_pot, tr("Cook mode"), BIG_MAIN, new View.OnClickListener() {
+            public void onClick(View v) { cookRid = r.id; cookStep = 0; show(false); }
+        }), weight());
+        acts.addView(space(8));
+        acts.addView(ib(R.drawable.ic_cal, tr("Add to plan"), BIG, new View.OnClickListener() { public void onClick(View v) { addToPlan(r); } }), weight());
+        col.addView(acts, topMargin(12));
 
         int month = Data.month(plan != null && plan.start > 0 ? plan.start + 3L * 86400000L : System.currentTimeMillis());
         List<String> oos = Data.outOfSeason(r, month);
         if (!oos.isEmpty()) {
-            col.addView(t("🗓 " + trf("Out of season now: %s", namesOf(new LinkedHashSet<String>(oos), "").toLowerCase(Data.it ? Locale.ITALIAN : Locale.UK)), 13, P.sub, false), topMargin(8));
+            col.addView(t(trf("Out of season now: %s", namesOf(new LinkedHashSet<String>(oos), "").toLowerCase(Data.it ? Locale.ITALIAN : Locale.UK)), 13, P.sub, false), topMargin(8));
         } else if (Data.inSeasonCount(r, month) > 0) {
-            col.addView(t("🌱 " + tr("Made with produce that's in season now"), 13, P.primary, false), topMargin(8));
+            col.addView(t(tr("Made with produce that's in season now"), 13, P.primary, false), topMargin(8));
         }
-        if (r.custom) col.addView(t("✎ " + tr("Your recipe"), 13, P.primary, true), topMargin(6));
+        if (r.custom) col.addView(t(tr("Your recipe"), 13, P.primary, true), topMargin(6));
         if (r.custom && !r.unverified.isEmpty()) {
             final LinearLayout uc = card(col);
-            uc.addView(t("⚠️ " + tr("Allergens not checked"), 14, P.text, true));
+            uc.addView(t(tr("Allergens not checked"), 14, P.text, true));
             uc.addView(t(tr("Basil couldn't read these lines, so it can't tell what's in them. With allergies or a diet set, this recipe isn't planned automatically until you check them:"), 12, P.sub, false), topMargin(2));
             for (String line : r.unverified) uc.addView(t("• " + line, 13, P.text, false), topMargin(2));
             FlowLayout ub = new FlowLayout(this, dp(8));
@@ -272,10 +299,10 @@ abstract class RecipeScreen extends ShopScreen {
                     show(true);
                 }
             }));
-            ub.addView(smallButton("✎ " + tr("Edit recipe"), new View.OnClickListener() { public void onClick(View v) { editRecipe(r); } }));
+            ub.addView(smallButton(tr("Edit recipe"), new View.OnClickListener() { public void onClick(View v) { editRecipe(r); } }));
             uc.addView(ub, topMargin(8));
         }
-        if (r.source != null && !r.source.isEmpty()) col.addView(t("📖 " + trf("Adapted from %s", r.source), 13, P.sub, false), topMargin(6));
+        if (r.source != null && !r.source.isEmpty()) col.addView(t(trf("Adapted from %s", r.source), 13, P.sub, false), topMargin(6));
         final List<Cooked> hist = prefs.history();
         int times = Kitchen.timesCooked(hist, r.id);
         if (times > 0) {
@@ -295,67 +322,6 @@ abstract class RecipeScreen extends ShopScreen {
             col.addView(w, topMargin(12));
         }
 
-        LinearLayout acts = row();
-        final boolean fav = S.favs.contains(r.id);
-        acts.addView(button(fav ? "★  " + tr("Favourite") : "☆  " + tr("Favourite"), fav, new View.OnClickListener() {
-            public void onClick(View v) {
-                if (fav) S.favs.remove(r.id); else S.favs.add(r.id);
-                prefs.saveSettings(S);
-                show(true);
-            }
-        }), weight());
-        acts.addView(space(8));
-        acts.addView(button(tr("Add to plan…"), false, new View.OnClickListener() {
-            public void onClick(View v) { addToPlan(r); }
-        }), weight());
-        col.addView(acts, topMargin(14));
-        FlowLayout more = new FlowLayout(this, dp(8));
-        more.addView(smallButton("↗  " + tr("Share recipe"), new View.OnClickListener() {
-            public void onClick(View v) { shareRecipe(r); }
-        }));
-        more.addView(smallButton("⑂  " + tr("Make my version"), new View.OnClickListener() {
-            public void onClick(View v) { forkRecipe(r); }
-        }));
-        final Recipe orig = r.forkOf == null ? null : Data.BY_ID.get(r.forkOf);
-        if (orig != null) more.addView(smallButton("↺  " + (S.hidden.contains(orig.id) ? tr("Plan the original again") : tr("Open the original")), new View.OnClickListener() {
-            public void onClick(View v) {
-                if (S.hidden.remove(orig.id)) { prefs.saveSettings(S); toast(trf("%s is back in your plans", Data.name(orig))); }
-                openDetail(orig);
-            }
-        }));
-        if (!r.custom) for (Recipe f : Data.RECIPES) if (f.custom && r.id.equals(f.forkOf)) {
-            final Recipe mine = f;
-            more.addView(smallButton("⑂  " + tr("Open my version"), new View.OnClickListener() { public void onClick(View v) { openDetail(mine); } }));
-            break;
-        }
-        if (r.custom) {
-            more.addView(smallButton("✎  " + tr("Edit"), new View.OnClickListener() {
-                public void onClick(View v) { editRecipe(r); }
-            }));
-            more.addView(smallButton("🗑  " + tr("Delete"), new View.OnClickListener() {
-                public void onClick(View v) {
-                    confirm(trf("Delete %s?", Data.name(r)), tr("This can't be undone. Meals using it will be replaced."), tr("Delete"),
-                            new Runnable() { public void run() { deleteRecipe(r); } });
-                }
-            }));
-        }
-        final boolean hid = S.hidden.contains(r.id);
-        more.addView(smallButton(hid ? "↺  " + tr("Suggest again") : "🚫  " + tr("Don't suggest"), new View.OnClickListener() {
-            public void onClick(View v) {
-                if (hid) S.hidden.remove(r.id); else S.hidden.add(r.id);
-                save();
-                toast(hid ? tr("It can be suggested again") : tr("Won't be suggested in new plans"));
-                show(true);
-            }
-        }));
-        more.addView(smallButton("✓  " + tr("Cooked & rate"), new View.OnClickListener() {
-            public void onClick(View v) { ex.markCooked(r, System.currentTimeMillis()); }
-        }));
-        if (!r.ready) more.addView(smallButton("❄️  " + tr("Freeze portions"), new View.OnClickListener() {
-            public void onClick(View v) { freezePortions(r); }
-        }));
-        col.addView(more, topMargin(8));
-
         LinearLayout sv = row();
         sv.setGravity(Gravity.CENTER_VERTICAL);
         sv.addView(t(tr("Ingredients"), 18, P.text, true), weight());
@@ -367,8 +333,8 @@ abstract class RecipeScreen extends ShopScreen {
         if (scaleOverride > 0) {
             LinearLayout sb = row();
             sb.setGravity(Gravity.CENTER_VERTICAL);
-            sb.addView(t("⚖️ " + trf("Scaled to what you have: %s servings", Data.trim(scale * 2)), 13, P.primary, true), weight());
-            sb.addView(smallButton("↺  " + tr("Reset"), new View.OnClickListener() { public void onClick(View v) { scaleOverride = 0; show(true); } }));
+            sb.addView(t(trf("Scaled to what you have: %s servings", Data.trim(scale * 2)), 13, P.primary, true), weight());
+            sb.addView(smallButton(tr("Reset"), new View.OnClickListener() { public void onClick(View v) { scaleOverride = 0; show(true); } }));
             col.addView(sb, topMargin(6));
         }
         col.addView(t(trf("≈%d kcal per serving · %d kcal in total", Math.round(r.kcal), Math.round(r.kcal * scale * 2)), 12, P.sub, false), topMargin(4));
@@ -402,9 +368,6 @@ abstract class RecipeScreen extends ShopScreen {
         }
         col.addView(t(tr("Tap ingredients and steps to tick them off as you go. Tap an amount to scale the recipe to what you have."), 12, P.sub, false), topMargin(6));
         swapsCard(col, r, scale);
-        col.addView(button("👨‍🍳  " + tr("Cook mode"), true, new View.OnClickListener() {
-            public void onClick(View v) { cookRid = r.id; cookStep = 0; show(false); }
-        }), topMargin(10));
         col.addView(t(tr("Method"), 18, P.text, true), topMargin(18));
         LinearLayout mc = card(col);
         List<String> steps = Data.steps(r);
@@ -428,7 +391,7 @@ abstract class RecipeScreen extends ShopScreen {
             if (!stepTimes.isEmpty()) {
                 FlowLayout tf = new FlowLayout(this, dp(6));
                 for (final int mins : stepTimes) {
-                    tf.addView(smallButton("⏱  " + timeLabel(mins), new View.OnClickListener() {
+                    tf.addView(ib(R.drawable.ic_clock, timeLabel(mins), SMALL, new View.OnClickListener() {
                         public void onClick(View v) { startTimer(mins, Data.name(r) + " · " + tr("step") + " " + (stepIdx + 1)); }
                     }));
                 }
@@ -453,6 +416,7 @@ abstract class RecipeScreen extends ShopScreen {
         if (!doneSteps.isEmpty() && doneSteps.size() == steps.size())
             col.addView(t("✓ " + tr("All done — enjoy!"), 15, P.primary, true), topMargin(10));
 
+        nutritionCard(col, r);
         col.addView(t(tr("My notes"), 18, P.text, true), topMargin(18));
         final EditText notes = new EditText(this);
         notes.setHint(tr("e.g. less salt, add chilli, kids loved it"));
@@ -473,13 +437,52 @@ abstract class RecipeScreen extends ShopScreen {
         col.addView(t(trf("Quantities are for %d servings. Salt to taste unless listed.", detailServings), 12, P.sub, false), topMargin(10));
     }
 
-    void nutritionCard(LinearLayout col, Recipe r) {
+    void recipeMenu(final Recipe r) {
+        List<Act> l = new ArrayList<Act>();
+        if (r.custom) l.add(new Act(R.drawable.ic_edit, tr("Edit"), null, new Runnable() { public void run() { editRecipe(r); } }));
+        l.add(new Act(R.drawable.ic_check, tr("I ate this"), tr("Only logs it: nothing leaves the kitchen."), new Runnable() {
+            public void run() { nu.eatenDialog(prefs.foodLog(), r, null, Nutrition.dayKey(System.currentTimeMillis()), r.id); }
+        }));
+        l.add(new Act(R.drawable.ic_star, tr("Cooked & rate"), null, new Runnable() { public void run() { ex.markCooked(r, System.currentTimeMillis()); } }));
+        if (!r.ready) l.add(new Act(R.drawable.ic_snow, tr("Freeze portions"), null, new Runnable() { public void run() { freezePortions(r); } }));
+        l.add(new Act(R.drawable.ic_recipes, tr("Make my version"), null, new Runnable() { public void run() { forkRecipe(r); } }));
+        final Recipe orig = r.forkOf == null ? null : Data.BY_ID.get(r.forkOf);
+        if (orig != null) l.add(new Act(R.drawable.ic_book, S.hidden.contains(orig.id) ? tr("Plan the original again") : tr("Open the original"), null, new Runnable() {
+            public void run() {
+                if (S.hidden.remove(orig.id)) { prefs.saveSettings(S); toast(trf("%s is back in your plans", Data.name(orig))); }
+                openDetail(orig);
+            }
+        }));
+        if (!r.custom) for (final Recipe f : Data.RECIPES) if (f.custom && r.id.equals(f.forkOf)) {
+            l.add(new Act(R.drawable.ic_book, tr("Open my version"), null, new Runnable() { public void run() { openDetail(f); } }));
+            break;
+        }
+        final boolean hid = S.hidden.contains(r.id);
+        l.add(new Act(R.drawable.ic_skip, hid ? tr("Suggest again") : tr("Don't suggest"), null, new Runnable() {
+            public void run() {
+                if (hid) S.hidden.remove(r.id); else S.hidden.add(r.id);
+                save();
+                toast(hid ? tr("It can be suggested again") : tr("Won't be suggested in new plans"));
+                show(true);
+            }
+        }));
+        l.add(new Act(R.drawable.ic_share, tr("Share recipe"), null, new Runnable() { public void run() { shareRecipe(r); } }));
+        if (r.custom) {
+            Act d = new Act(R.drawable.ic_trash, tr("Delete"), null, new Runnable() {
+                public void run() {
+                    confirm(trf("Delete %s?", Data.name(r)), tr("This can't be undone. Meals using it will be replaced."), tr("Delete"), new Runnable() { public void run() { deleteRecipe(r); } });
+                }
+            });
+            d.danger = true;
+            l.add(d);
+        }
+        menu(Data.name(r), null, l);
+    }
+
+    void nutritionCard(LinearLayout parent, Recipe r) {
         Nutrition.Targets T = Nutrition.targets(S);
-        LinearLayout c = card(col);
-        LinearLayout h = row();
-        h.addView(t(tr("Nutrition per serving"), 15, P.text, true), weight());
-        h.addView(t(trf("%d%% of your day", Math.round(r.kcal * 100 / T.kcal)), 12, P.sub, false));
-        c.addView(h);
+        LinearLayout c = fold(parent, "nutri", tr("Nutrition per serving"), Math.round(r.kcal) + " kcal · " + trf("%d g protein", Math.round(r.prot)) + " · " + trf("%d%% of your day", Math.round(r.kcal * 100 / T.kcal)));
+        if (c == null) return;
         String[][] rows = {
                 {tr("Energy"), Math.round(r.kcal) + " kcal", ""},
                 {tr("Protein"), Math.round(r.prot) + " g", Math.round(r.prot * 100 / T.protMin) + "%"},
@@ -508,15 +511,9 @@ abstract class RecipeScreen extends ShopScreen {
         if (r.salt > 2.5) watch.add(tr("salty"));
         if (r.sugar > 25) watch.add(tr("high in sugars"));
         if ((r.meals.indexOf('L') >= 0 || r.meals.indexOf('D') >= 0) && r.fv < 80) watch.add(tr("little veg — add a side salad"));
-        if (!good.isEmpty()) c.addView(t("👍 " + join(good, " · "), 12, P.primary, false), topMargin(6));
+        if (!good.isEmpty()) c.addView(t(join(good, " · "), 12, P.primary, false), topMargin(6));
         if (!watch.isEmpty()) c.addView(t("⚠ " + join(watch, " · "), 12, P.gold, false), topMargin(2));
         c.addView(t(tr("Estimate from standard food tables; salt excludes what you add while cooking or at the table."), 11, P.sub, false), topMargin(4));
-        final Recipe rr = r;
-        c.addView(smallButton("🍽  " + tr("I ate this"), new View.OnClickListener() {
-            public void onClick(View v) {
-                nu.eatenDialog(prefs.foodLog(), rr, null, Nutrition.dayKey(System.currentTimeMillis()), rr.id);
-            }
-        }), wrapTop(8));
     }
 
     View numRow(String label, int value, int min, int max, String unit, Stepper cb) {
@@ -540,7 +537,7 @@ abstract class RecipeScreen extends ShopScreen {
                 for (Item o : r.items) if (o.id.equals(w.to)) continue swap; // already in it
                 Ing from = Data.ING.get(it.id), to = Data.ING.get(w.to);
                 if (c == null) {
-                    col.addView(t("⇄ " + tr("Swaps that suit you"), 15, P.text, true), topMargin(14));
+                    col.addView(t(tr("Swaps that suit you"), 15, P.text, true), topMargin(14));
                     c = card(col);
                 }
                 LinearLayout line = new LinearLayout(this);
@@ -664,10 +661,7 @@ abstract class RecipeScreen extends ShopScreen {
         for (String st : Data.steps(r)) sb.append(n++).append(". ").append(Data.step(st, detailServings)).append("\n");
         String note = prefs.note(r.id);
         if (!note.trim().isEmpty()) sb.append("\n").append(tr("My notes")).append(": ").append(note).append("\n");
-        Intent i = new Intent(Intent.ACTION_SEND);
-        i.setType("text/plain");
-        i.putExtra(Intent.EXTRA_TEXT, sb.toString());
-        startActivity(Intent.createChooser(i, tr("Share recipe")));
+        shareText(tr("Share recipe"), sb.toString());
     }
 
     void addToPlan(final Recipe r) {
@@ -691,14 +685,13 @@ abstract class RecipeScreen extends ShopScreen {
                         int[] t = targets.get(w);
                         snap();
                         Slot s = plan.days.get(t[0]).get(t[1]);
-                        s.rid = r.id;
+                        Planner.replace(S, plan, t[0], s, r.id);
                         s.locked = true;
-                        s.skip = false;
-                        s.leftover = false;
                         if (s.meal.equals("D")) Planner.relink(S, plan, t[0], rnd);
                         if (S.workLunch(t[0], s.meal) && !S.packable(r)) toast(tr("Heads-up: this one doesn't pack well for work"));
                         prefs.savePlan(plan);
-                        toast(tr("Added and locked 🔒"));
+                        show(true);
+                        showUndo(tr("Added and locked"));
                     }
                 }).setNegativeButton(tr("Cancel"), null).show();
     }

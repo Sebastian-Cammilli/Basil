@@ -76,7 +76,14 @@ abstract class Ui extends Activity {
 
     FrameLayout content;
     ScrollView scroll;
-    TextView[] navItems = new TextView[6];
+    LinearLayout[] navItems = new LinearLayout[6];
+    /** Title row and the strip under it (the days of the week): both stay put while the panes scroll. */
+    LinearLayout topBar, under;
+    /** Sections opened by hand, by key. */
+    final Set<String> openFolds = new HashSet<String>();
+    /** Day shown in the plan (-1 = today), settings page (null = the list), setup step, tab to return to from Settings. */
+    int planDay = -1, setupStep, prevTab;
+    String setTopic;
     NutriScreen nu;
     Extras ex;
     int tab = 0;
@@ -87,9 +94,8 @@ abstract class Ui extends Activity {
     final Set<Integer> doneSteps = new HashSet<Integer>();
     final Set<String> doneIngs = new HashSet<String>();
     String[] undoSnap;
-    TextView undoBar;
+    View undoBar;
     final Handler handler = new Handler();
-    View todayView;
     Draft draft;
     /** Second pane on wide windows (null on phones). Screens put secondary content here via side(col). */
     LinearLayout side;
@@ -165,8 +171,9 @@ abstract class Ui extends Activity {
 
     // recipes tab state
     String query = "";
-    boolean onlyMatching = true, onlyFavs = false;
-    int sortMode = 0; // 0 A–Z, 1 quickest, 2 cheapest
+    boolean onlyMatching = true, onlyFavs = false, onlyQuick = false;
+    String mealFilter = "";
+    int sortMode = 0; // 0 A–Z, 1 quickest, 2 cheapest, 3 use it up, 4 top rated
     LinearLayout recipeList;
 
     static String tr(String s) { return Tr.t(s); }
@@ -179,65 +186,222 @@ abstract class Ui extends Activity {
     View stepper(final int value, final int min, final int max, String one, String many, final Stepper cb) {
         LinearLayout r = row();
         r.setGravity(Gravity.CENTER_VERTICAL);
-        TextView minus = t("−", 20, value > min ? P.primary : P.line, true);
-        TextView plus = t("+", 20, value < max ? P.primary : P.line, true);
+        TextView minus = t("−", 20, value > min ? P.onTint : P.line, true);
+        TextView plus = t("+", 20, value < max ? P.onTint : P.line, true);
+        minus.setContentDescription(tr("Less"));
+        plus.setContentDescription(tr("More"));
         for (TextView b : new TextView[]{minus, plus}) {
             b.setGravity(Gravity.CENTER);
-            b.setBackground(ripple(P.tint, 18));
+            b.setBackground(ripple(P.tint, 20));
         }
         minus.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (value > min) cb.set(value - 1); } });
         plus.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (value < max) cb.set(value + 1); } });
-        TextView val = t(value + " " + (value == 1 ? one : many), 15, P.text, true);
+        String unit = value == 1 ? one : many;
+        TextView val = t(unit.isEmpty() ? String.valueOf(value) : value + " " + unit, 15, P.text, true);
         val.setGravity(Gravity.CENTER);
-        val.setMinWidth(dp(96));
-        r.addView(minus, new LinearLayout.LayoutParams(fdp(36), fdp(36)));
+        val.setMinWidth(dp(unit.isEmpty() ? 38 : 84));
+        r.addView(minus, new LinearLayout.LayoutParams(fdp(40), fdp(40)));
         r.addView(val);
-        r.addView(plus, new LinearLayout.LayoutParams(fdp(36), fdp(36)));
+        r.addView(plus, new LinearLayout.LayoutParams(fdp(40), fdp(40)));
         return r;
     }
 
-    void header(LinearLayout col, String title, String sub) {
-        TextView h = t(title, 30, P.text, true);
-        h.setLetterSpacing(-0.01f);
-        h.setPadding(dp(2), dp(6), 0, 0);
-        col.addView(h);
-        if (sub != null) {
-            TextView st = t(sub, 14, P.sub, false);
-            st.setPadding(dp(2), 0, 0, dp(6));
-            st.setLineSpacing(0, 1.1f);
-            col.addView(st, topMargin(2));
-        }
+    /* ---------- title row ---------- */
+
+    /** The title row of a tab: optional Back, the title, up to two actions, and Settings. */
+    void title(String s, View.OnClickListener back, View... actions) {
+        topBar.removeAllViews();
+        topBar.setVisibility(View.VISIBLE);
+        if (back != null) topBar.addView(iconBtn(R.drawable.ic_back, tr("Back"), back));
+        TextView h = t(s, 24, P.text, true);
+        h.setSingleLine(true);
+        h.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        h.setPadding(dp(back == null ? 14 : 2), 0, dp(4), 0);
+        if (android.os.Build.VERSION.SDK_INT >= 28) h.setAccessibilityHeading(true);
+        topBar.addView(h, weight());
+        for (View v : actions) if (v != null) topBar.addView(v);
+        if (tab != 5 && draft == null && (detail == null || side != null)) topBar.addView(iconBtn(R.drawable.ic_gear, tr("Settings"), new View.OnClickListener() {
+            public void onClick(View v) { goTab(5); }
+        }));
     }
 
-    void section(LinearLayout col, String title) { accentTitle(col, title, 17, 24); }
+    /** Opens a tab from its start: today in the plan, the topic list in Settings. */
+    void goTab(int t) {
+        dropUndoAction();
+        if (t == 5 && tab != 5) prevTab = tab;
+        detail = null; planDay = -1; setTopic = null;
+        tab = t;
+        show(false);
+    }
 
-    void sectionHeader(LinearLayout col, String title) { accentTitle(col, title, 16, 18); }
+    /* ---------- icons ---------- */
 
-    void accentTitle(LinearLayout col, String title, int sp, int top) {
+    android.widget.ImageView icon(int res, int color, int size) {
+        android.widget.ImageView v = new android.widget.ImageView(this);
+        Drawable d = getDrawable(res).mutate();
+        d.setTint(color);
+        v.setImageDrawable(d);
+        v.setLayoutParams(new LinearLayout.LayoutParams(dp(size), dp(size)));
+        return v;
+    }
+
+    /** A bare icon with a 44dp touch area and a name for TalkBack. */
+    View iconBtn(int res, String desc, View.OnClickListener l) { return iconBtn(res, desc, P.text, l); }
+
+    View iconBtn(int res, String desc, int color, View.OnClickListener l) {
+        android.widget.ImageView v = icon(res, color, 44);
+        v.setPadding(dp(11), dp(11), dp(11), dp(11));
+        v.setBackground(ripple(0x00000000, 22));
+        v.setContentDescription(desc);
+        v.setOnClickListener(l);
+        return v;
+    }
+
+    static final int SMALL = 0, SMALL_MAIN = 1, BIG = 2, BIG_MAIN = 3, SMALL_WARN = 4, LINK = 5;
+
+    /** Button with an icon in front of its label. */
+    LinearLayout ib(int res, String label, int kind, View.OnClickListener l) {
+        boolean main = kind == SMALL_MAIN || kind == BIG_MAIN, big = kind == BIG || kind == BIG_MAIN;
+        int fg = main ? P.onPrimary : kind == SMALL_WARN ? P.warn : kind == LINK ? P.primary : P.onTint;
+        LinearLayout b = row();
+        b.setGravity(Gravity.CENTER);
+        b.setMinimumHeight(dp(big ? 48 : 40));
+        b.setPadding(dp(kind == LINK ? 6 : 14), dp(6), dp(kind == LINK ? 6 : 16), dp(6));
+        b.setBackground(ripple(main ? P.primary : kind == SMALL_WARN ? P.warnBg : kind == LINK ? 0x00000000 : P.tint, big ? 24 : 20));
+        b.addView(icon(res, fg, big ? 20 : 18));
+        b.addView(space(8));
+        TextView tv = t(label, big ? 15 : 14, fg, true);
+        b.addView(tv, new LinearLayout.LayoutParams(-2, -2));
+        b.setOnClickListener(l);
+        return b;
+    }
+
+    void section(LinearLayout col, String title) { head(col, title, null); }
+
+    void sectionHeader(LinearLayout col, String title) {
+        TextView v = t(title, 13, P.sub, true);
+        v.setPadding(dp(4), dp(14), 0, dp(2));
+        col.addView(v);
+    }
+
+    /** Section title, optionally with something at the end of the line. */
+    void head(LinearLayout col, String title, View end) {
         LinearLayout r = row();
         r.setGravity(Gravity.CENTER_VERTICAL);
-        r.setPadding(dp(2), dp(top), 0, dp(8));
-        View bar = new View(this);
-        bar.setBackground(round(P.primary, 2, 0));
-        r.addView(bar, new LinearLayout.LayoutParams(dp(4), dp(18)));
-        r.addView(space(10));
-        r.addView(t(title, sp, P.text, true), weight());
+        r.setPadding(dp(4), dp(col.getChildCount() == 0 ? 4 : 18), 0, dp(4));
+        TextView h = t(title, 16, P.text, true);
+        if (android.os.Build.VERSION.SDK_INT >= 28) h.setAccessibilityHeading(true);
+        r.addView(h, weight());
+        if (end != null) r.addView(end);
         col.addView(r);
+    }
+
+    /** One line of a list card: divider above it unless it's the first, tall enough to tap. */
+    LinearLayout item(LinearLayout card, View.OnClickListener l) {
+        if (card.getChildCount() > 0) {
+            View dv = new View(this);
+            dv.setBackgroundColor(P.line);
+            card.addView(dv, new LinearLayout.LayoutParams(-1, Math.max(1, dp(1) / 2)));
+        }
+        LinearLayout r = row();
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setMinimumHeight(dp(52));
+        r.setPadding(0, dp(7), 0, dp(7));
+        if (l != null) { r.setBackground(ripple(0x00000000, 10)); r.setOnClickListener(l); }
+        card.addView(r);
+        return r;
+    }
+
+    /** A name with a quieter line under it. */
+    LinearLayout texts(String name, boolean bold, String sub, int subColor) {
+        LinearLayout v = new LinearLayout(this);
+        v.setOrientation(LinearLayout.VERTICAL);
+        v.addView(t(name, 15, P.text, bold));
+        if (sub != null && !sub.isEmpty()) v.addView(t(sub, 13, subColor, false));
+        return v;
+    }
+
+    /** A row of chips that scrolls sideways instead of taking half the screen. */
+    LinearLayout chipRow(LinearLayout parent, int top) {
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        hs.setClipToPadding(false);
+        LinearLayout r = row();
+        hs.addView(r);
+        parent.addView(hs, topMargin(top));
+        return r;
+    }
+
+    void addChip(LinearLayout row, View chip) {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
+        lp.setMargins(0, 0, dp(8), 0);
+        row.addView(chip, lp);
+    }
+
+    /** A card that opens on tap. Returns its body, or null while closed (so what's inside isn't built for nothing). */
+    LinearLayout fold(LinearLayout col, final String key, String title, String summary) {
+        final boolean open = openFolds.contains(key);
+        LinearLayout c = card(col);
+        c.setPadding(dp(16), dp(4), dp(10), dp(4));
+        LinearLayout r = item(c, new View.OnClickListener() {
+            public void onClick(View v) { if (!openFolds.remove(key)) openFolds.add(key); show(true); }
+        });
+        r.addView(texts(title, true, summary, P.sub), weight());
+        android.widget.ImageView ar = icon(R.drawable.ic_down, P.sub, 20);
+        if (open) ar.setRotation(180);
+        r.addView(ar);
+        r.addView(space(6));
+        if (android.os.Build.VERSION.SDK_INT >= 30) r.setStateDescription(open ? tr("Expanded") : tr("Collapsed"));
+        if (!open) return null;
+        LinearLayout b = new LinearLayout(this);
+        b.setOrientation(LinearLayout.VERTICAL);
+        b.setPadding(0, dp(2), dp(6), dp(10));
+        c.addView(b);
+        return b;
+    }
+
+    /* ---------- menus ---------- */
+
+    static class Act {
+        int icon; String label, sub; boolean on, danger; Runnable run;
+        Act(int icon, String label, String sub, Runnable run) { this.icon = icon; this.label = label; this.sub = sub; this.run = run; }
+    }
+
+    /** A sheet with one line per choice. */
+    void menu(String title, String intro, List<Act> acts) {
+        LinearLayout b = new LinearLayout(this);
+        b.setOrientation(LinearLayout.VERTICAL);
+        if (intro != null) b.addView(t(intro, 13, P.sub, false));
+        final android.app.Dialog[] d = new android.app.Dialog[1];
+        LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        for (final Act a : acts) {
+            LinearLayout r = item(list, new View.OnClickListener() { public void onClick(View v) { d[0].dismiss(); a.run.run(); } });
+            if (a.icon != 0) { r.addView(icon(a.icon, a.danger ? P.warn : P.onTint, 22)); r.addView(space(14)); }
+            LinearLayout tx = texts(a.label, a.on, a.sub, P.sub);
+            if (a.danger) ((TextView) tx.getChildAt(0)).setTextColor(P.warn);
+            r.addView(tx, weight());
+            if (a.on) r.addView(icon(R.drawable.ic_check, P.primary, 20));
+        }
+        b.addView(list, topMargin(4));
+        d[0] = sheet(title, b, null, null);
     }
 
     LinearLayout card(LinearLayout parent) {
         LinearLayout c = new LinearLayout(this);
         c.setOrientation(LinearLayout.VERTICAL);
         c.setPadding(dp(16), dp(14), dp(16), dp(14));
-        c.setBackground(ripple(P.card, 20, P.dark ? P.line : 0));
-        if (!P.dark) {
-            c.setElevation(1.5f * getResources().getDisplayMetrics().density);
-            if (android.os.Build.VERSION.SDK_INT >= 28) { c.setOutlineSpotShadowColor(0x55000000); c.setOutlineAmbientShadowColor(0x22000000); }
-        }
+        c.setBackground(round(P.card, 18, P.line));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.setMargins(dp(2), dp(5), dp(2), dp(5));
+        lp.setMargins(0, dp(4), 0, dp(4));
         parent.addView(c, lp);
         return c;
+    }
+
+    LinearLayout box() {
+        LinearLayout r = new LinearLayout(this);
+        r.setOrientation(LinearLayout.VERTICAL);
+        return r;
     }
 
     LinearLayout row() {
@@ -259,16 +423,18 @@ abstract class Ui extends Activity {
         TextView b = t(label, 15, primary ? P.onPrimary : P.onTint, true);
         b.setGravity(Gravity.CENTER);
         b.setPadding(dp(16), dp(12), dp(16), dp(12));
+        b.setMinHeight(dp(48));
         b.setBackground(primary ? ripple(P.primary, 24) : ripple(P.tint, 24));
         b.setOnClickListener(l);
         return b;
     }
 
     TextView smallButton(String label, View.OnClickListener l) {
-        TextView b = t(label, 13, P.onTint, true);
+        TextView b = t(label, 14, P.onTint, true);
         b.setGravity(Gravity.CENTER);
-        b.setPadding(dp(12), dp(7), dp(12), dp(7));
-        b.setBackground(ripple(P.tint, 18));
+        b.setPadding(dp(16), dp(7), dp(16), dp(7));
+        b.setMinHeight(dp(40));
+        b.setBackground(ripple(P.tint, 20));
         b.setOnClickListener(l);
         return b;
     }
@@ -277,13 +443,15 @@ abstract class Ui extends Activity {
         TextView c = t(label, 14, P.text, false);
         c.setGravity(Gravity.CENTER_VERTICAL);
         c.setPadding(dp(14), dp(8), dp(14), dp(8));
+        c.setMinHeight(dp(40));
         setChip(c, on);
         return c;
     }
 
     void setChip(TextView c, boolean on) {
         c.setTextColor(on ? P.onPrimary : P.text);
-        c.setBackground(on ? ripple(P.primary, 22) : ripple(P.dark ? P.card : Pal.blend(P.tint, 0xFFFFFFFF, 0.55f), 22, P.dark ? P.line : 0));
+        c.setBackground(on ? ripple(P.primary, 20) : ripple(P.card, 20, P.line));
+        c.setSelected(on);
     }
 
     Drawable round(int color, int radiusDp, int stroke) {
@@ -370,15 +538,16 @@ abstract class Ui extends Activity {
                 .setNegativeButton(tr("Cancel"), null).show();
     }
 
-    /** Bottom sheet: scrollable body with a primary action. Returns the dialog (already shown). */
+    /** Bottom sheet: scrollable body, with Cancel and a main action unless okLabel is null. Returns the dialog (already shown). */
     android.app.Dialog sheet(String title, View body, String okLabel, final Runnable ok) {
+        dropUndoAction();
         final android.app.Dialog d = new android.app.Dialog(this);
         d.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(dp(18), dp(10), dp(18), dp(14));
         android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
-        bg.setColor(P.card);
+        bg.setColor(P.bg);
         float r = dp(24);
         bg.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
         box.setBackground(bg);
@@ -388,27 +557,32 @@ abstract class Ui extends Activity {
         glp.gravity = Gravity.CENTER_HORIZONTAL;
         glp.bottomMargin = dp(10);
         box.addView(grip, glp);
-        box.addView(t(title, 19, P.text, true));
+        LinearLayout hd = row();
+        hd.setGravity(Gravity.CENTER_VERTICAL);
+        hd.addView(t(title, 19, P.text, true), weight());
+        hd.addView(iconBtn(R.drawable.ic_close, tr("Close"), P.sub, new View.OnClickListener() { public void onClick(View v) { d.dismiss(); } }));
+        box.addView(hd);
         ScrollView sv = new ScrollView(this);
         sv.addView(body);
         box.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1f));
-        LinearLayout br = row();
-        br.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
-        br.addView(smallButton(tr("Cancel"), new View.OnClickListener() { public void onClick(View v) { d.dismiss(); } }));
-        br.addView(space(8));
-        br.addView(button(okLabel, true, new View.OnClickListener() { public void onClick(View v) { d.dismiss(); ok.run(); } }));
-        box.addView(br, topMargin(10));
+        if (okLabel != null) {
+            LinearLayout br = row();
+            br.addView(button(tr("Cancel"), false, new View.OnClickListener() { public void onClick(View v) { d.dismiss(); } }), weight());
+            br.addView(space(8));
+            br.addView(button(okLabel, true, new View.OnClickListener() { public void onClick(View v) { d.dismiss(); ok.run(); } }), weight());
+            box.addView(br, topMargin(10));
+        }
         d.setContentView(box);
         android.view.Window w = d.getWindow();
         if (w != null) {
             w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
             w.setGravity(Gravity.BOTTOM);
-            int maxH = Math.round(getResources().getDisplayMetrics().heightPixels * 0.85f);
+            int maxH = Math.round(getResources().getDisplayMetrics().heightPixels * 0.88f);
             w.setLayout(wide() ? dp(560) : -1, -2);
             box.setMinimumHeight(0);
             sv.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
-            body.measure(View.MeasureSpec.makeMeasureSpec(getResources().getDisplayMetrics().widthPixels, View.MeasureSpec.AT_MOST), View.MeasureSpec.UNSPECIFIED);
-            if (body.getMeasuredHeight() > maxH - dp(150)) { sv.setLayoutParams(new LinearLayout.LayoutParams(-1, maxH - dp(150))); }
+            body.measure(View.MeasureSpec.makeMeasureSpec((wide() ? dp(560) : getResources().getDisplayMetrics().widthPixels) - dp(36), View.MeasureSpec.EXACTLY), View.MeasureSpec.UNSPECIFIED);
+            if (body.getMeasuredHeight() > maxH - dp(okLabel == null ? 90 : 156)) { sv.setLayoutParams(new LinearLayout.LayoutParams(-1, maxH - dp(okLabel == null ? 90 : 156))); }
             w.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         }
         d.show();
@@ -452,10 +626,9 @@ abstract class Ui extends Activity {
     /** Drops a pending undo action so a late tap can't overwrite newer edits. */
     abstract void dropUndoAction();
     abstract void snap();
+    abstract void goBack();
+    abstract void shareText(String title, String text);
 
-    /* implemented further down the screen chain */
-
-
-    /* implemented further down the screen chain */
+        /* implemented further down the screen chain */
 
 }

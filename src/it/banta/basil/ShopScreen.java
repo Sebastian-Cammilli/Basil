@@ -59,39 +59,36 @@ abstract class ShopScreen extends PlanScreen {
         return cheapestStore();
     }
 
-    /** Which days this list is for: the whole week, either half, or from today (a mid-week top-up). */
+    /** Which days this list is for: the whole week, from today (a mid-week top-up), or either half. */
     void shopWindow(LinearLayout col) {
         int today = plan.start > 0 ? (int) Math.floor((System.currentTimeMillis() - plan.start) / 86400000.0) : 0;
-        final int[][] w = {{0, 6}, {0, 2}, {3, 6}, {Math.max(0, Math.min(6, today)), 6}};
-        String[] names = {tr("Whole week"), Data.day(0) + "–" + Data.day(2), Data.day(3) + "–" + Data.day(6), tr("From today")};
-        FlowLayout f = new FlowLayout(this, dp(6));
+        final int[][] w = {{0, 6}, {today, 6}, {0, 2}, {3, 6}};
+        String[] names = {tr("Whole week"), tr("From today"), day3(0) + "–" + day3(2), day3(3) + "–" + day3(6)};
+        LinearLayout f = chipRow(col, 8);
+        boolean hit = false;
         for (int i = 0; i < w.length; i++) {
-            if (i == 3 && (today <= 0 || today > 6)) continue;
+            if (i == 1 && (today <= 0 || today > 6)) continue;
             final int[] x = w[i];
-            boolean cur = S.shopStart == plan.start ? S.shopFrom == x[0] && S.shopTo == x[1] : i == 0;
-            TextView c = chip(names[i], cur && (i != 3 || x[0] != 0));
+            boolean on = !hit && (S.shopStart == plan.start ? S.shopFrom == x[0] && S.shopTo == x[1] : i == 0);
+            hit |= on;
+            TextView c = chip(names[i], on);
             c.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { S.shopFrom = x[0]; S.shopTo = x[1]; S.shopStart = plan.start; save(); show(true); }
+                public void onClick(View v) { S.shopFrom = x[0]; S.shopTo = x[1]; S.shopStart = plan.start; save(); show(false); }
             });
-            f.addView(c);
+            addChip(f, c);
         }
-        col.addView(f, topMargin(4));
-        if (S.shopStart == plan.start && (S.shopFrom > 0 || S.shopTo < 6)) col.addView(t("📅 " + trf("Only meals from %s to %s", Data.day(S.shopFrom), Data.day(S.shopTo)), 12, P.sub, false), topMargin(4));
     }
 
-    /** What the shop really cost: logged receipts show how far Basil's estimates run, and correct the next one. */
     /**
      * What the shop really cost. Each receipt belongs to one shop and is compared with that shop's own part of the
      * list (with a split list, only the lines bought there), and prices you typed yourself are kept out of the
      * correction, since they're already exact.
      */
-    void receiptCard(LinearLayout right, final List<Line> lines, final Store act) {
+    void receiptCard(LinearLayout c, final List<Line> lines, final Store act) {
         final List<String> rs = new ArrayList<String>();
         final List<double[]> rec = prefs.receipts(rs);
         // the shops this list is bought at: the split's shops, or just the main one
-        final List<Store> shops = new ArrayList<Store>();
-        if (Shopping.split(S, act)) { for (Store st : Shopping.splitTotals(S, lines, act).keySet()) if (st != null) shops.add(st); }
-        else if (act != null) shops.add(act);
+        final List<Store> shops = receiptShops(lines, act);
         double likely = 0, plain = 0;
         boolean calibrated = false;
         for (Store st : shops) {
@@ -101,8 +98,7 @@ abstract class ShopScreen extends PlanScreen {
             likely += Kitchen.calibratedTotal(b[0], b[1], f);
             plain += b[0] + b[1];
         }
-        LinearLayout c = card(right);
-        c.addView(t("🧾 " + tr("Receipts"), 15, P.text, true));
+        c.addView(t(tr("Receipts"), 15, P.text, true), topMargin(16));
         if (calibrated) {
             if (shops.size() == 1) {
                 double f = Kitchen.receiptFactor(rec, rs, shops.get(0).id);
@@ -119,10 +115,7 @@ abstract class ShopScreen extends PlanScreen {
             LinearLayout r = row();
             r.setGravity(Gravity.CENTER_VERTICAL);
             r.addView(t(df.format(new Date((long) x[0])) + " · " + (st == null ? sid : st.name) + " · " + Data.eur(x[2]) + "  (" + trf("estimate %s", Data.eur(x[1])) + ")", 12, P.sub, false), weight());
-            TextView del = t("🗑", 14, P.sub, false);
-            del.setPadding(dp(10), dp(6), dp(6), dp(6));
-            del.setContentDescription(tr("Delete this receipt?"));
-            del.setOnClickListener(new View.OnClickListener() {
+            View del = iconBtn(R.drawable.ic_trash, tr("Delete this receipt?"), P.sub, new View.OnClickListener() {
                 public void onClick(View v) {
                     prefs.deleteReceipt((long) x[0]);
                     show(true);
@@ -133,20 +126,26 @@ abstract class ShopScreen extends PlanScreen {
             r.addView(del);
             c.addView(r, topMargin(2));
         }
-        c.addView(smallButton("＋ " + tr("What did I pay?"), new View.OnClickListener() {
-            public void onClick(View v) {
-                if (shops.size() <= 1) { askPaid(lines, act, shops.isEmpty() ? null : shops.get(0)); return; }
-                // a split list: one receipt per shop, so ask which shop this receipt is from
-                String[] names = new String[shops.size()];
-                for (int i = 0; i < shops.size(); i++) {
-                    double[] b = Shopping.basket(S, lines, act, shops.get(i));
-                    names[i] = shops.get(i).name + " · " + trf("estimate %s", Data.eur(b[0] + b[1]));
-                }
-                dialog().setTitle(tr("Which shop is this receipt from?")).setItems(names, new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface d, int w) { askPaid(lines, act, shops.get(w)); }
-                }).setNegativeButton(tr("Cancel"), null).show();
-            }
-        }), wrapTop(8));
+        c.addView(ib(R.drawable.ic_receipt, tr("What did I pay?"), SMALL, new View.OnClickListener() { public void onClick(View v) { paid(lines, act); } }), wrapTop(8));
+    }
+
+    List<Store> receiptShops(List<Line> lines, Store act) {
+        List<Store> shops = new ArrayList<Store>();
+        if (Shopping.split(S, act)) { for (Store st : Shopping.splitTotals(S, lines, act).keySet()) if (st != null) shops.add(st); }
+        else if (act != null) shops.add(act);
+        return shops;
+    }
+
+    void paid(final List<Line> lines, final Store act) {
+        final List<Store> shops = receiptShops(lines, act);
+        if (shops.size() <= 1) { askPaid(lines, act, shops.isEmpty() ? null : shops.get(0)); return; }
+        // a split list: one receipt per shop, so ask which shop this receipt is from
+        List<Act> l = new ArrayList<Act>();
+        for (final Store st : shops) {
+            double[] b = Shopping.basket(S, lines, act, st);
+            l.add(new Act(0, st.name, trf("estimate %s", Data.eur(b[0] + b[1])), new Runnable() { public void run() { askPaid(lines, act, st); } }));
+        }
+        menu(tr("Which shop is this receipt from?"), null, l);
     }
 
     void askPaid(final List<Line> lines, Store act, final Store st) {
@@ -169,213 +168,227 @@ abstract class ShopScreen extends PlanScreen {
     }
 
     void buildShop(LinearLayout col) {
-        String range = "";
-        if (plan != null && plan.start > 0) {
-            SimpleDateFormat df = new SimpleDateFormat("d MMM", Data.it ? Locale.ITALIAN : Locale.UK);
-            range = df.format(new Date(plan.start)) + " – " + df.format(new Date(plan.start + 6L * 86400000L)) + " · ";
-        }
-        header(col, tr("Shopping list"), range + people(S.people));
-        if (plan == null || isEmpty(plan)) {
-            LinearLayout c = card(col);
-            c.addView(t(tr("Build a weekly plan first — the list is made from it."), 15, P.text, false));
-            return;
-        }
-        shopWindow(col);
-        final List<Line> lines = new ArrayList<Line>();
-        final Set<String> bulkIds = new HashSet<String>();
-        List<Line> stapleLines = new ArrayList<Line>();
-        final List<Line> covered = new ArrayList<Line>();
-        for (Line l : Shopping.build(S, plan)) {
-            if (l.covered) { covered.add(l); continue; }
-            if (S.bulkStaples && Shopping.staple(l)) { stapleLines.add(Shopping.weeks(l, 4)); bulkIds.add(l.ing.id); }
+        final boolean has = plan != null && !isEmpty(plan);
+        final List<Line> lines = new ArrayList<Line>(), covered = new ArrayList<Line>(), stapleLines = new ArrayList<Line>();
+        final List<String> extras = prefs.extras();
+        if (has) for (Line l : Shopping.build(S, plan)) {
+            if (l.covered) covered.add(l);
+            else if (S.bulkStaples && Shopping.staple(l)) stapleLines.add(Shopping.weeks(l, 4));
             else lines.add(l);
         }
+        final Set<String> bulkIds = new HashSet<String>();
+        for (Line l : stapleLines) bulkIds.add(l.ing.id);
         lines.addAll(stapleLines);
-
-        // on the inner Fold screen: the list on the left; shops, trolley, extras and what's at home on the right
-        final LinearLayout right = side(col);
-        if (right != col) header(right, tr("Shops & trolley"), tr("Totals, your own prices and what's already bought."));
-
-        // ---- store comparison
-        List<Store> stores = new ArrayList<Store>();
-        for (String id : S.stores) { Store st = Data.store(id); if (st != null) stores.add(st); }
-        LinearLayout sc = card(right);
-        if (stores.isEmpty()) {
-            sc.addView(t(tr("Estimated total"), 13, P.sub, false));
-            sc.addView(t(Data.eur(Shopping.total(S, lines, null)), 24, P.text, true));
-            sc.addView(t(tr("Add your supermarkets in Settings to compare them."), 13, P.sub, false), topMargin(4));
-        } else {
-            Store cheapest = cheapestStore(lines);
-            final Store act = activeStore();
-            sc.addView(t(tr("Estimated total by supermarket"), 13, P.sub, false));
-            FlowLayout fl = new FlowLayout(this, dp(8));
-            for (final Store st : stores) {
-                String lbl = st.name + "  " + Data.eur(Shopping.total(S, lines, st)) + (st == cheapest && stores.size() > 1 ? "  ✓ " + tr("cheapest") : "");
-                TextView ch = chip(lbl, st == act);
-                ch.setOnClickListener(new View.OnClickListener() {
-                    public void onClick(View v) { S.activeStore = st.id; prefs.saveSettings(S); prefs.applyKitchen(S); show(true); }
-                });
-                fl.addView(ch);
-            }
-            sc.addView(fl, topMargin(8));
-            if (Shopping.split(S, act)) {
-                StringBuilder sb = new StringBuilder();
-                double tot = 0;
-                for (java.util.Map.Entry<Store, Double> e : Shopping.splitTotals(S, lines, act).entrySet()) {
-                    sb.append(sb.length() > 0 ? " + " : "").append(e.getKey() == null ? "?" : e.getKey().name).append(' ').append(Data.eur(e.getValue()));
-                    tot += e.getValue();
-                }
-                sc.addView(t(trf("Split shop: %s", Data.eur(tot)), 15, P.primary, true), topMargin(8));
-                sc.addView(t(sb.toString(), 12, P.sub, false));
-            }
-            FlowLayout links = new FlowLayout(this, dp(8));
-            if (stores.size() > 1) links.addView(smallButton("🏪 " + tr("Split by aisle…"), new View.OnClickListener() {
-                public void onClick(View v) { splitSheet(); }
-            }));
-            links.addView(smallButton(trf("%s offers this week", act.name), new View.OnClickListener() {
-                public void onClick(View v) {
-                    open("https://www.google.com/search?q=" + Uri.encode("volantino offerte " + act.name + " questa settimana"));
-                }
-            }));
-            sc.addView(links, topMargin(10));
+        title(tr("Shopping list"), null,
+                has ? iconBtn(R.drawable.ic_scan, tr("Scan to tick off"), new View.OnClickListener() { public void onClick(View v) { ex.startScan(2); } }) : null,
+                has ? iconBtn(R.drawable.ic_more, tr("More"), new View.OnClickListener() { public void onClick(View v) { shopMenu(lines, extras); } }) : null);
+        if (!has) {
+            LinearLayout c = card(col);
+            c.addView(t(tr("No plan yet"), 18, P.text, true));
+            c.addView(t(tr("The list is made from the meals in your plan."), 14, P.sub, false));
+            c.addView(button(tr("Plan my week"), true, new View.OnClickListener() { public void onClick(View v) { regenerate(); } }), topMargin(12));
+            return;
         }
-        receiptCard(right, lines, stores.isEmpty() ? null : activeStore());
-        ex.shopFinderCard(right, lines);
-        if (!lines.isEmpty()) col.addView(smallButton("📷  " + tr("Scan to tick off"), new View.OnClickListener() {
-            public void onClick(View v) { ex.startScan(2); }
-        }), wrapTop(8));
-
-        // ---- actions
+        final LinearLayout right = side(col);
+        quickAdd(col, extras);
+        shopWindow(col);
         final Set<String> checked = prefs.checked();
-        final List<String> extras = prefs.extras();
-        LinearLayout acts = row();
-        acts.addView(button(tr("Share list"), false, new View.OnClickListener() {
-            public void onClick(View v) { shareList(lines, extras, false); }
-        }), weight());
-        acts.addView(space(8));
-        acts.addView(button(tr("Copy"), false, new View.OnClickListener() {
-            public void onClick(View v) { shareList(lines, extras, true); }
-        }), weight());
-        acts.addView(space(8));
-        acts.addView(button(tr("Untick all"), false, new View.OnClickListener() {
-            public void onClick(View v) { prefs.saveChecked(new HashSet<String>()); show(true); }
-        }), weight());
-        col.addView(acts, topMargin(10));
+        final Store act = S.stores.isEmpty() ? null : activeStore();
+        List<String> xGot = new ArrayList<String>(), xBuy = new ArrayList<String>();
+        for (String x : extras) (checked.contains("x:" + x) ? xGot : xBuy).add(x);
+        List<Line> inTrolley = new ArrayList<Line>(), toBuy = new ArrayList<Line>();
+        for (Line l : lines) (checked.contains(l.ing.id) ? inTrolley : toBuy).add(l);
+        int all = lines.size() + extras.size(), got = inTrolley.size() + xGot.size();
+        summary(right, lines, act, got, all);
 
-        int done = 0;
-        for (Line l : lines) if (checked.contains(l.ing.id)) done++;
-        col.addView(t(trf("%d of %d items in the trolley · long-press an item for pantry, fridge or your own price", done, lines.size()), 12, P.sub, false), topMargin(10));
-
-        // unticked items by aisle, ticked items collected at the bottom
+        // your own additions first, then the list by aisle
+        if (!xBuy.isEmpty()) {
+            sectionHeader(col, tr("Your additions"));
+            LinearLayout xc = card(col);
+            xc.setPadding(dp(14), dp(2), dp(4), dp(2));
+            for (String x : xBuy) extraRow(xc, x, false);
+        }
         String cat = null;
         LinearLayout c = null;
-        List<Line> inTrolley = new ArrayList<Line>();
-        boolean bulkHeader = false;
-        for (final Line l : lines) {
-            if (checked.contains(l.ing.id)) { inTrolley.add(l); continue; }
+        boolean bulkHeader = false, split = Shopping.split(S, act);
+        for (Line l : toBuy) {
             if (bulkIds.contains(l.ing.id) && !bulkHeader) {
                 bulkHeader = true;
-                sectionHeader(col, "📦 " + tr("Staples: stock up for 4 weeks"));
-                col.addView(t(tr("Quantities cover about 4 weeks of this plan. Next week, long-press anything you still have to leave it off."), 12, P.sub, false));
+                head(col, tr("Staples: stock up for 4 weeks"), null);
                 cat = null;
             }
             if (!l.ing.cat.equals(cat)) {
                 cat = l.ing.cat;
-                Store at = Shopping.split(S, activeStore()) ? Shopping.storeFor(S, l, activeStore()) : null;
-                sectionHeader(col, tr(cat) + (at != null ? "  ·  🏪 " + at.name : ""));
+                Store at = split ? Shopping.storeFor(S, l, act) : null;
+                sectionHeader(col, tr(cat) + (at != null ? " · " + at.name : ""));
                 c = card(col);
-                c.setPadding(dp(4), dp(4), dp(12), dp(4));
+                c.setPadding(dp(14), dp(2), dp(4), dp(2));
             }
-            c.addView(lineRow(l, false));
+            lineRow(c, l, false);
         }
-        if (lines.size() > 0 && inTrolley.size() == lines.size())
-            col.addView(t("✓ " + tr("Everything from the plan is in the trolley."), 15, P.primary, true), topMargin(14));
+        if (toBuy.isEmpty() && xBuy.isEmpty()) {
+            LinearLayout dc = card(col);
+            dc.setBackground(round(P.tint, 18, 0));
+            dc.addView(t(all > 0 ? tr("Everything is in the trolley.") : tr("Nothing to buy for these days."), 15, P.onTint, true));
+        }
 
+        if (got > 0) {
+            head(right, trf("In the trolley (%d)", got), null);
+            final List<Line> toMove = new ArrayList<Line>();
+            for (Line l : inTrolley) if (!checked.contains("moved:" + l.ing.id) && !l.ing.cat.equals("Oils, Spices & Condiments")) toMove.add(l);
+            LinearLayout bc = card(right);
+            if (!toMove.isEmpty()) bc.addView(ib(R.drawable.ic_kitchen, trf("Put %d items in the Kitchen", toMove.size()), BIG_MAIN, new View.OnClickListener() {
+                public void onClick(View v) { moveSheet(toMove); }
+            }), topMargin(2));
+            if (act != null) bc.addView(ib(R.drawable.ic_receipt, tr("What did I pay?"), BIG, new View.OnClickListener() { public void onClick(View v) { paid(lines, act); } }), topMargin(toMove.isEmpty() ? 2 : 8));
+            if (bc.getChildCount() == 0) right.removeView(bc);
+            LinearLayout tc = card(right);
+            tc.setPadding(dp(14), dp(2), dp(4), dp(2));
+            for (Line l : inTrolley) lineRow(tc, l, true);
+            for (String x : xGot) extraRow(tc, x, true);
+        }
         if (!covered.isEmpty()) {
-            sectionHeader(right, "🧊 " + trf("Already at home (%d)", covered.size()));
-            LinearLayout hc = card(right);
-            for (Line l : covered) {
-                LinearLayout r = row();
-                r.setPadding(dp(8), dp(4), 0, dp(4));
-                r.addView(t(Data.name(l.ing), 14, P.text, false), weight());
-                r.addView(t(Data.qty(l.fromFridge, l.ing.unit) + " " + tr("needed"), 12, P.sub, false));
-                hc.addView(r);
+            LinearLayout hc = fold(right, "covered", trf("Already at home (%d)", covered.size()), null);
+            if (hc != null) for (final Line l : covered) {
+                LinearLayout r = item(hc, null);
+                r.addView(t(Data.name(l.ing), 15, P.text, false), weight());
+                r.addView(t(Data.qty(l.fromFridge, l.ing.unit) + " " + tr("needed"), 13, P.sub, false));
             }
-            hc.addView(t(tr("Covered by what's in your fridge & cupboard (Kitchen tab)."), 11, P.sub, false), topMargin(4));
         }
+        LinearLayout tools = fold(right, "shops", tr("Shops, prices and receipts"), null);
+        if (tools != null) {
+            FlowLayout links = new FlowLayout(this, dp(8));
+            if (S.stores.size() > 1) links.addView(ib(R.drawable.ic_shop, tr("Split by aisle…"), SMALL, new View.OnClickListener() { public void onClick(View v) { splitSheet(); } }));
+            if (act != null) links.addView(ib(R.drawable.ic_info, trf("%s offers this week", act.name), SMALL, new View.OnClickListener() {
+                public void onClick(View v) { open("https://www.google.com/search?q=" + Uri.encode("volantino offerte " + act.name + " questa settimana")); }
+            }));
+            TextView bk = chip(tr("Bulk-buy staples for 4 weeks"), S.bulkStaples);
+            bk.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { S.bulkStaples = !S.bulkStaples; save(); show(true); } });
+            links.addView(bk);
+            tools.addView(links);
+            ex.shopFinderCard(tools, lines);
+            receiptCard(tools, lines, act);
+        }
+        TextView pn = t(tr("Prices are rough estimates: typical Italian shelf prices adjusted by each chain's general price level. They are not live prices or current offers."), 12, P.sub, false);
+        pn.setPadding(dp(4), dp(8), dp(4), 0);
+        right.addView(pn);
+    }
 
-        // ---- extras
-        sectionHeader(right, tr("Other things to buy"));
-        LinearLayout ec = card(right);
-        LinearLayout addRow = row();
-        addRow.setGravity(Gravity.CENTER_VERTICAL);
+    void shopMenu(final List<Line> lines, final List<String> extras) {
+        List<Act> l = new ArrayList<Act>();
+        l.add(new Act(R.drawable.ic_share, tr("Share list"), null, new Runnable() { public void run() { shareList(lines, extras, false); } }));
+        l.add(new Act(R.drawable.ic_book, tr("Copy"), null, new Runnable() { public void run() { shareList(lines, extras, true); } }));
+        l.add(new Act(R.drawable.ic_sync, tr("Untick all"), null, new Runnable() {
+            public void run() { snap(); prefs.saveChecked(new HashSet<String>()); show(false); showUndo(tr("List unticked")); }
+        }));
+        menu(tr("Shopping list"), null, l);
+    }
+
+    boolean focusAdd;
+    /** Add anything to the list; the field stays ready for the next thing. */
+    void quickAdd(LinearLayout col, final List<String> extras) {
+        LinearLayout r = row();
+        r.setGravity(Gravity.CENTER_VERTICAL);
         final EditText et = new EditText(this);
-        et.setHint(tr("e.g. coffee, cat food"));
+        et.setHint(tr("Add something: coffee, cat food…"));
         et.setTextColor(P.text);
         et.setHintTextColor(P.sub);
+        et.setTextSize(15);
         et.setSingleLine(true);
         et.setImeOptions(EditorInfo.IME_ACTION_DONE);
         et.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
-        addRow.addView(et, weight());
+        et.setBackground(round(P.card, 14, P.line));
+        et.setPadding(dp(14), dp(12), dp(14), dp(12));
+        r.addView(et, weight());
         final Runnable add = new Runnable() {
             public void run() {
                 String v = et.getText().toString().trim();
                 if (v.isEmpty()) return;
-                extras.add(v);
-                prefs.saveExtras(extras);
+                dropUndoAction();
+                if (!extras.contains(v)) { extras.add(v); prefs.saveExtras(extras); }
+                Set<String> ck = prefs.checked();
+                if (ck.remove("x:" + v)) prefs.saveChecked(ck);
+                focusAdd = true;
                 show(true);
             }
         };
         et.setOnEditorActionListener(new TextView.OnEditorActionListener() {
-            public boolean onEditorAction(TextView v, int a, android.view.KeyEvent e) { add.run(); return true; }
+            public boolean onEditorAction(TextView v, int a, android.view.KeyEvent e) { if (e == null || e.getAction() == android.view.KeyEvent.ACTION_DOWN) add.run(); return true; }
         });
-        addRow.addView(smallButton(tr("Add"), new View.OnClickListener() { public void onClick(View v) { add.run(); } }));
-        ec.addView(addRow);
-        for (int i = 0; i < extras.size(); i++) {
-            final int idx = i;
-            final String key = "x:" + extras.get(i);
-            LinearLayout r = row();
-            r.setGravity(Gravity.CENTER_VERTICAL);
-            final CheckBox cb = new CheckBox(this);
-            cb.setButtonTintList(ColorStateList.valueOf(P.primary));
-            cb.setChecked(checked.contains(key));
-            final TextView name = t(extras.get(i), 15, P.text, false);
-            styleChecked(name, r, cb.isChecked());
-            cb.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    Set<String> ck = prefs.checked();
-                    if (cb.isChecked()) ck.add(key); else ck.remove(key);
-                    prefs.saveChecked(ck);
-                    styleChecked(name, (View) cb.getParent(), cb.isChecked());
-                }
-            });
-            r.addView(cb);
-            r.addView(name, weight());
-            TextView x = t("✕", 16, P.sub, false);
-            x.setPadding(dp(12), dp(8), dp(8), dp(8));
-            x.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { extras.remove(idx); prefs.saveExtras(extras); show(true); }
-            });
-            r.addView(x);
-            ec.addView(r);
-        }
+        View b = iconBtn(R.drawable.ic_plus, tr("Add"), P.onPrimary, new View.OnClickListener() { public void onClick(View v) { add.run(); } });
+        b.setBackground(ripple(P.primary, 14));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(46), dp(46));
+        lp.leftMargin = dp(8);
+        r.addView(b, lp);
+        col.addView(r, topMargin(2));
+        if (focusAdd) { focusAdd = false; et.requestFocus(); }
+    }
 
-        if (!inTrolley.isEmpty()) {
-            sectionHeader(right, "✓ " + trf("In the trolley (%d)", inTrolley.size()));
-            final List<Line> toMove = new ArrayList<Line>();
-            for (Line l : inTrolley) if (!checked.contains("moved:" + l.ing.id) && !l.ing.cat.equals("Oils, Spices & Condiments")) toMove.add(l);
-            if (!toMove.isEmpty()) {
-                TextView mv = button("🧊  " + trf("Put %d items in the Kitchen", toMove.size()), true, new View.OnClickListener() {
-                    public void onClick(View v) { moveSheet(toMove); }
-                });
-                right.addView(mv, topMargin(4));
+    /** What it costs, how far along you are, and the same list at your other shops. */
+    void summary(LinearLayout col, List<Line> lines, final Store act, int got, int all) {
+        LinearLayout sc = card(col);
+        sc.addView(t(act != null ? "≈ " + Data.eur(Shopping.total(S, lines, act)) : trf("%d things", all), 24, P.text, true));
+        sc.addView(t(trf("%d of %d in the trolley", got, all), 13, P.sub, false));
+        sc.addView(nu.bar(all == 0 ? 0 : got / (double) all, P.primary), topMargin(8));
+        if (act == null) {
+            sc.addView(t(tr("Pick your shops to see prices and compare them."), 13, P.sub, false), topMargin(8));
+            sc.addView(smallButton(tr("Choose shops"), new View.OnClickListener() { public void onClick(View v) { goTab(5); setTopic = "shops"; show(false); } }), wrapTop(8));
+            return;
+        }
+        Store cheapest = cheapestStore(lines);
+        LinearLayout f = chipRow(sc, 10);
+        for (String id : S.stores) {
+            final Store st = Data.store(id);
+            if (st == null) continue;
+            TextView ch = chip(st.name + " " + Data.eur(Shopping.total(S, lines, st)) + (st == cheapest && S.stores.size() > 1 ? " ✓" : ""), st == act);
+            ch.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { S.activeStore = st.id; prefs.saveSettings(S); prefs.applyKitchen(S); show(true); }
+            });
+            addChip(f, ch);
+        }
+        if (cheapest != null && S.stores.size() > 1) sc.addView(t("✓ " + trf("Cheapest: %s", cheapest.name), 13, P.sub, false), topMargin(8));
+        if (Shopping.split(S, act)) {
+            StringBuilder sb = new StringBuilder();
+            double tot = 0;
+            for (Map.Entry<Store, Double> e : Shopping.splitTotals(S, lines, act).entrySet()) {
+                sb.append(sb.length() > 0 ? " + " : "").append(e.getKey() == null ? "?" : e.getKey().name).append(' ').append(Data.eur(e.getValue()));
+                tot += e.getValue();
             }
-            LinearLayout tc = card(right);
-            tc.setPadding(dp(4), dp(4), dp(12), dp(4));
-            for (Line l : inTrolley) tc.addView(lineRow(l, true));
+            sc.addView(t(trf("Split shop: %s", Data.eur(tot)), 15, P.primary, true), topMargin(8));
+            sc.addView(t(sb.toString(), 13, P.sub, false));
         }
+    }
 
-        col.addView(t(tr("Prices are rough estimates: typical Italian shelf prices adjusted by each chain's general price level. They are not live prices or current offers."), 12, P.sub, false), topMargin(16));
+    /** Tapping anywhere on the line ticks it: easier with one hand in a shop. */
+    LinearLayout tickRow(LinearLayout card, String name, String below, boolean on, final Runnable tick) {
+        LinearLayout r = item(card, new View.OnClickListener() {
+            public void onClick(View v) { v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY); dropUndoAction(); tick.run(); show(true); }
+        });
+        FrameLayout box = new FrameLayout(this);
+        box.setBackground(round(on ? P.primary : 0x00000000, 8, on ? 0 : P.sub));
+        if (on) box.addView(icon(R.drawable.ic_check, P.onPrimary, 16), new FrameLayout.LayoutParams(dp(16), dp(16), Gravity.CENTER));
+        r.addView(box, new LinearLayout.LayoutParams(dp(24), dp(24)));
+        r.addView(space(12));
+        LinearLayout tx = texts(name, !on, below, P.sub);
+        if (on) { TextView n = (TextView) tx.getChildAt(0); n.setPaintFlags(n.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG); n.setTextColor(P.sub); }
+        r.addView(tx, weight());
+        if (android.os.Build.VERSION.SDK_INT >= 30) r.setStateDescription(on ? tr("In the trolley") : tr("To buy"));
+        return r;
+    }
+
+    void extraRow(LinearLayout card, final String x, final boolean on) {
+        LinearLayout r = tickRow(card, x, null, on, new Runnable() {
+            public void run() { Set<String> ck = prefs.checked(); if (on) ck.remove("x:" + x); else ck.add("x:" + x); prefs.saveChecked(ck); }
+        });
+        r.addView(iconBtn(R.drawable.ic_close, tr("Remove"), P.sub, new View.OnClickListener() {
+            public void onClick(View v) {
+                final List<String> was = prefs.extras(), now = prefs.extras();
+                now.remove(x);
+                prefs.saveExtras(now);
+                show(true);
+                showUndoAction(tr("Removed"), new Runnable() { public void run() { prefs.saveExtras(was); } });
+            }
+        }));
     }
 
     /** Ingredients thrown away twice or more in the last 60 days (cached for one screen build). */
@@ -392,54 +405,26 @@ abstract class ShopScreen extends PlanScreen {
         return wastedCache;
     }
 
-    View lineRow(final Line l, boolean on) {
-        final LinearLayout r = row();
-        r.setGravity(Gravity.CENTER_VERTICAL);
-        r.setPadding(0, dp(4), 0, dp(4));
-        final CheckBox cb = new CheckBox(this);
-        cb.setButtonTintList(ColorStateList.valueOf(P.primary));
-        cb.setChecked(on);
-        cb.setClickable(false);
-        cb.setFocusable(false);
-        r.addView(cb);
-        LinearLayout txt = new LinearLayout(this);
-        txt.setOrientation(LinearLayout.VERTICAL);
-        final TextView name = t(Data.name(l.ing), 15, P.text, true);
-        txt.addView(name);
-        if (!on) {
-            txt.addView(t(Shopping.packText(l), 12, P.sub, false));
-            if (oftenWasted().contains(l.ing.id))
-                txt.addView(t("🗑 " + tr("You often throw this away: buy a smaller pack or freeze some"), 11, P.warn, false));
-            TextView u = t(tr("for") + " " + join(l.usedIn, ", "), 11, P.sub, false);
-            u.setMaxLines(2);
-            txt.addView(u);
+    void lineRow(LinearLayout card, final Line l, final boolean on) {
+        LinearLayout r = tickRow(card, Data.name(l.ing), Shopping.buyText(l), on, new Runnable() {
+            public void run() { Set<String> ck = prefs.checked(); if (on) ck.remove(l.ing.id); else ck.add(l.ing.id); prefs.saveChecked(ck); }
+        });
+        if (!on && oftenWasted().contains(l.ing.id))
+            ((LinearLayout) r.getChildAt(2)).addView(t(tr("You often throw this away: buy a smaller pack or freeze some"), 12, P.warn, false));
+        final Store st = Shopping.storeFor(S, l, S.stores.isEmpty() ? null : activeStore());
+        if (st != null) {
+            boolean own = S.ownPrices.containsKey(st.id + ":" + l.ing.id);
+            TextView price = t((own ? "" : "≈") + Data.eur(Shopping.cost(S, l, st)), 13, own ? P.primary : P.sub, own);
+            price.setGravity(Gravity.CENTER_VERTICAL);
+            price.setMinHeight(dp(44));
+            price.setPadding(dp(8), 0, dp(2), 0);
+            price.setContentDescription(tr("Price") + " " + price.getText());
+            // tap the price to type what it really costs here (builds up your own prices while you shop)
+            price.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { ex.askPrice(l, st); } });
+            r.addView(price);
         }
-        r.addView(txt, weight());
-        final Store st = Shopping.storeFor(S, l, activeStore());
-        boolean own = st != null && S.ownPrices.containsKey(st.id + ":" + l.ing.id);
-        TextView price = t((own ? "" : "≈") + Data.eur(Shopping.cost(S, l, st)) + (st != null ? " ✎" : ""), 13, own ? P.primary : P.text, own);
-        price.setPadding(dp(10), dp(8), dp(4), dp(8));
-        // tap the price to type what it really costs here (builds up your own prices while you shop)
-        if (st != null) price.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { ex.askPrice(l, st); } });
-        r.addView(price);
-        styleChecked(name, r, on);
-        r.setBackground(ripple(0x00000000, 8));
-        r.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                Set<String> ck = prefs.checked();
-                if (ck.contains(l.ing.id)) ck.remove(l.ing.id); else ck.add(l.ing.id);
-                prefs.saveChecked(ck);
-                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
-                show(true);
-            }
-        });
-        r.setOnLongClickListener(new View.OnLongClickListener() {
-            public boolean onLongClick(View v) {
-                ex.lineMenu(l);
-                return true;
-            }
-        });
-        return r;
+        r.addView(iconBtn(R.drawable.ic_more, tr("More") + ": " + Data.name(l.ing), P.sub, new View.OnClickListener() { public void onClick(View v) { ex.lineMenu(l); } }));
+        r.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { ex.lineMenu(l); return true; } });
     }
 
     /** Choose a shop per aisle, e.g. dry staples at a discount chain and fresh produce at a supermarket. */
@@ -501,7 +486,7 @@ abstract class ShopScreen extends PlanScreen {
 
     void shareList(List<Line> lines, List<String> extras, boolean copy) {
         Set<String> checked = prefs.checked();
-        StringBuilder sb = new StringBuilder("🛒 " + tr("Shopping list") + " (Basil)\n");
+        StringBuilder sb = new StringBuilder(tr("Shopping list") + " (Basil)\n");
         String cat = null;
         Locale loc = Data.it ? Locale.ITALIAN : Locale.UK;
         for (Line l : lines) {
@@ -521,10 +506,7 @@ abstract class ShopScreen extends PlanScreen {
             toast(tr("List copied"));
             return;
         }
-        Intent i = new Intent(Intent.ACTION_SEND);
-        i.setType("text/plain");
-        i.putExtra(Intent.EXTRA_TEXT, sb.toString());
-        startActivity(Intent.createChooser(i, tr("Share shopping list")));
+        shareText(tr("Share shopping list"), sb.toString());
     }
 
 

@@ -101,11 +101,8 @@ abstract class EditorScreen extends SettingsScreen {
 
     void buildEditor(LinearLayout col) {
         final Draft d = draft;
-        TextView back = t("←  " + tr("Cancel"), 15, P.primary, true);
-        back.setPadding(dp(4), dp(8), dp(12), dp(8));
-        back.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { onBackPressed(); } });
-        col.addView(back);
-        header(col, d.id == null ? tr("New recipe") : tr("Edit recipe"), tr("Pick ingredients from Basil's list so prices, diets and the shopping list work."));
+        title(d.id == null ? tr("New recipe") : tr("Edit recipe"), new View.OnClickListener() { public void onClick(View v) { goBack(); } });
+        col.addView(t(tr("Pick ingredients from Basil's list so prices, diets and the shopping list work."), 13, P.sub, false));
 
         section(col, tr("Name"));
         EditText name = field(d.name, tr("e.g. Grandma's minestrone"), InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
@@ -119,7 +116,7 @@ abstract class EditorScreen extends SettingsScreen {
         if (!d.unmatched.isEmpty() || !d.guessed.isEmpty()) {
             LinearLayout wc = card(col);
             wc.setBackground(round(P.warnBg, 16, 0));
-            wc.addView(t("🔗 " + tr("Imported — please check"), 15, P.warn, true));
+            wc.addView(t(tr("Imported — please check"), 15, P.warn, true));
             if (!d.unmatched.isEmpty()) {
                 wc.addView(t(tr("Not matched to Basil's ingredients. Link each to one you know, create it as your own ingredient, or skip it if it's optional:"), 13, P.text, false), topMargin(4));
                 for (final String line : new ArrayList<String>(d.unmatched)) unmatchedRow(wc, d, line);
@@ -151,11 +148,11 @@ abstract class EditorScreen extends SettingsScreen {
             });
             mf.addView(c);
         }
-        final TextView cold = chip("🥡 " + tr("Good cold"), d.cold);
+        final TextView cold = chip(tr("Good cold"), d.cold);
         cold.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { d.cold = !d.cold; setChip(cold, d.cold); }
         });
-        final TextView reheat = chip("🥡 " + tr("Reheats well"), d.reheat);
+        final TextView reheat = chip(tr("Reheats well"), d.reheat);
         reheat.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { d.reheat = !d.reheat; setChip(reheat, d.reheat); }
         });
@@ -205,7 +202,7 @@ abstract class EditorScreen extends SettingsScreen {
             });
             ic.addView(line);
         }
-        ic.addView(smallButton("＋  " + tr("Add ingredient"), new View.OnClickListener() {
+        ic.addView(smallButton(tr("Add ingredient"), new View.OnClickListener() {
             public void onClick(View v) { pickIngredientForDraft(); }
         }), wrapTop(8));
         // live per-serving nutrition for the draft
@@ -253,7 +250,7 @@ abstract class EditorScreen extends SettingsScreen {
     void unmatchedRow(LinearLayout parent, final Draft d, final String line) {
         parent.addView(t("• " + line, 13, P.text, false), topMargin(6));
         LinearLayout r = row();
-        r.addView(smallButton("🔗 " + tr("Link to…"), new View.OnClickListener() {
+        r.addView(smallButton(tr("Link to…"), new View.OnClickListener() {
             public void onClick(View v) {
                 ex.pickIngredient(tr("Which ingredient is this?"), new Extras.IngPick() {
                     public void picked(Ing g) { prefs.saveAlias(line, g.id, 0); resolveLine(d, line); }
@@ -261,7 +258,7 @@ abstract class EditorScreen extends SettingsScreen {
             }
         }));
         r.addView(space(6));
-        r.addView(smallButton("＋ " + tr("New ingredient"), new View.OnClickListener() {
+        r.addView(smallButton(tr("New ingredient"), new View.OnClickListener() {
             public void onClick(View v) {
                 ingredientSheet(null, Character.toUpperCase(Aliases.key(line).isEmpty() ? ' ' : Aliases.key(line).charAt(0)) + (Aliases.key(line).length() > 1 ? Aliases.key(line).substring(1) : ""),
                         new IngSaved() { public void saved(Ing g) { prefs.saveAlias(line, g.id, 0); resolveLine(d, line); } });

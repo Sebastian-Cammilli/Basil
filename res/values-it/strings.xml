@@ -958,4 +958,141 @@
     <string name="marked_as_thrown_away">Segnato come buttato</string>
     <string name="which_shop_is_this_receipt_from">Di quale negozio è questo scontrino?</string>
     <string name="corrected_shop_by_shop_from_your_receipt">Corretto negozio per negozio in base ai tuoi scontrini.</string>
+    <string name="d_g_protein" formatted="false">%d g di proteine</string>
+    <string name="d_kcal_left_today" formatted="false">%d kcal rimaste oggi</string>
+    <string name="d_kcal_planned" formatted="false">%d kcal previste</string>
+    <string name="d_of_d_g_protein" formatted="false">%d di %d g di proteine</string>
+    <string name="d_of_d_ingredients_at_home" formatted="false">%d ingredienti su %d in casa</string>
+    <string name="add_portions">Aggiungi porzioni</string>
+    <string name="add_to_plan_2">Aggiungi al piano</string>
+    <string name="added_to_the_kitchen">Aggiunto alla dispensa</string>
+    <string name="added_to_your_staples">Aggiunto alle scorte fisse</string>
+    <string name="all_nutrients">Tutti i nutrienti</string>
+    <string name="all_recipes">Tutte le ricette…</string>
+    <string name="amount_2">Quantità</string>
+    <string name="back_in_the_plan">Di nuovo nel piano</string>
+    <string name="choose_a_recipe">Scegli una ricetta…</string>
+    <string name="cook_d_portions_d_are_for_later" formatted="false">Cucina %d porzioni: %d sono per dopo</string>
+    <string name="cook_once_eat_again_later_or_freeze_some">Cucini una volta, mangi di nuovo più avanti o congeli.</string>
+    <string name="cook_with_these">Cucina con questi</string>
+    <string name="extra_portions_you_freeze_appear_here_pl">Le porzioni extra che congeli compaiono qui; i piani le usano nei giorni pieni.</string>
+    <string name="finished">Finito</string>
+    <string name="food_log">Diario alimentare</string>
+    <string name="freezer">Congelatore</string>
+    <string name="fridge_cupboard_d" formatted="false">Frigo e dispensa (%d)</string>
+    <string name="marks_show_your_7_day_average_d_days_log" formatted="false">I segni mostrano la media di 7 giorni (%d giorni registrati).</string>
+    <string name="more">Altro</string>
+    <string name="my_prices_d" formatted="false">I miei prezzi (%d)</string>
+    <string name="next_day">Giorno dopo</string>
+    <string name="no_past_weeks_yet">Ancora nessuna settimana passata</string>
+    <string name="nothing_in_the_kitchen_yet">La dispensa è ancora vuota</string>
+    <string name="nothing_logged_for_this_day">Niente registrato per questo giorno.</string>
+    <string name="off_the_list_plans_use_what_you_have_fir">Tolto dalla lista: si usa prima quello che hai</string>
+    <string name="oils_spices_and_sauces_show_full_half_lo_2">Oli, spezie e salse mostrano Pieno / Metà / Poco.</string>
+    <string name="planned_today">In programma oggi</string>
+    <string name="previous_day">Giorno prima</string>
+    <string name="prices_you_typed_replace_basil_s_estimat">I prezzi che scrivi sostituiscono le stime di Basil.</string>
+    <string name="recently_cooked">Cucinati di recente</string>
+    <string name="removed">Rimosso</string>
+    <string name="repeat_a_past_week">Ripeti una settimana passata</string>
+    <string name="threw_it_away">L\'ho buttato</string>
+    <string name="undo_2">Annulla</string>
+    <string name="use_by">Da consumare entro</string>
+    <string name="use_first">Da usare</string>
+    <string name="use_soon_d" formatted="false">Da usare presto (%d)</string>
+    <string name="use_this_up_first_in_plans">Usalo per primo nei piani</string>
+    <string name="use_what_i_have_first">Usa prima quello che ho</string>
+    <string name="used_in">Usato in</string>
+    <string name="uses_up_s" formatted="false">Finisce: %s</string>
+    <string name="worth_a_look">Da tenere d\'occhio</string>
+    <string name="of_d" formatted="false">di %d</string>
+    <string name="past_its_use_by">scaduto</string>
+    <string name="d_of_d_in_the_trolley" formatted="false">%d di %d nel carrello</string>
+    <string name="d_recipes" formatted="false">%d ricette</string>
+    <string name="d_things" formatted="false">%d cose</string>
+    <string name="about">Informazioni</string>
+    <string name="add_a_recipe">Aggiungi una ricetta</string>
+    <string name="add_something_coffee_cat_food">Aggiungi: caffè, cibo per gatti…</string>
+    <string name="already_use_basil">Usi già Basil?</string>
+    <string name="cheapest_s" formatted="false">Più economico: %s</string>
+    <string name="choose_shops">Scegli i negozi</string>
+    <string name="clear_filters">Togli i filtri</string>
+    <string name="cooked_and_eaten">Cucinato e mangiato</string>
+    <string name="cuisines_dislikes_how_weeks_are_planned">Cucine, gusti, come si pianifica la settimana</string>
+    <string name="diet_allergies">Dieta e allergie</string>
+    <string name="everything_is_in_the_trolley">È tutto nel carrello.</string>
+    <string name="foods_basil_doesn_t_know_yet">Alimenti che Basil non conosce ancora</string>
+    <string name="household_meals">Casa e pasti</string>
+    <string name="language_look">Lingua e aspetto</string>
+    <string name="locked_meals_stay_when_you_plan_a_new_we">I pasti bloccati restano quando pianifichi una nuova settimana.</string>
+    <string name="locked_meals_stay">I pasti bloccati restano.</string>
+    <string name="move_down">Sposta giù</string>
+    <string name="move_up">Sposta su</string>
+    <string name="no_other_recipe_fits_your_settings_for_t">Nessun\'altra ricetta va bene per questo pasto con le tue impostazioni.</string>
+    <string name="no_shops_yet">Ancora nessun negozio</string>
+    <string name="not_in_your_kitchen_list_s" formatted="false">Non nella tua dispensa: %s</string>
+    <string name="nothing_planned">Niente in programma</string>
+    <string name="nothing_to_buy_for_these_days">Niente da comprare per questi giorni.</string>
+    <string name="now_s" formatted="false">Ora: %s</string>
+    <string name="off">Spento</string>
+    <string name="only_logs_it_nothing_leaves_the_kitchen">Lo registra soltanto: non toglie nulla dalla dispensa.</string>
+    <string name="open_recipe">Apri la ricetta</string>
+    <string name="pick_your_shops_to_see_prices_and_compar">Scegli i tuoi negozi per vedere e confrontare i prezzi.</string>
+    <string name="plan_a_new_week_2">Pianifica una nuova settimana</string>
+    <string name="plan_it_again">Rimettilo nel piano</string>
+    <string name="plan_my_week">Pianifica la mia settimana</string>
+    <string name="portions_to_freeze">Porzioni da congelare</string>
+    <string name="shops_aisles_staples">Negozi, reparti e scorte</string>
+    <string name="shops_prices_and_receipts">Negozi, prezzi e scontrini</string>
+    <string name="skip_this_meal">Salta questo pasto</string>
+    <string name="snacks">Spuntini</string>
+    <string name="sort_by">Ordina per</string>
+    <string name="surprise_me">Sorprendimi</string>
+    <string name="sync_backup">Sincronizzazione e backup</string>
+    <string name="taste_planning">Gusti e pianificazione</string>
+    <string name="the_list_is_made_from_the_meals_in_your">La lista nasce dai pasti del tuo piano.</string>
+    <string name="the_shopping_list_follows_this_order">La lista della spesa segue questo ordine.</string>
+    <string name="the_whole_week">Tutta la settimana</string>
+    <string name="top_rated">Più votate</string>
+    <string name="try_fewer_filters_or_another_word">Prova con meno filtri o un\'altra parola.</string>
+    <string name="waiting_for_your_choice">Aspetta la tua scelta</string>
+    <string name="week">Settimana</string>
+    <string name="welcome_to_basil_2">Benvenuto in Basil</string>
+    <string name="what_do_you_eat">Cosa mangi?</string>
+    <string name="where_do_you_shop">Dove fai la spesa?</string>
+    <string name="work_lunches">Pranzi al lavoro</string>
+    <string name="you_your_goals">Tu e i tuoi obiettivi</string>
+    <string name="your_additions">Le tue aggiunte</string>
+    <string name="your_week">La tua settimana</string>
+    <string name="s_30_min">≤ 30 min</string>
+    <string name="connected">Collegato</string>
+    <string name="not_connected">Non collegato</string>
+    <string name="cook">Cucina</string>
+    <string name="finish_setup_first">Completa prima la configurazione</string>
+    <string name="how_balanced_each_day_is_with_swaps_that">Quanto è equilibrato ogni giorno, con cambi che aiutano.</string>
+    <string name="planned">In programma</string>
+    <string name="things_you_put_away_from_the_shopping_li">Qui trovi quello che riponi dalla lista della spesa: i piani lo usano per primo.</string>
+    <string name="thrown_away">Buttato via</string>
+    <string name="d_kcal_a_day" formatted="false">%d kcal al giorno</string>
+    <string name="d_recipes_works_offline" formatted="false">%d ricette · funziona offline</string>
+    <string name="added_and_locked_2">Aggiunto e bloccato</string>
+    <string name="bring_your_plans_recipes_and_settings_fr">Porta qui piani, ricette e impostazioni da un backup.</string>
+    <string name="s_continue">Continua</string>
+    <string name="everything_stays_on_this_phone_unless_yo">Tutto resta su questo telefono, a meno che tu non attivi la sincronizzazione.</string>
+    <string name="how_weeks_are_planned">Come si pianificano le settimane</string>
+    <string name="i_used_something_else_instead">Ho usato altro al suo posto</string>
+    <string name="no_copy_outside_this_phone_yet">Ancora nessuna copia fuori da questo telefono</string>
+    <string name="on">Attivi</string>
+    <string name="ready_meal_added_and_locked_2">Piatto pronto aggiunto e bloccato</string>
+    <string name="unlocked_meals_will_be_replaced_locked_m_2">I pasti non bloccati vengono sostituiti. Quelli bloccati restano.</string>
+    <string name="collapsed">Chiuso</string>
+    <string name="expanded">Aperto</string>
+    <string name="in_the_trolley">Nel carrello</string>
+    <string name="less">Meno</string>
+    <string name="list_unticked">Spunte tolte</string>
+    <string name="price">Prezzo</string>
+    <string name="to_buy">Da comprare</string>
+    <string name="turn_on_snacks_for_an_easy_extra_15_30_g">Attiva gli spuntini per 15–30 g di proteine in più al giorno.</string>
+    <string name="you_can_change_all_of_this_later_in_sett">Puoi cambiare tutto più tardi nelle Impostazioni.</string>
+    <string name="your_week_is_planned">La tua settimana è pronta</string>
 </resources>

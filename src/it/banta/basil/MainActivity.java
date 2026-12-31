@@ -107,6 +107,9 @@ public class MainActivity extends CookScreen {
                 query = b.getString("query", "");
                 onlyMine = b.getBoolean("onlyMine"); onlyReady = b.getBoolean("onlyReady"); onlyBalanced = b.getBoolean("onlyBalanced");
                 onlyMatching = b.getBoolean("onlyMatching", true); onlyFavs = b.getBoolean("onlyFavs"); sortMode = b.getInt("sortMode", 0);
+                onlyQuick = b.getBoolean("onlyQuick"); mealFilter = b.getString("mealFilter", "");
+                planDay = b.getInt("planDay", -1); setTopic = b.getString("setTopic"); setupStep = b.getInt("setupStep"); prevTab = b.getInt("prevTab");
+                ArrayList<String> of = b.getStringArrayList("openFolds"); if (of != null) openFolds.addAll(of);
                 nu.day = b.getLong("nuDay", nu.day);
                 ex.scanPurpose = b.getInt("scanPurpose", 0);
                 ArrayList<Integer> ds = b.getIntegerArrayList("doneSteps"); if (ds != null) doneSteps.addAll(ds);
@@ -146,6 +149,9 @@ public class MainActivity extends CookScreen {
         o.putString("query", query);
         o.putBoolean("onlyMine", onlyMine); o.putBoolean("onlyReady", onlyReady); o.putBoolean("onlyBalanced", onlyBalanced);
         o.putBoolean("onlyMatching", onlyMatching); o.putBoolean("onlyFavs", onlyFavs); o.putInt("sortMode", sortMode);
+        o.putBoolean("onlyQuick", onlyQuick); o.putString("mealFilter", mealFilter);
+        o.putInt("planDay", planDay); o.putString("setTopic", setTopic); o.putInt("setupStep", setupStep); o.putInt("prevTab", prevTab);
+        o.putStringArrayList("openFolds", new ArrayList<String>(openFolds));
         if (nu != null) o.putLong("nuDay", nu.day);
         if (ex != null) o.putInt("scanPurpose", ex.scanPurpose);
         o.putIntegerArrayList("doneSteps", new ArrayList<Integer>(doneSteps));
@@ -173,7 +179,7 @@ public class MainActivity extends CookScreen {
         String url = Extras.firstUrl(i.getStringExtra(Intent.EXTRA_TEXT));
         i.setAction(Intent.ACTION_MAIN);
         if (url == null) { toast(tr("That doesn't look like a link")); return; }
-        if (!S.onboarded) { toast(tr("Finish setup first, then tap “Build my week”")); return; }
+        if (!S.onboarded) { toast(tr("Finish setup first")); return; }
         ex.importUrl(url);
     }
 
@@ -234,10 +240,10 @@ public class MainActivity extends CookScreen {
                 c.setSystemBarsAppearance(P.dark ? 0 : light, light);
             }
         } else {
-            w.setStatusBarColor(P.dark ? P.bg : P.primaryDark);
+            w.setStatusBarColor(P.bg);
             w.setNavigationBarColor(P.card);
             int flags = 0;
-            if (!P.dark) flags |= 0x10; // SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR (API 26)
+            if (!P.dark) flags |= 0x10 | 0x2000; // SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR (API 26) and _STATUS_BAR (API 23)
             w.getDecorView().setSystemUiVisibility(flags);
         }
     }
@@ -252,8 +258,9 @@ public class MainActivity extends CookScreen {
                 android.graphics.Insets ime = in.getInsets(android.view.WindowInsets.Type.ime());
                 boolean typing = ime.bottom > bars.bottom;
                 root.setPadding(bars.left, bars.top, bars.right, typing ? ime.bottom : 0);
-                if (railShown) {
+                if (railShown || !S.onboarded) { // no bottom bar to carry the inset
                     root.setPadding(bars.left, bars.top, bars.right, typing ? ime.bottom : bars.bottom);
+                    nav.setVisibility(S.onboarded ? View.VISIBLE : View.GONE);
                 } else {
                     nav.setVisibility(typing ? View.GONE : View.VISIBLE);
                     nav.setPadding(nav.getPaddingLeft(), navPadTop, nav.getPaddingRight(), navPadBottom + (typing ? 0 : bars.bottom));
@@ -270,7 +277,7 @@ public class MainActivity extends CookScreen {
     boolean backRegistered;
 
     /** True when Back should stay inside Basil (close the editor/recipe page, or return to the Plan tab). */
-    boolean canGoBack() { return cookRid != null || draft != null || detail != null || (tab != 0 && S != null && S.onboarded); }
+    boolean canGoBack() { return cookRid != null || draft != null || detail != null || (S != null && (S.onboarded ? tab != 0 || planDay >= 0 : setupStep > 0)); }
 
     void goBack() {
         if (cookRid != null) {
@@ -284,8 +291,13 @@ public class MainActivity extends CookScreen {
             show(false);
             final int y = detailReturnScroll;
             scroll.post(new Runnable() { public void run() { scroll.scrollTo(0, y); } });
-        } else if (tab != 0 && S.onboarded) {
-            tab = 0;
+        } else if (!S.onboarded) {
+            if (setupStep > 0) { setupStep--; show(false); }
+        } else if (tab == 5) {
+            if (setTopic != null && !wide()) { setTopic = null; show(false); } // back to the list of topics
+            else { setTopic = null; tab = prevTab == 5 ? 0 : prevTab; show(false); }
+        } else if (tab != 0 || planDay >= 0) {
+            tab = 0; planDay = -1;
             show(false);
         }
     }
@@ -425,7 +437,13 @@ public class MainActivity extends CookScreen {
                 .setNegativeButton(tr("Close"), null).show();
     }
 
+    void shareText(String title, String text) {
+        Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text);
+        try { startActivity(Intent.createChooser(i, title)); } catch (Exception e) { toast(tr("No app can open this")); }
+    }
+
     AlertDialog.Builder dialog() {
+        dropUndoAction();
         int st = getResources().getIdentifier("D" + S.accent + (P.dark ? "Dark" : "Light"), "style", getPackageName());
         return st != 0 ? new AlertDialog.Builder(this, st) : new AlertDialog.Builder(this);
     }
@@ -435,6 +453,10 @@ public class MainActivity extends CookScreen {
     /** Width from which the tabs move to a side rail (Fold unfolded, tablets, landscape on big phones). */
     static final int RAIL_DP = 720;
     boolean railShown;
+    /** Tabs as shown, by their stored index (kept from earlier versions); Settings (5) opens from the title row. */
+    static final int[] NAV_ORDER = {0, 1, 2, 4, 3};
+    View navBar, navLine;
+    boolean navSetup;
 
     void buildShell() {
         final boolean rail = widthDp() >= RAIL_DP;
@@ -451,7 +473,6 @@ public class MainActivity extends CookScreen {
 
         LinearLayout nav = new LinearLayout(this);
         nav.setBackgroundColor(P.card);
-        nav.setElevation(dp(8));
         if (rail) {
             nav.setOrientation(LinearLayout.VERTICAL);
             nav.setPadding(dp(6), dp(12), dp(6), dp(12));
@@ -465,31 +486,33 @@ public class MainActivity extends CookScreen {
             root.addView(content, new LinearLayout.LayoutParams(-1, 0, 1f));
             root.addView(div, new LinearLayout.LayoutParams(-1, dp(1)));
         }
-        String[] labels = {"📅\n" + tr("Plan"), "🛒\n" + tr("Shop"), "📖\n" + tr("Recipes"), "📊\n" + tr("Nutrition"), "🧊\n" + tr("Kitchen"), "⚙️\n" + tr("Settings")};
-        for (int i = 0; i < 6; i++) {
+        navBar = nav;
+        navLine = div;
+        String[] labels = {tr("Plan"), tr("Shop"), tr("Recipes"), tr("Nutrition"), tr("Kitchen")};
+        int[] icons = {R.drawable.ic_plan, R.drawable.ic_shop, R.drawable.ic_recipes, R.drawable.ic_nutrition, R.drawable.ic_kitchen};
+        for (int i : NAV_ORDER) {
             final int idx = i;
-            TextView t = new TextView(this);
-            t.setText(labels[i]);
+            LinearLayout it = new LinearLayout(this);
+            it.setOrientation(LinearLayout.VERTICAL);
+            it.setGravity(Gravity.CENTER);
+            FrameLayout pill = new FrameLayout(this);
+            android.widget.ImageView im = icon(icons[i], P.sub, 24);
+            pill.addView(im, new FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER));
+            it.addView(pill, new LinearLayout.LayoutParams(dp(58), dp(32)));
+            TextView t = t(labels[i], 11, P.sub, false);
             t.setGravity(Gravity.CENTER);
-            t.setTextSize(11);
-            t.setMaxLines(2);
-            t.setPadding(0, dp(4), 0, dp(4));
-            t.setAutoSizeTextTypeUniformWithConfiguration(8, 11, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
-            t.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    if (!S.onboarded && idx != 5) { toast(tr("Finish setup first, then tap “Build my week”")); return; }
-                    detail = null;
-                    dropUndoAction(); // a late Undo must not overwrite edits made elsewhere
-                    tab = idx;
-                    show(false);
-                }
-            });
-            navItems[i] = t;
-            t.setMinHeight(dp(rail ? 64 : 52));
+            t.setSingleLine(true);
+            t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            it.addView(t, new LinearLayout.LayoutParams(-1, -2));
+            it.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { goTab(idx); } });
+            navItems[i] = it;
             LinearLayout.LayoutParams lp = rail ? new LinearLayout.LayoutParams(-1, -2) : new LinearLayout.LayoutParams(0, -2, 1f);
-            if (rail) lp.setMargins(0, dp(4), 0, dp(4)); else lp.setMargins(dp(1), 0, dp(1), 0);
-            nav.addView(t, lp);
+            if (rail) lp.setMargins(0, dp(8), 0, dp(8));
+            nav.addView(it, lp);
         }
+        navSetup = !S.onboarded;
+        nav.setVisibility(navSetup ? View.GONE : View.VISIBLE);
+        div.setVisibility(navSetup ? View.GONE : View.VISIBLE);
         if (!rail) root.addView(nav, new LinearLayout.LayoutParams(-1, -2));
         setContentView(root);
         applyInsets(root, nav);
@@ -499,12 +522,32 @@ public class MainActivity extends CookScreen {
     ScrollView scrollR;
 
     void show(boolean keepScroll) {
-        final boolean wide = wide() && draft == null && cookRid == null;
+        final boolean wide = wide() && draft == null && cookRid == null && S.onboarded;
         // on wide windows the left pane keeps its place while the right pane changes
         final int y = (keepScroll || (wide && tab == lastTab && side != null)) && scroll != null ? scroll.getScrollY() : 0;
         final int yr = keepScroll && scrollR != null ? scrollR.getScrollY() : 0;
         content.removeAllViews();
-        todayView = null;
+        if (navSetup == S.onboarded && navBar != null) { // setup has no tabs
+            navSetup = !S.onboarded;
+            navBar.setVisibility(navSetup ? View.GONE : View.VISIBLE);
+            navLine.setVisibility(navSetup ? View.GONE : View.VISIBLE);
+            ((View) navBar.getParent()).requestApplyInsets();
+        }
+        LinearLayout frame = new LinearLayout(this);
+        frame.setOrientation(LinearLayout.VERTICAL);
+        topBar = row();
+        topBar.setGravity(Gravity.CENTER_VERTICAL);
+        topBar.setMinimumHeight(dp(56));
+        topBar.setPadding(dp(4), dp(4), dp(6), 0);
+        topBar.setVisibility(View.GONE);
+        frame.addView(topBar, new LinearLayout.LayoutParams(-1, -2));
+        under = new LinearLayout(this);
+        under.setOrientation(LinearLayout.VERTICAL);
+        under.setPadding(dp(12), 0, dp(12), 0);
+        frame.addView(under, new LinearLayout.LayoutParams(-1, -2));
+        FrameLayout body = new FrameLayout(this);
+        frame.addView(body, new LinearLayout.LayoutParams(-1, 0, 1f));
+        content.addView(frame, new FrameLayout.LayoutParams(-1, -1));
         loggedRefsCache = null;
         content.setBackgroundColor(P.bg);
         side = null;
@@ -522,19 +565,19 @@ public class MainActivity extends CookScreen {
             scrollR.setFillViewport(true);
             side = pane();
             scrollR.addView(side);
-            boolean listDetail = detail != null || tab == 2;
+            boolean listDetail = detail != null || tab == 2 || tab == 5;
             two.addView(scroll, new LinearLayout.LayoutParams(0, -1, listDetail ? 0.44f : 0.5f));
             View div = new View(this);
-            div.setBackgroundColor(P.line);
+            div.setBackgroundColor(listDetail ? P.line : 0x00000000);
             two.addView(div, new LinearLayout.LayoutParams(dp(1), -1));
             two.addView(scrollR, new LinearLayout.LayoutParams(0, -1, listDetail ? 0.56f : 0.5f));
-            content.addView(two);
+            body.addView(two);
         } else {
             // single column: keep a comfortable reading width
             int w = widthDp();
-            int pad = w > 680 ? (w - 620) / 2 : 16;
-            col.setPadding(dp(pad), dp(12), dp(pad), dp(24));
-            content.addView(scroll);
+            int pad = w > 680 ? (w - 620) / 2 : 12;
+            col.setPadding(dp(pad), dp(4), dp(pad), dp(28));
+            body.addView(scroll);
         }
         if (cookRid != null) buildCook(col);
         else if (draft != null) buildEditor(col);
@@ -564,17 +607,17 @@ public class MainActivity extends CookScreen {
                 }
             }
         }
-        for (int i = 0; i < 6; i++) {
+        for (int i : NAV_ORDER) {
             boolean on = i == tab;
-            navItems[i].setTextColor(on ? P.onTint : P.sub);
-            navItems[i].setTypeface(on ? Typeface.create("sans-serif-medium", Typeface.NORMAL) : Typeface.DEFAULT);
-            navItems[i].setBackground(on ? ripple(P.tint, 18) : ripple(0x00000000, 18));
+            FrameLayout pill = (FrameLayout) navItems[i].getChildAt(0);
+            TextView lb = (TextView) navItems[i].getChildAt(1);
+            pill.setBackground(on ? round(P.tint, 16, 0) : null);
+            ((android.widget.ImageView) pill.getChildAt(0)).getDrawable().setTint(on ? P.onTint : P.sub);
+            lb.setTextColor(on ? P.onTint : P.sub);
+            lb.setTypeface(on ? Typeface.create("sans-serif-medium", Typeface.NORMAL) : Typeface.DEFAULT);
+            navItems[i].setSelected(on);
         }
         if (y > 0) scroll.post(new Runnable() { public void run() { scroll.scrollTo(0, y); } });
-        else if (tab == 0 && detail == null && todayView != null && !keepScroll) {
-            final View tv = todayView;
-            scroll.post(new Runnable() { public void run() { scroll.scrollTo(0, Math.max(0, tv.getTop() - dp(8))); } });
-        }
         if (yr > 0 && scrollR != null) { final ScrollView sr = scrollR; sr.post(new Runnable() { public void run() { sr.scrollTo(0, yr); } }); }
         lastTab = tab;
         if (undoBar != null) content.addView(undoBar, undoParams());
@@ -584,69 +627,76 @@ public class MainActivity extends CookScreen {
     LinearLayout pane() {
         LinearLayout c = new LinearLayout(this);
         c.setOrientation(LinearLayout.VERTICAL);
-        c.setPadding(dp(16), dp(12), dp(16), dp(24));
+        c.setPadding(dp(12), dp(4), dp(12), dp(28));
         return c;
     }
 
     /* ---------- undo ---------- */
 
-    void snap() { undoSnap = prefs.snapshot(); }
+    /** Undo puts back everything an action on the plan can touch: plan, list, kitchen, freezer, past weeks, food log and history. */
+    List<Nutrition.Entry> undoLog;
+    List<Cooked> undoHist;
+    Runnable undoAction;
+
+    void snap() { undoSnap = prefs.snapshot(); undoLog = prefs.foodLog(); undoHist = prefs.history(); }
+
+    void undoAll() {
+        if (undoSnap == null) return;
+        if (S.hcMeals && Health.connected(this)) { // Samsung Health follows the log
+            Map<String, Nutrition.Entry> was = new HashMap<String, Nutrition.Entry>();
+            for (Nutrition.Entry e : undoLog) was.put(e.day + ":" + e.time, e);
+            for (Nutrition.Entry e : prefs.foodLog()) if (was.remove(e.day + ":" + e.time) == null) Health.deleteMeal(this, e);
+            for (Nutrition.Entry e : was.values()) Health.writeMeal(this, e);
+        }
+        prefs.restore(undoSnap, undoLog, undoHist);
+        plan = prefs.loadPlan();
+        prefs.applyKitchen(S);
+        undoSnap = null;
+    }
 
     FrameLayout.LayoutParams undoParams() {
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
         lp.setMargins(dp(12), 0, dp(12), dp(12));
         return lp;
     }
 
     void showUndo(String msg) {
         if (undoSnap == null) return;
-        if (undoBar != null) content.removeView(undoBar);
-        final TextView bar = t(msg + "     " + tr("UNDO"), 14, P.dark ? 0xFF111311 : 0xFFFFFFFF, true);
-        bar.setBackground(round(P.dark ? 0xFFE6E8E3 : 0xFF2B2F2A, 12, 0));
-        bar.setPadding(dp(16), dp(14), dp(16), dp(14));
-        bar.setElevation(dp(6));
-        bar.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                if (undoSnap == null) return;
-                prefs.restore(undoSnap);
-                plan = prefs.loadPlan();
-                prefs.applyKitchen(S);
-                undoSnap = null;
-                hideUndo();
-                show(true);
-            }
-        });
-        undoBar = bar;
-        content.addView(bar, undoParams());
-        handler.removeCallbacksAndMessages(null);
-        handler.postDelayed(new Runnable() { public void run() { if (undoBar == bar) hideUndo(); } }, 6000);
+        undoAction = null;
+        undoBar(msg, new Runnable() { public void run() { undoAll(); show(true); } });
     }
-
-    Runnable undoAction;
 
     void showUndoAction(String msg, final Runnable undo) {
-        if (undoBar != null) content.removeView(undoBar);
         undoSnap = null;
         undoAction = undo;
-        final TextView bar = t(msg + "     " + tr("UNDO"), 14, P.dark ? 0xFF111311 : 0xFFFFFFFF, true);
-        bar.setBackground(round(P.dark ? 0xFFE6E8E3 : 0xFF2B2F2A, 12, 0));
-        bar.setPadding(dp(16), dp(14), dp(16), dp(14));
-        bar.setElevation(dp(6));
-        bar.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                Runnable r = undoAction;
-                undoAction = null;
-                hideUndo();
-                if (r != null) { r.run(); show(true); }
-            }
+        undoBar(msg, new Runnable() {
+            public void run() { Runnable r = undoAction; undoAction = null; if (r != null) { r.run(); show(true); } }
         });
+    }
+
+    private void undoBar(String msg, final Runnable undo) {
+        if (undoBar != null) content.removeView(undoBar);
+        final LinearLayout bar = row();
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setBackground(round(P.dark ? 0xFFE6E8E3 : 0xFF2B2F2A, 14, 0));
+        bar.setElevation(dp(6));
+        bar.setPadding(dp(16), dp(4), dp(6), dp(4));
+        bar.addView(t(msg, 14, P.dark ? 0xFF111311 : 0xFFFFFFFF, false), new LinearLayout.LayoutParams(-2, -2, 1f));
+        TextView b = t(tr("Undo"), 14, P.dark ? 0xFF1E5A2A : 0xFF9FD69F, true);
+        b.setGravity(Gravity.CENTER);
+        b.setMinHeight(dp(44));
+        b.setPadding(dp(14), 0, dp(12), 0);
+        b.setBackground(ripple(0x00000000, 12));
+        b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { hideUndo(); undo.run(); } });
+        bar.addView(b);
         undoBar = bar;
         content.addView(bar, undoParams());
         handler.removeCallbacksAndMessages(null);
-        handler.postDelayed(new Runnable() { public void run() { if (undoBar == bar) { undoAction = null; hideUndo(); } } }, 6000);
+        handler.postDelayed(new Runnable() { public void run() { if (undoBar == bar) { undoAction = null; undoSnap = null; hideUndo(); } } }, 7000);
     }
 
-    void dropUndoAction() { if (undoAction != null) { undoAction = null; hideUndo(); } }
+    /** Called when something else changes or you move on: a late tap on Undo must not overwrite newer edits. */
+    void dropUndoAction() { undoAction = null; undoSnap = null; hideUndo(); }
 
     void hideUndo() {
         if (undoBar != null) content.removeView(undoBar);

@@ -263,7 +263,7 @@ final class Prefs {
                 Legacy.freezerJson(db.freezer()), Legacy.stringsJson(db.pastPlans())};
     }
 
-    void restore(String[] snap) {
+    void restore(String[] snap, List<Nutrition.Entry> log, List<Cooked> hist) {
         android.database.sqlite.SQLiteDatabase w = db.w();
         w.beginTransaction();
         try {
@@ -272,6 +272,8 @@ final class Prefs {
             db.setFridge(Legacy.fridge(snap[2]));
             db.setFreezer(Legacy.freezer(snap[3]));
             db.setPastPlans(Legacy.strings(snap[4]));
+            if (log != null) db.setFoodLog(log);
+            if (hist != null) db.setHistory(hist);
             w.setTransactionSuccessful();
         } finally { w.endTransaction(); }
         PlanWidget.updateAll(ctx);

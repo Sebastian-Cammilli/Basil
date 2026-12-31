@@ -54,11 +54,155 @@ abstract class SettingsScreen extends RecipeScreen {
     /* ================= SETTINGS ================= */
 
 
-    void buildSettings(LinearLayout col) {
-        if (!S.onboarded) header(col, tr("Welcome to Basil 🌿"), tr("Tell me how you eat and where you shop. I'll plan your week and build the shopping list."));
-        else header(col, tr("Settings"), tr("Changes apply the next time you plan a week."));
+    /** A short list of topics, each on its own page (side by side when unfolded). */
+    static final String[] TOPICS = {"diet", "week", "taste", "goals", "shops", "foods", "remind", "data", "look", "about"};
+    static final int[] TOPIC_ICONS = {R.drawable.ic_leaf, R.drawable.ic_people, R.drawable.ic_heart, R.drawable.ic_goal, R.drawable.ic_shop, R.drawable.ic_box, R.drawable.ic_bell, R.drawable.ic_sync, R.drawable.ic_palette, R.drawable.ic_info};
 
-        // language first so new users can switch before reading the rest
+    String topicName(int i) {
+        switch (i) {
+            case 0: return tr("Diet & allergies");
+            case 1: return tr("Household & meals");
+            case 2: return tr("Taste & planning");
+            case 3: return tr("You & your goals");
+            case 4: return tr("Shops, aisles & staples");
+            case 5: return tr("My ingredients");
+            case 6: return tr("Reminders");
+            case 7: return tr("Sync & backup");
+            case 8: return tr("Language & look");
+            default: return tr("About");
+        }
+    }
+
+    /** What's set now, so most questions are answered without opening the page. */
+    String topicNow(int i) {
+        List<String> l = new ArrayList<String>();
+        switch (i) {
+            case 0:
+                for (String[] d : DIETS) if (d[0].equals(S.diet)) l.add(tr(d[1]));
+                for (String[][] g : new String[][][]{ALLERGY, DONTEAT}) for (String[] x : g) if (S.excl.contains(x[0])) l.add(tr("no") + tr(x[1]).toLowerCase(loc()));
+                for (String[] x : RELIGION) if (S.religion.contains(x[0])) l.add(tr(x[1]));
+                return join(l, " · ");
+            case 1:
+                List<String> wd = new ArrayList<String>();
+                for (int d = 0; d < 7; d++) if (S.workDays.contains(d)) wd.add(day3(d));
+                return people(S.people) + (wd.isEmpty() ? "" : tr("Work lunches") + ": " + join(wd, ", "));
+            case 2:
+                if (S.budget) l.add(tr("Prefer cheaper meals"));
+                if (S.seasonal) l.add(tr("Prefer seasonal produce"));
+                return l.isEmpty() ? tr("Cuisines, dislikes, how weeks are planned") : join(l, " · ");
+            case 3: return trf("%d kcal a day", Nutrition.targets(S).kcal);
+            case 4:
+                for (String id : S.stores) if (Data.store(id) != null) l.add(Data.store(id).name);
+                return l.isEmpty() ? tr("No shops yet") : join(l, ", ");
+            case 5: return prefs.ownIngredients().isEmpty() ? tr("Foods Basil doesn't know yet") : String.valueOf(prefs.ownIngredients().size());
+            case 6: return S.remindPrep || S.remindDinner || S.remindLead ? tr("On") : tr("Off");
+            case 7:
+                if (Sync.conflictPending(this)) return tr("Waiting for your choice");
+                return Sync.last(this) > 0 ? trf("Last synced: %s", new SimpleDateFormat("d MMM HH:mm", loc()).format(new Date(Sync.last(this)))) : tr("No copy outside this phone yet");
+            case 8: return (S.lang.equals("it") ? "Italiano" : S.lang.equals("en") ? "English" : tr("Automatic")) + tr(Pal.ACCENT_NAMES[Math.max(0, Math.min(Pal.ACCENT_NAMES.length - 1, S.accent))]);
+            default: return "Basil " + BuildInfo.VERSION;
+        }
+    }
+
+    void buildSettings(LinearLayout col) {
+        if (!S.onboarded) { buildSetup(col); return; }
+        final boolean two = side != null;
+        int cur = Arrays.asList(TOPICS).indexOf(setTopic == null && two ? "diet" : setTopic);
+        title(!two && cur >= 0 ? topicName(cur) : tr("Settings"), new View.OnClickListener() { public void onClick(View v) { goBack(); } });
+        if (two || cur < 0) {
+            LinearLayout c = card(col);
+            c.setPadding(dp(6), dp(6), dp(6), dp(6));
+            for (int i = 0; i < TOPICS.length; i++) {
+                final int k = i;
+                LinearLayout r = item(c, new View.OnClickListener() { public void onClick(View v) { setTopic = TOPICS[k]; show(false); } });
+                r.setPadding(dp(8), dp(8), dp(8), dp(8));
+                if (two && i == cur) r.setBackground(ripple(P.tint, 12));
+                FrameLayout ic = new FrameLayout(this);
+                ic.setBackground(round(P.tint, 12, 0));
+                ic.addView(icon(TOPIC_ICONS[i], P.onTint, 20), new FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER));
+                r.addView(ic, new LinearLayout.LayoutParams(dp(38), dp(38)));
+                r.addView(space(12));
+                LinearLayout tx = texts(topicName(i), true, topicNow(i), P.sub);
+                if (tx.getChildCount() > 1) { ((TextView) tx.getChildAt(1)).setSingleLine(true); ((TextView) tx.getChildAt(1)).setEllipsize(android.text.TextUtils.TruncateAt.END); }
+                r.addView(tx, weight());
+                r.addView(icon(R.drawable.ic_next, P.sub, 16));
+            }
+        }
+        if (cur < 0) return;
+        LinearLayout w = two ? side : col;
+        if (two) { TextView h = t(topicName(cur), 20, P.text, true); h.setPadding(dp(4), dp(4), 0, dp(2)); w.addView(h); }
+        switch (cur) {
+            case 0: setDiet(w); setAvoid(w); break;
+            case 1: setWeek(w); break;
+            case 2: setTaste(w); break;
+            case 3: setGoals(w); break;
+            case 4: setShops(w); setAisles(w); break;
+            case 5: ownIngredientsCard(w); break;
+            case 6: setRemind(w); break;
+            case 7: setData(w); break;
+            case 8: setLanguage(w); setLook(w); break;
+            default: setAbout(w);
+        }
+        if (cur <= 4) {
+            w.addView(ib(R.drawable.ic_sync, tr("Plan a new week"), BIG, new View.OnClickListener() { public void onClick(View v) { chooseWeek(); } }), topMargin(22));
+            TextView n = t(tr("Changes apply the next time you plan a week.") + tr("Locked meals are kept when you plan a new week."), 12, P.sub, false);
+            n.setPadding(dp(4), dp(6), dp(4), 0);
+            w.addView(n);
+        }
+    }
+
+    /** First start: four short steps, with sensible answers already filled in. */
+    void buildSetup(LinearLayout col) {
+        setupStep = Math.max(0, Math.min(3, setupStep));
+        String[] titles = {tr("Welcome to Basil"), tr("What do you eat?"), tr("Your week"), tr("Where do you shop?")};
+        title(titles[setupStep], setupStep == 0 ? null : new View.OnClickListener() { public void onClick(View v) { goBack(); } });
+        LinearLayout pr = row();
+        for (int i = 0; i < 4; i++) {
+            View v = new View(this);
+            v.setBackground(round(i <= setupStep ? P.primary : P.line, 3, 0));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(5), 1f);
+            lp.setMargins(dp(2), 0, dp(2), 0);
+            pr.addView(v, lp);
+        }
+        pr.setContentDescription((setupStep + 1) + " / 4");
+        col.addView(pr, topMargin(4));
+        if (setupStep == 0) {
+            col.addView(t(tr("Tell me how you eat and where you shop. I'll plan your week and build the shopping list."), 16, P.text, false), topMargin(18));
+            setLanguage(col);
+            section(col, tr("Already use Basil?"));
+            col.addView(t(tr("Bring your plans, recipes and settings from a backup."), 13, P.sub, false));
+            col.addView(ib(R.drawable.ic_box, tr("Import backup"), SMALL, new View.OnClickListener() { public void onClick(View v) { pickImportFile(); } }), wrapTop(8));
+        } else if (setupStep == 1) setDiet(col);
+        else if (setupStep == 2) setWeek(col);
+        else setShops(col);
+        col.addView(button(setupStep < 3 ? tr("Continue") : tr("Plan my week"), true, new View.OnClickListener() {
+            public void onClick(View v) {
+                if (setupStep < 3) { setupStep++; show(false); return; }
+                S.onboarded = true;
+                save();
+                plan = Planner.generate(S, plan, rnd);
+                prefs.savePlan(plan);
+                prefs.saveChecked(new HashSet<String>());
+                tab = 0; planDay = -1; setupStep = 0;
+                show(false);
+                toast(tr("Your week is planned"));
+            }
+        }), topMargin(26));
+        if (setupStep > 0) {
+            TextView n = t(tr("You can change all of this later in Settings."), 13, P.sub, false);
+            n.setGravity(Gravity.CENTER);
+            col.addView(n, topMargin(10));
+        }
+    }
+
+    void pickImportFile() {
+        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        i.addCategory(Intent.CATEGORY_OPENABLE);
+        i.setType("*/*");
+        try { startActivityForResult(i, REQ_IMPORT); } catch (Exception e) { toast(tr("No app can open this")); }
+    }
+
+    void setLanguage(LinearLayout col) {
         section(col, tr("Language"));
         final String[][] langs = {{"auto", tr("Automatic")}, {"en", "English"}, {"it", "Italiano"}};
         FlowLayout lf = new FlowLayout(this, dp(8));
@@ -73,17 +217,9 @@ abstract class SettingsScreen extends RecipeScreen {
             lf.addView(c);
         }
         col.addView(lf);
+    }
 
-        section(col, tr("Household"));
-        LinearLayout hc = card(col);
-        LinearLayout hr = row();
-        hr.setGravity(Gravity.CENTER_VERTICAL);
-        hr.addView(t(tr("People eating"), 15, P.text, false), weight());
-        hr.addView(stepper(S.people, 1, 8, tr("person"), tr("people"), new Stepper() {
-            public void set(int v) { S.people = v; save(); show(true); }
-        }));
-        hc.addView(hr);
-
+    void setDiet(LinearLayout col) {
         section(col, tr("Diet"));
         final FlowLayout df = new FlowLayout(this, dp(8));
         for (final String[] d : DIETS) {
@@ -97,50 +233,192 @@ abstract class SettingsScreen extends RecipeScreen {
             df.addView(c);
         }
         col.addView(df);
-
         section(col, tr("Allergies & intolerances"));
         col.addView(toggleChips(ALLERGY, S.excl));
         col.addView(t(tr("Allergen filtering uses Basil's ingredient list only. Always check product labels for traces."), 12, P.sub, false), topMargin(6));
-
         section(col, tr("Don't eat"));
         col.addView(toggleChips(DONTEAT, S.excl));
         col.addView(t(tr("Nightshades = tomatoes, potatoes, peppers, aubergine and chilli."), 12, P.sub, false), topMargin(6));
-
         section(col, tr("Religious & cultural"));
         col.addView(toggleChips(RELIGION, S.religion));
         col.addView(t(tr("Halal-friendly leaves out pork (buy halal-certified meat). Kosher-style leaves out pork and shellfish and never mixes meat with dairy; it doesn't replace kashrut supervision."), 12, P.sub, false), topMargin(6));
-
         section(col, tr("Eating style"));
         col.addView(toggleChips(STYLES, S.style));
         col.addView(t(tr("Low-carb: little pasta, rice, bread or potato. Lighter: main meals up to 550 kcal. High-protein: 25 g+ protein per main meal."), 12, P.sub, false), topMargin(6));
+    }
 
-        section(col, "💪 " + tr("Gym & fitness"));
-        final String[][] goals = {{"none", tr("No goal")}, {"muscle", tr("Build muscle")}, {"cut", tr("Cutting (lean)")}};
-        final FlowLayout gf = new FlowLayout(this, dp(8));
-        for (final String[] g : goals) {
-            TextView c = chip(g[1], S.fitness.equals(g[0]));
+    void setAvoid(LinearLayout col) {
+        section(col, tr("Ingredients you don't eat"));
+        LinearLayout dc = card(col);
+        dc.addView(t(namesOf(S.dislikes, tr("None")), 14, P.text, false));
+        dc.addView(smallButton(tr("Choose…"), new View.OnClickListener() {
+            public void onClick(View v) { pickIngredients(tr("Ingredients you don't eat"), S.dislikes); }
+        }), wrapTop(8));
+    }
+
+    void setWeek(LinearLayout col) {
+        section(col, tr("Household"));
+        LinearLayout hc = card(col);
+        LinearLayout hr = row();
+        hr.setGravity(Gravity.CENTER_VERTICAL);
+        hr.addView(t(tr("People eating"), 15, P.text, false), weight());
+        hr.addView(stepper(S.people, 1, 8, tr("person"), tr("people"), new Stepper() {
+            public void set(int v) { S.people = v; save(); show(true); }
+        }));
+        hc.addView(hr);
+        section(col, tr("Meals to plan"));
+        FlowLayout mf = new FlowLayout(this, dp(8));
+        final String[] mealIds = {"B", "A", "L", "E", "D"};
+        for (final String m : mealIds) {
+            final TextView c = chip(Data.mealName(m), mealOn(m));
             c.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { S.fitness = g[0]; save(); show(true); }
+                public void onClick(View v) {
+                    boolean on = !mealOn(m);
+                    if (!on && S.meals().size() == 1) { toast(tr("Keep at least one meal")); return; }
+                    setMeal(m, on);
+                    setChip(c, on); save();
+                }
             });
-            gf.addView(c);
+            mf.addView(c);
         }
-        col.addView(gf);
-        if (!S.fitness.equals("none")) {
-            LinearLayout wc2 = card(col);
-            LinearLayout wr2 = row();
-            wr2.setGravity(Gravity.CENTER_VERTICAL);
-            wr2.addView(t(tr("Body weight"), 15, P.text, false), weight());
-            wr2.addView(stepper(S.weightKg, 35, 200, "kg", "kg", new Stepper() {
-                public void set(int v) { S.weightKg = v; save(); show(true); }
-            }));
-            wc2.addView(wr2);
-            wc2.addView(t(trf("Daily protein target ≈ %d g (%s g per kg)", Math.round(S.proteinTarget()), S.fitness.equals("cut") ? "2.0" : "1.8"), 13, P.primary, true), topMargin(6));
-            col.addView(t(tr("Meals are chosen for more protein; cutting also favours lighter dinners. 1.6–2.2 g of protein per kg is a common sports-nutrition range — not medical advice."), 12, P.sub, false), topMargin(6));
-            if (!S.snackMorning && !S.snackEvening)
-                col.addView(t("💡 " + tr("Turn on snacks below for an easy extra 15–30 g of protein a day."), 12, P.primary, false), topMargin(4));
+        col.addView(mf);
+        section(col, tr("Lunch at work"));
+        col.addView(t(tr("On these days lunch is something you can pack and take with you."), 12, P.sub, false));
+        final FlowLayout wf = new FlowLayout(this, dp(8));
+        for (int d = 0; d < 7; d++) {
+            final int dd = d;
+            final TextView c = chip(Data.day(d).substring(0, 3), S.workDays.contains(d));
+            c.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    if (S.workDays.contains(dd)) S.workDays.remove(dd); else S.workDays.add(dd);
+                    setChip(c, S.workDays.contains(dd)); save();
+                }
+            });
+            wf.addView(c);
         }
+        col.addView(wf, topMargin(8));
+        final FlowLayout mw = new FlowLayout(this, dp(8));
+        final TextView micro = chip(tr("Microwave available"), !S.workCold);
+        final TextView cold = chip(tr("Cold food only"), S.workCold);
+        micro.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { S.workCold = false; setChip(micro, true); setChip(cold, false); save(); }
+        });
+        cold.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { S.workCold = true; setChip(micro, false); setChip(cold, true); save(); }
+        });
+        mw.addView(micro);
+        mw.addView(cold);
+        col.addView(mw, topMargin(8));
+        LinearLayout wc = card(col);
+        LinearLayout wr = row();
+        wr.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout wl = new LinearLayout(this);
+        wl.setOrientation(LinearLayout.VERTICAL);
+        wl.addView(t(tr("Packed lunches per day"), 15, P.text, false));
+        wl.addView(t(tr("0 = I buy lunch at work"), 12, P.sub, false));
+        wr.addView(wl, weight());
+        wr.addView(stepper(S.workLunches, 0, 8, tr("lunch"), tr("lunches"), new Stepper() {
+            public void set(int v) { S.workLunches = v; save(); show(true); }
+        }));
+        wc.addView(wr);
+        FlowLayout lof = new FlowLayout(this, dp(8));
+        final TextView lo = chip(tr("Cook extra at dinner for tomorrow's lunch"), S.leftovers && !S.batch);
+        final TextView bt = chip(tr("Batch-cook: one dish for 2–3 work days"), S.batch);
+        lo.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { S.leftovers = !(S.leftovers && !S.batch); if (S.leftovers) S.batch = false; setChip(lo, S.leftovers && !S.batch); setChip(bt, S.batch); save(); }
+        });
+        bt.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { S.batch = !S.batch; setChip(bt, S.batch); setChip(lo, S.leftovers && !S.batch); save(); }
+        });
+        final TextView kw = chip(tr("Prefer ingredients that keep (tins, grains, frozen)"), S.keepsWell);
+        kw.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { S.keepsWell = !S.keepsWell; setChip(kw, S.keepsWell); save(); }
+        });
+        lof.addView(lo);
+        lof.addView(bt);
+        lof.addView(kw);
+        col.addView(lof, topMargin(8));
+        section(col, tr("Max cooking time on weekdays"));
+        final FlowLayout tf = new FlowLayout(this, dp(8));
+        final int[] times = {20, 30, 45, 60, 0};
+        for (final int tm : times) {
+            TextView c = chip(tm == 0 ? tr("No limit") : tm + " min", S.weekdayMax == tm);
+            c.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    S.weekdayMax = tm; save();
+                    for (int i = 0; i < tf.getChildCount(); i++) setChip((TextView) tf.getChildAt(i), times[i] == S.weekdayMax);
+                }
+            });
+            tf.addView(c);
+        }
+        col.addView(tf);
+        col.addView(t(tr("Weekends can use longer recipes."), 12, P.sub, false), topMargin(6));
+    }
 
-        section(col, "📊 " + tr("Nutrition goals"));
+    void setTaste(LinearLayout col) {
+        section(col, tr("How weeks are planned"));
+        FlowLayout bf = new FlowLayout(this, dp(8));
+        final TextView bc = chip(tr("Prefer cheaper meals"), S.budget);
+        bc.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { S.budget = !S.budget; setChip(bc, S.budget); save(); }
+        });
+        bf.addView(bc);
+        final TextView sc2 = chip(tr("Prefer seasonal produce"), S.seasonal);
+        sc2.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { S.seasonal = !S.seasonal; setChip(sc2, S.seasonal); save(); }
+        });
+        bf.addView(sc2);
+        final TextView pf = chip(tr("Plan meals around what's at home"), S.planFromFridge);
+        pf.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { S.planFromFridge = !S.planFromFridge; setChip(pf, S.planFromFridge); save(); } });
+        bf.addView(pf);
+        col.addView(bf);
+        col.addView(t(tr("Seasonal means what's in season in Italy, e.g. no tomato salads in December."), 12, P.sub, false), topMargin(6));
+        section(col, tr("Preferences"));
+        LinearLayout pc2 = card(col);
+        LinearLayout vr = row();
+        vr.setGravity(Gravity.CENTER_VERTICAL);
+        vr.addView(t(tr("Vegetarian days per week"), 15, P.text, false), weight());
+        vr.addView(stepper(S.veggieDays, 0, 7, "", "", new Stepper() {
+            public void set(int v) { S.veggieDays = v; save(); show(true); }
+        }));
+        pc2.addView(vr);
+        LinearLayout fr = row();
+        fr.setGravity(Gravity.CENTER_VERTICAL);
+        fr.setPadding(0, dp(8), 0, 0);
+        fr.addView(t(tr("Fish meals per week"), 15, P.text, false), weight());
+        fr.addView(stepper(S.fishPerWeek, 0, 7, "", "", new Stepper() {
+            public void set(int v) { S.fishPerWeek = v; save(); show(true); }
+        }));
+        pc2.addView(fr);
+        FlowLayout spf = new FlowLayout(this, dp(8));
+        final TextView sp = chip(tr("I love spicy food"), S.loveSpicy);
+        sp.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { S.loveSpicy = !S.loveSpicy; setChip(sp, S.loveSpicy); save(); }
+        });
+        spf.addView(sp);
+        col.addView(spf, topMargin(8));
+        List<String> cuisines = new ArrayList<String>();
+        for (Recipe r : Data.RECIPES)
+            if (!r.custom && !cuisines.contains(r.cuisine) && !r.cuisine.equals("Snack") && !r.cuisine.equals("Breakfast")) cuisines.add(r.cuisine);
+        Collections.sort(cuisines);
+        String[][] cz = new String[cuisines.size()][];
+        for (int i = 0; i < cuisines.size(); i++) cz[i] = new String[]{cuisines.get(i), cuisines.get(i)};
+        col.addView(t(tr("Cuisines I love"), 13, P.sub, false), topMargin(10));
+        col.addView(toggleChips(cz, S.cuisinesLove), topMargin(4));
+        col.addView(t(tr("Cuisines to avoid"), 13, P.sub, false), topMargin(10));
+        col.addView(toggleChips(cz, S.cuisinesAvoid), topMargin(4));
+        section(col, tr("Hidden recipes"));
+        LinearLayout hcard = card(col);
+        List<String> hn = new ArrayList<String>();
+        for (String id : S.hidden) { Recipe hr2 = Data.BY_ID.get(id); if (hr2 != null) hn.add(Data.name(hr2)); }
+        hcard.addView(t(hn.isEmpty() ? tr("None — use “Don't suggest” on a recipe to hide it") : join(hn, ", "), 14, P.text, false));
+        if (!hn.isEmpty()) hcard.addView(smallButton(tr("Choose…"), new View.OnClickListener() {
+            public void onClick(View v) { pickHidden(); }
+        }), wrapTop(8));
+    }
+
+    void setGoals(LinearLayout col) {
+        section(col, tr("Nutrition goals"));
         col.addView(t(tr("Used for your daily calorie target, the balance score and the Nutrition tab. All values are per person."), 12, P.sub, false));
         LinearLayout ng = card(col);
         FlowLayout sexf = new FlowLayout(this, dp(8));
@@ -204,29 +482,29 @@ abstract class SettingsScreen extends RecipeScreen {
         ng.addView(cr, topMargin(6));
         ng.addView(t(trf("Protein ≥ %d g · carbs %d–%d g · fat %d–%d g · fibre ≥ %d g · sugars ≤ %d g · salt ≤ 5 g · 5 portions of fruit & veg",
                 Math.round(nt.protMin), Math.round(nt.carbLo), Math.round(nt.carbHi), Math.round(nt.fatLo), Math.round(nt.fatHi), Math.round(nt.fibreMin), Math.round(nt.sugarMax)), 12, P.sub, false), topMargin(6));
-        final TextView balc = chip("⚖️ " + tr("Balance each day when planning"), S.balanced);
+        final TextView balc = chip(tr("Balance each day when planning"), S.balanced);
         balc.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { S.balanced = !S.balanced; setChip(balc, S.balanced); save(); }
         });
         ng.addView(balc, wrapTop(10));
-        final TextView gapChip = chip("💡 " + tr("Point out recurring gaps"), S.gapFlags);
+        final TextView gapChip = chip(tr("Point out recurring gaps"), S.gapFlags);
         gapChip.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { S.gapFlags = !S.gapFlags; setChip(gapChip, S.gapFlags); save(); }
         });
         ng.addView(gapChip, wrapTop(8));
         if (Health.available()) {
-            final TextView hm = chip("⌚ " + tr("Send logged meals & water to Samsung Health"), S.hcMeals);
+            final TextView hm = chip(tr("Send logged meals & water to Samsung Health"), S.hcMeals);
             hm.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { S.hcMeals = !S.hcMeals; setChip(hm, S.hcMeals); save(); if (S.hcMeals && !Health.connected(SettingsScreen.this)) Health.request(SettingsScreen.this); }
             });
             ng.addView(hm, wrapTop(8));
-            final TextView ha = chip("🔥 " + tr("Daily target follows my watch activity"), S.hcActivity);
+            final TextView ha = chip(tr("Daily target follows my watch activity"), S.hcActivity);
             ha.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { S.hcActivity = !S.hcActivity; setChip(ha, S.hcActivity); save(); if (S.hcActivity && !Health.connected(SettingsScreen.this)) Health.request(SettingsScreen.this); }
             });
             ng.addView(ha, wrapTop(8));
             ng.addView(t(tr("With activity on, your target is your resting needs plus about 80% of the active calories your watch records, instead of the activity level above. Your plan still uses the activity level."), 11, P.sub, false), topMargin(4));
-            final TextView td = chip("🏋️ " + tr("Training and rest day targets"), S.trainingDays);
+            final TextView td = chip(tr("Training and rest day targets"), S.trainingDays);
             td.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { S.trainingDays = !S.trainingDays; setChip(td, S.trainingDays); save(); if (S.trainingDays && !Health.connected(SettingsScreen.this)) Health.request(SettingsScreen.this); }
             });
@@ -234,152 +512,27 @@ abstract class SettingsScreen extends RecipeScreen {
             ng.addView(t(tr("On days your watch records a workout (20+ minutes, strength training or 350+ active kcal) Basil raises energy about 10% and protein to at least 1.6 g/kg (2 g/kg with a gym goal). On rest days, energy about 8% lower and protein at least 1.2 g/kg."), 11, P.sub, false), topMargin(4));
         }
         ng.addView(t(tr("Basil picks meals that together hit your targets for each day: enough protein, fruit & veg and fibre, not too much fat, sugar or salt."), 11, P.sub, false), topMargin(4));
-
-        section(col, tr("Preferences"));
-        LinearLayout pc2 = card(col);
-        LinearLayout vr = row();
-        vr.setGravity(Gravity.CENTER_VERTICAL);
-        vr.addView(t("🌱 " + tr("Vegetarian days per week"), 15, P.text, false), weight());
-        vr.addView(stepper(S.veggieDays, 0, 7, "", "", new Stepper() {
-            public void set(int v) { S.veggieDays = v; save(); show(true); }
-        }));
-        pc2.addView(vr);
-        LinearLayout fr = row();
-        fr.setGravity(Gravity.CENTER_VERTICAL);
-        fr.setPadding(0, dp(8), 0, 0);
-        fr.addView(t("🐟 " + tr("Fish meals per week"), 15, P.text, false), weight());
-        fr.addView(stepper(S.fishPerWeek, 0, 7, "", "", new Stepper() {
-            public void set(int v) { S.fishPerWeek = v; save(); show(true); }
-        }));
-        pc2.addView(fr);
-        FlowLayout spf = new FlowLayout(this, dp(8));
-        final TextView sp = chip("🌶 " + tr("I love spicy food"), S.loveSpicy);
-        sp.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { S.loveSpicy = !S.loveSpicy; setChip(sp, S.loveSpicy); save(); }
-        });
-        spf.addView(sp);
-        col.addView(spf, topMargin(8));
-        List<String> cuisines = new ArrayList<String>();
-        for (Recipe r : Data.RECIPES)
-            if (!r.custom && !cuisines.contains(r.cuisine) && !r.cuisine.equals("Snack") && !r.cuisine.equals("Breakfast")) cuisines.add(r.cuisine);
-        Collections.sort(cuisines);
-        String[][] cz = new String[cuisines.size()][];
-        for (int i = 0; i < cuisines.size(); i++) cz[i] = new String[]{cuisines.get(i), cuisines.get(i)};
-        col.addView(t(tr("Cuisines I love"), 13, P.sub, false), topMargin(10));
-        col.addView(toggleChips(cz, S.cuisinesLove), topMargin(4));
-        col.addView(t(tr("Cuisines to avoid"), 13, P.sub, false), topMargin(10));
-        col.addView(toggleChips(cz, S.cuisinesAvoid), topMargin(4));
-
-        section(col, tr("Meals to plan"));
-        FlowLayout mf = new FlowLayout(this, dp(8));
-        final String[] mealIds = {"B", "A", "L", "E", "D"};
-        for (final String m : mealIds) {
-            final TextView c = chip(Data.mealName(m), mealOn(m));
+        section(col, tr("Gym & fitness"));
+        final String[][] goals = {{"none", tr("No goal")}, {"muscle", tr("Build muscle")}, {"cut", tr("Cutting (lean)")}};
+        final FlowLayout gf = new FlowLayout(this, dp(8));
+        for (final String[] g : goals) {
+            TextView c = chip(g[1], S.fitness.equals(g[0]));
             c.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    boolean on = !mealOn(m);
-                    if (!on && S.meals().size() == 1) { toast(tr("Keep at least one meal")); return; }
-                    setMeal(m, on);
-                    setChip(c, on); save();
-                }
+                public void onClick(View v) { S.fitness = g[0]; save(); show(true); }
             });
-            mf.addView(c);
+            gf.addView(c);
         }
-        col.addView(mf);
-
-        section(col, "🥡 " + tr("Lunch at work"));
-        col.addView(t(tr("On these days lunch is something you can pack and take with you."), 12, P.sub, false));
-        final FlowLayout wf = new FlowLayout(this, dp(8));
-        for (int d = 0; d < 7; d++) {
-            final int dd = d;
-            final TextView c = chip(Data.day(d).substring(0, 3), S.workDays.contains(d));
-            c.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    if (S.workDays.contains(dd)) S.workDays.remove(dd); else S.workDays.add(dd);
-                    setChip(c, S.workDays.contains(dd)); save();
-                }
-            });
-            wf.addView(c);
+        col.addView(gf);
+        if (!S.fitness.equals("none")) {
+            LinearLayout wc2 = card(col);
+            wc2.addView(t(trf("Daily protein target ≈ %d g (%s g per kg)", Math.round(S.proteinTarget()), S.fitness.equals("cut") ? "2.0" : "1.8"), 13, P.primary, true), topMargin(6));
+            col.addView(t(tr("Meals are chosen for more protein; cutting also favours lighter dinners. 1.6–2.2 g of protein per kg is a common sports-nutrition range — not medical advice."), 12, P.sub, false), topMargin(6));
+            if (!S.snackMorning && !S.snackEvening)
+                col.addView(t(tr("Turn on snacks for an easy extra 15–30 g of protein a day."), 12, P.primary, false), topMargin(4));
         }
-        col.addView(wf, topMargin(8));
-        final FlowLayout mw = new FlowLayout(this, dp(8));
-        final TextView micro = chip(tr("Microwave available"), !S.workCold);
-        final TextView cold = chip(tr("Cold food only"), S.workCold);
-        micro.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { S.workCold = false; setChip(micro, true); setChip(cold, false); save(); }
-        });
-        cold.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { S.workCold = true; setChip(micro, false); setChip(cold, true); save(); }
-        });
-        mw.addView(micro);
-        mw.addView(cold);
-        col.addView(mw, topMargin(8));
-        LinearLayout wc = card(col);
-        LinearLayout wr = row();
-        wr.setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout wl = new LinearLayout(this);
-        wl.setOrientation(LinearLayout.VERTICAL);
-        wl.addView(t(tr("Packed lunches per day"), 15, P.text, false));
-        wl.addView(t(tr("0 = I buy lunch at work"), 12, P.sub, false));
-        wr.addView(wl, weight());
-        wr.addView(stepper(S.workLunches, 0, 8, tr("lunch"), tr("lunches"), new Stepper() {
-            public void set(int v) { S.workLunches = v; save(); show(true); }
-        }));
-        wc.addView(wr);
-        FlowLayout lof = new FlowLayout(this, dp(8));
-        final TextView lo = chip(tr("Cook extra at dinner for tomorrow's lunch"), S.leftovers && !S.batch);
-        final TextView bt = chip("🍲 " + tr("Batch-cook: one dish for 2–3 work days"), S.batch);
-        lo.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { S.leftovers = !(S.leftovers && !S.batch); if (S.leftovers) S.batch = false; setChip(lo, S.leftovers && !S.batch); setChip(bt, S.batch); save(); }
-        });
-        bt.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { S.batch = !S.batch; setChip(bt, S.batch); setChip(lo, S.leftovers && !S.batch); save(); }
-        });
-        final TextView kw = chip("🥫 " + tr("Prefer ingredients that keep (tins, grains, frozen)"), S.keepsWell);
-        kw.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { S.keepsWell = !S.keepsWell; setChip(kw, S.keepsWell); save(); }
-        });
-        lof.addView(lo);
-        lof.addView(bt);
-        lof.addView(kw);
-        col.addView(lof, topMargin(8));
+    }
 
-        section(col, tr("Max cooking time on weekdays"));
-        final FlowLayout tf = new FlowLayout(this, dp(8));
-        final int[] times = {20, 30, 45, 60, 0};
-        for (final int tm : times) {
-            TextView c = chip(tm == 0 ? tr("No limit") : tm + " min", S.weekdayMax == tm);
-            c.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    S.weekdayMax = tm; save();
-                    for (int i = 0; i < tf.getChildCount(); i++) setChip((TextView) tf.getChildAt(i), times[i] == S.weekdayMax);
-                }
-            });
-            tf.addView(c);
-        }
-        col.addView(tf);
-        col.addView(t(tr("Weekends can use longer recipes."), 12, P.sub, false), topMargin(6));
-
-        section(col, tr("Budget"));
-        FlowLayout bf = new FlowLayout(this, dp(8));
-        final TextView bc = chip("€  " + tr("Prefer cheaper meals"), S.budget);
-        bc.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { S.budget = !S.budget; setChip(bc, S.budget); save(); }
-        });
-        bf.addView(bc);
-        final TextView bk = chip("📦  " + tr("Bulk-buy staples for 4 weeks"), S.bulkStaples);
-        bk.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { S.bulkStaples = !S.bulkStaples; setChip(bk, S.bulkStaples); save(); }
-        });
-        bf.addView(bk);
-        final TextView sc2 = chip("🌱  " + tr("Prefer seasonal produce"), S.seasonal);
-        sc2.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { S.seasonal = !S.seasonal; setChip(sc2, S.seasonal); save(); }
-        });
-        bf.addView(sc2);
-        col.addView(bf);
-        col.addView(t(tr("Seasonal means what's in season in Italy, e.g. no tomato salads in December."), 12, P.sub, false), topMargin(6));
-
+    void setShops(LinearLayout col) {
         section(col, tr("Your supermarkets"));
         FlowLayout sf = new FlowLayout(this, dp(8));
         for (final Store st : Data.STORES) {
@@ -393,9 +546,23 @@ abstract class SettingsScreen extends RecipeScreen {
             sf.addView(c);
         }
         col.addView(sf);
+    }
 
-        section(col, "🛒 " + tr("Shop aisle order"));
-        col.addView(t(tr("Put the shopping list in the order you walk round your supermarket. Each shop can have its own order."), 12, P.sub, false));
+    void setAisles(LinearLayout col) {
+        section(col, tr("Always at home (left off the list)"));
+        LinearLayout pc = card(col);
+        pc.addView(t(namesOf(S.pantry, tr("Nothing")), 14, P.text, false));
+        pc.addView(smallButton(tr("Choose…"), new View.OnClickListener() {
+            public void onClick(View v) { pickIngredients(tr("Always at home"), S.pantry); }
+        }), wrapTop(8));
+        final TextView bk = chip(tr("Bulk-buy staples for 4 weeks"), S.bulkStaples);
+        bk.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { S.bulkStaples = !S.bulkStaples; setChip(bk, S.bulkStaples); save(); }
+        });
+        col.addView(bk, wrapTop(10));
+        LinearLayout fb = fold(col, "aisles", tr("Shop aisle order"), tr("The shopping list follows this order."));
+        if (fb == null) return;
+        fb.addView(t(tr("Put the shopping list in the order you walk round your supermarket. Each shop can have its own order."), 12, P.sub, false));
         FlowLayout aisleChips = new FlowLayout(this, dp(8));
         List<String[]> profiles = new ArrayList<String[]>();
         profiles.add(new String[]{"", tr("All shops")});
@@ -405,31 +572,29 @@ abstract class SettingsScreen extends RecipeScreen {
             c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { aisleStore = pr[0]; show(true); } });
             aisleChips.addView(c);
         }
-        if (profiles.size() > 1) col.addView(aisleChips, topMargin(4));
+        if (profiles.size() > 1) fb.addView(aisleChips, topMargin(4));
         Settings view = new Settings();
         view.aisleOrder = aisleStore.isEmpty() ? prefs.aisleOrder() : prefs.aisleOrder(aisleStore);
         final List<String> order = Shopping.categoryOrder(view);
-        LinearLayout ac = card(col);
+        LinearLayout ac = box();
+        fb.addView(ac, topMargin(4));
         for (int i = 0; i < order.size(); i++) {
             final int k = i;
-            LinearLayout r = row();
-            r.setGravity(Gravity.CENTER_VERTICAL);
-            r.addView(t((i + 1) + ".  " + tr(order.get(i)), 14, P.text, false), weight());
-            TextView up = t("↑", 18, i > 0 ? P.primary : P.line, true), dn = t("↓", 18, i < order.size() - 1 ? P.primary : P.line, true);
-            up.setPadding(dp(14), dp(4), dp(14), dp(4));
-            dn.setPadding(dp(14), dp(4), dp(8), dp(4));
-            up.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { moveAisle(order, k, -1); } });
-            dn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { moveAisle(order, k, 1); } });
+            LinearLayout r = item(ac, null);
+            r.addView(t((i + 1) + tr(order.get(i)), 14, P.text, false), weight());
+            View up = iconBtn(R.drawable.ic_down, tr("Move up") + tr(order.get(i)), i > 0 ? P.primary : P.line, new View.OnClickListener() { public void onClick(View v) { moveAisle(order, k, -1); } });
+            up.setRotation(180);
             r.addView(up);
-            r.addView(dn);
-            ac.addView(r);
+            r.addView(iconBtn(R.drawable.ic_down, tr("Move down") + tr(order.get(i)), i < order.size() - 1 ? P.primary : P.line, new View.OnClickListener() { public void onClick(View v) { moveAisle(order, k, 1); } }));
         }
         boolean custom = aisleStore.isEmpty() ? !prefs.aisleOrder().isEmpty() : prefs.hasStoreAisles(aisleStore);
         if (custom) ac.addView(smallButton(aisleStore.isEmpty() ? tr("Reset order") : tr("Use the order for all shops"), new View.OnClickListener() {
             public void onClick(View v) { prefs.saveAisleOrder(aisleStore, new ArrayList<String>()); prefs.applyKitchen(S); show(true); }
         }), wrapTop(8));
+    }
 
-        section(col, "🔔 " + tr("Reminders"));
+    void setRemind(LinearLayout col) {
+        section(col, tr("Reminders"));
         FlowLayout rf = new FlowLayout(this, dp(8));
         final TextView rp = chip(trf("Evening prep · %s", hhmm(S.prepTime)), S.remindPrep);
         rp.setOnClickListener(new View.OnClickListener() {
@@ -447,7 +612,7 @@ abstract class SettingsScreen extends RecipeScreen {
         });
         rf.addView(rp);
         rf.addView(rdn);
-        final TextView rl = chip("⏰ " + tr("Advance prep (soaking, marinating, thawing)"), S.remindLead);
+        final TextView rl = chip(tr("Advance prep (soaking, marinating, thawing)"), S.remindLead);
         rl.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 S.remindLead = !S.remindLead; setChip(rl, S.remindLead); save();
@@ -460,53 +625,12 @@ abstract class SettingsScreen extends RecipeScreen {
         col.addView(rf);
         col.addView(t(tr("Evening prep: what to pack or batch-cook for tomorrow and what to take out of the freezer. Dinner: tonight's meal and anything in the fridge to use up. Add the Basil widget to your home screen to see today's meals."), 12, P.sub, false), topMargin(6));
         if (S.remindPrep || S.remindDinner || S.remindLead || Sync.configured(this)) diagnosticsCard(col);
+    }
 
-        section(col, tr("Ingredients you don't eat"));
-        LinearLayout dc = card(col);
-        dc.addView(t(namesOf(S.dislikes, tr("None")), 14, P.text, false));
-        dc.addView(smallButton(tr("Choose…"), new View.OnClickListener() {
-            public void onClick(View v) { pickIngredients(tr("Ingredients you don't eat"), S.dislikes); }
-        }), wrapTop(8));
-
-        section(col, tr("Always at home (left off the list)"));
-        LinearLayout pc = card(col);
-        pc.addView(t(namesOf(S.pantry, tr("Nothing")), 14, P.text, false));
-        pc.addView(smallButton(tr("Choose…"), new View.OnClickListener() {
-            public void onClick(View v) { pickIngredients(tr("Always at home"), S.pantry); }
-        }), wrapTop(8));
-
-        section(col, tr("Hidden recipes"));
-        LinearLayout hcard = card(col);
-        List<String> hn = new ArrayList<String>();
-        for (String id : S.hidden) { Recipe hr2 = Data.BY_ID.get(id); if (hr2 != null) hn.add(Data.name(hr2)); }
-        hcard.addView(t(hn.isEmpty() ? tr("None — use “Don't suggest” on a recipe to hide it") : join(hn, ", "), 14, P.text, false));
-        if (!hn.isEmpty()) hcard.addView(smallButton(tr("Choose…"), new View.OnClickListener() {
-            public void onClick(View v) { pickHidden(); }
-        }), wrapTop(8));
-
-        section(col, tr("Backup"));
-        col.addView(t(tr("Save your settings, plans, notes and recipes to a file, e.g. before changing phone."), 12, P.sub, false));
-        FlowLayout bkf = new FlowLayout(this, dp(8));
-        bkf.addView(smallButton("⬆  " + tr("Export backup"), new View.OnClickListener() {
-            public void onClick(View v) { askExportPassphrase(); }
-        }));
-        bkf.addView(smallButton("⬇  " + tr("Import backup"), new View.OnClickListener() {
-            public void onClick(View v) {
-                Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-                i.addCategory(Intent.CATEGORY_OPENABLE);
-                i.setType("*/*");
-                try { startActivityForResult(i, REQ_IMPORT); } catch (Exception e) { toast(tr("No app can open this")); }
-            }
-        }));
-        col.addView(bkf, topMargin(8));
-        col.addView(t(tr("Backups include your plans, food log, kitchen, prices, recipes, your own ingredients and settings (format 3). Older Basil backups can still be imported."), 11, P.sub, false), topMargin(4));
-
-        // the user's own ingredients and links
-        ownIngredientsCard(col);
-
+    void setData(LinearLayout col) {
         // optional WebDAV sync
         LinearLayout wd = card(col);
-        wd.addView(t("☁️ " + tr("WebDAV sync (optional)"), 15, P.text, true));
+        wd.addView(t(tr("WebDAV sync (optional)"), 15, P.text, true));
         wd.addView(t(tr("Keep a copy on your own cloud (Nextcloud, ownCloud, a NAS…). Nothing is sent anywhere unless you set this up."), 12, P.sub, false), topMargin(2));
         wd.addView(t(tr("To sync with Basil on iPhone, use the address the Basil server on your computer prints (…:8000/dav/), with user and password empty."), 12, P.sub, false), topMargin(2));
         final EditText wu = field(Sync.url(this), "https://cloud.example.com/remote.php/dav/files/you/Basil/", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
@@ -519,24 +643,37 @@ abstract class SettingsScreen extends RecipeScreen {
         });
         wd.addView(wa, wrapTop(6));
         if (Sync.conflictPending(this)) {
-            TextView cw = t("⚠ " + tr("The online backup changed on another device. Automatic upload is paused until you choose what to keep."), 12, P.warn, true);
+            TextView cw = t(tr("The online backup changed on another device. Automatic upload is paused until you choose what to keep."), 12, P.warn, true);
             cw.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { syncUpload(false); } });
             wd.addView(cw, topMargin(6));
         }
         if (Sync.last(this) > 0) wd.addView(t(trf("Last synced: %s", new SimpleDateFormat("d MMM HH:mm", Data.it ? Locale.ITALIAN : Locale.UK).format(new Date(Sync.last(this)))), 11, P.sub, false), topMargin(4));
         FlowLayout wb = new FlowLayout(this, dp(8));
         // one button that decides: send this phone's changes, get the other phone's, or ask if both changed
-        wb.addView(smallButton("⇅  " + tr("Sync now"), new View.OnClickListener() {
+        wb.addView(smallButton(tr("Sync now"), new View.OnClickListener() {
             public void onClick(View v) { syncNow(wu, wn, wp, 0); }
         }));
-        wb.addView(smallButton("⬆  " + tr("Upload now"), new View.OnClickListener() {
+        wb.addView(smallButton(tr("Upload now"), new View.OnClickListener() {
             public void onClick(View v) { syncNow(wu, wn, wp, 1); }
         }));
-        wb.addView(smallButton("⬇  " + tr("Restore from WebDAV"), new View.OnClickListener() {
+        wb.addView(smallButton(tr("Restore from WebDAV"), new View.OnClickListener() {
             public void onClick(View v) { syncNow(wu, wn, wp, 2); }
         }));
         wd.addView(wb, topMargin(8));
+        section(col, tr("Backup"));
+        col.addView(t(tr("Save your settings, plans, notes and recipes to a file, e.g. before changing phone."), 12, P.sub, false));
+        FlowLayout bkf = new FlowLayout(this, dp(8));
+        bkf.addView(smallButton(tr("Export backup"), new View.OnClickListener() {
+            public void onClick(View v) { askExportPassphrase(); }
+        }));
+        bkf.addView(smallButton(tr("Import backup"), new View.OnClickListener() {
+            public void onClick(View v) { pickImportFile(); }
+        }));
+        col.addView(bkf, topMargin(8));
+        col.addView(t(tr("Backups include your plans, food log, kitchen, prices, recipes, your own ingredients and settings (format 3). Older Basil backups can still be imported."), 11, P.sub, false), topMargin(4));
+    }
 
+    void setLook(LinearLayout col) {
         section(col, tr("Appearance"));
         final String[][] themes = {{"system", tr("System")}, {"light", tr("Light")}, {"dark", tr("Dark")}};
         FlowLayout thf = new FlowLayout(this, dp(8));
@@ -571,25 +708,15 @@ abstract class SettingsScreen extends RecipeScreen {
             af.addView(c);
         }
         col.addView(af, topMargin(10));
-
-        col.addView(button(S.onboarded ? tr("Save & plan a new week") : tr("Build my week"), true, new View.OnClickListener() {
-            public void onClick(View v) {
-                boolean first = !S.onboarded;
-                S.onboarded = true; save();
-                if (!first) snap();
-                plan = Planner.generate(S, plan, rnd);
-                prefs.savePlan(plan);
-                prefs.saveChecked(new HashSet<String>());
-                tab = 0;
-                show(false);
-                if (first) toast(tr("Week planned 🌿")); else showUndo(tr("New week planned"));
-            }
-        }), topMargin(24));
-        if (S.onboarded) col.addView(t(tr("Locked meals are kept when you plan a new week."), 12, P.sub, false), topMargin(6));
-        col.addView(t(trf("Basil %s · %d recipes · works offline", BuildInfo.VERSION, Data.RECIPES.size()), 12, P.sub, false), topMargin(24));
     }
 
-    /** Theme/language changes need a fresh Activity; keep the user on the settings tab where they were. */
+    void setAbout(LinearLayout col) {
+        LinearLayout c = card(col);
+        c.addView(t("Basil " + BuildInfo.VERSION, 16, P.text, true));
+        c.addView(t(trf("%d recipes · works offline", Data.RECIPES.size()), 14, P.sub, false), topMargin(2));
+        c.addView(t(tr("Everything stays on this phone unless you set up sync."), 14, P.sub, false), topMargin(6));
+    }
+
     static String hhmm(int minutes) { return String.format(Locale.ROOT, "%02d:%02d", minutes / 60, minutes % 60); }
 
     void moveAisle(List<String> order, int i, int dir) {
@@ -616,6 +743,7 @@ abstract class SettingsScreen extends RecipeScreen {
         }, current / 60, current % 60, true).show();
     }
 
+    /** Theme and language need a fresh Activity; the saved state brings you back to the same place. */
     void keepAndRecreate() { recreate(); }
 
     boolean mealOn(String m) {
@@ -701,7 +829,6 @@ abstract class SettingsScreen extends RecipeScreen {
 
     void ownIngredientsCard(LinearLayout col) {
         LinearLayout c = card(col);
-        c.addView(t("🧺 " + tr("My ingredients"), 15, P.text, true));
         c.addView(t(tr("Things Basil doesn't know yet. They work everywhere: recipes, the shopping list, prices, allergens and nutrition."), 12, P.sub, false), topMargin(2));
         for (final Ing g : prefs.ownIngredients()) {
             TextView r = t("• " + Data.name(g) + "  ·  " + Data.trim(g.pack) + " " + g.unit + "  ·  €" + String.format(Locale.ROOT, "%.2f", g.price), 14, P.text, false);
@@ -717,7 +844,7 @@ abstract class SettingsScreen extends RecipeScreen {
             });
             c.addView(r);
         }
-        c.addView(smallButton("＋  " + tr("Add an ingredient"), new View.OnClickListener() {
+        c.addView(smallButton(tr("Add an ingredient"), new View.OnClickListener() {
             public void onClick(View v) { ingredientSheet(null, "", new IngSaved() { public void saved(Ing g) { show(true); } }); }
         }), topMargin(6));
         if (!Aliases.USER.isEmpty()) {
@@ -860,7 +987,7 @@ abstract class SettingsScreen extends RecipeScreen {
     /** Why a reminder might not arrive: the phone settings that stop it, each with a way to fix it. */
     void diagnosticsCard(LinearLayout col) {
         LinearLayout c = card(col);
-        c.addView(t("🩺 " + tr("Reminder check"), 15, P.text, true));
+        c.addView(t(tr("Reminder check"), 15, P.text, true));
         boolean notif = android.os.Build.VERSION.SDK_INT < 33 || checkSelfPermission("android.permission.POST_NOTIFICATIONS") == android.content.pm.PackageManager.PERMISSION_GRANTED;
         android.app.NotificationManager nm = (android.app.NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         if (nm != null && !nm.areNotificationsEnabled()) notif = false;
@@ -868,24 +995,24 @@ abstract class SettingsScreen extends RecipeScreen {
         boolean battery = pm != null && pm.isIgnoringBatteryOptimizations(getPackageName());
         long next = Reminders.nextAt(S, System.currentTimeMillis());
         SimpleDateFormat df = new SimpleDateFormat("EEE d MMM HH:mm", Data.it ? Locale.ITALIAN : Locale.UK);
-        c.addView(t((notif ? "✅ " : "⚠️ ") + (notif ? tr("Notifications allowed") : tr("Notifications are off for Basil")), 13, notif ? P.text : P.warn, false), topMargin(6));
+        c.addView(t((notif ? "✓ " : "⚠ ") + (notif ? tr("Notifications allowed") : tr("Notifications are off for Basil")), 13, notif ? P.text : P.warn, false), topMargin(6));
         if (!notif) c.addView(smallButton(tr("Open notification settings"), new View.OnClickListener() {
             public void onClick(View v) {
                 try { startActivity(new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, getPackageName())); }
                 catch (Exception e) { toast(tr("No app can open this")); }
             }
         }), wrapTop(4));
-        c.addView(t((battery ? "✅ " : "ℹ️ ") + (battery ? tr("Battery saving won't delay reminders") : tr("Battery saving may delay reminders by a few minutes on some phones")), 13, P.text, false), topMargin(6));
+        c.addView(t((battery ? "✓ " : "• ") + (battery ? tr("Battery saving won't delay reminders") : tr("Battery saving may delay reminders by a few minutes on some phones")), 13, P.text, false), topMargin(6));
         if (!battery) c.addView(smallButton(tr("Battery settings"), new View.OnClickListener() {
             public void onClick(View v) {
                 try { startActivity(new Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); }
                 catch (Exception e) { toast(tr("No app can open this")); }
             }
         }), wrapTop(4));
-        c.addView(t("⏰ " + (next > 0 ? trf("Next reminder: %s", df.format(new Date(next))) : tr("No daily reminders on")), 13, P.text, false), topMargin(6));
+        c.addView(t((next > 0 ? trf("Next reminder: %s", df.format(new Date(next))) : tr("No daily reminders on")), 13, P.text, false), topMargin(6));
         if (Sync.configured(this)) {
             long last = Sync.last(this);
-            c.addView(t("☁️ " + (last > 0 ? trf("Last sync: %s", df.format(new Date(last))) : tr("Not synced yet")) + (Sync.conflictPending(this) ? "  ·  ⚠️ " + tr("waiting for you to choose") : ""), 13, P.text, false), topMargin(6));
+            c.addView(t((last > 0 ? trf("Last sync: %s", df.format(new Date(last))) : tr("Not synced yet")) + (Sync.conflictPending(this) ? "  ·  ⚠️ " + tr("waiting for you to choose") : ""), 13, P.text, false), topMargin(6));
         }
         c.addView(t(trf("Basil %s · database v%d", BuildInfo.VERSION, Db.VERSION), 11, P.sub, false), topMargin(6));
     }

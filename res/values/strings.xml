@@ -958,4 +958,141 @@
     <string name="marked_as_thrown_away">Marked as thrown away</string>
     <string name="which_shop_is_this_receipt_from">Which shop is this receipt from?</string>
     <string name="corrected_shop_by_shop_from_your_receipt">Corrected shop by shop from your receipts.</string>
+    <string name="d_g_protein" formatted="false">%d g protein</string>
+    <string name="d_kcal_left_today" formatted="false">%d kcal left today</string>
+    <string name="d_kcal_planned" formatted="false">%d kcal planned</string>
+    <string name="d_of_d_g_protein" formatted="false">%d of %d g protein</string>
+    <string name="d_of_d_ingredients_at_home" formatted="false">%d of %d ingredients at home</string>
+    <string name="add_portions">Add portions</string>
+    <string name="add_to_plan_2">Add to plan</string>
+    <string name="added_to_the_kitchen">Added to the kitchen</string>
+    <string name="added_to_your_staples">Added to your staples</string>
+    <string name="all_nutrients">All nutrients</string>
+    <string name="all_recipes">All recipes…</string>
+    <string name="amount_2">Amount</string>
+    <string name="back_in_the_plan">Back in the plan</string>
+    <string name="choose_a_recipe">Choose a recipe…</string>
+    <string name="cook_d_portions_d_are_for_later" formatted="false">Cook %d portions: %d are for later</string>
+    <string name="cook_once_eat_again_later_or_freeze_some">Cook once, eat again later or freeze some.</string>
+    <string name="cook_with_these">Cook with these</string>
+    <string name="extra_portions_you_freeze_appear_here_pl">Extra portions you freeze appear here; plans can use them on busy days.</string>
+    <string name="finished">Finished</string>
+    <string name="food_log">Food log</string>
+    <string name="freezer">Freezer</string>
+    <string name="fridge_cupboard_d" formatted="false">Fridge &amp; cupboard (%d)</string>
+    <string name="marks_show_your_7_day_average_d_days_log" formatted="false">Marks show your 7-day average (%d days logged).</string>
+    <string name="more">More</string>
+    <string name="my_prices_d" formatted="false">My prices (%d)</string>
+    <string name="next_day">Next day</string>
+    <string name="no_past_weeks_yet">No past weeks yet</string>
+    <string name="nothing_in_the_kitchen_yet">Nothing in the kitchen yet</string>
+    <string name="nothing_logged_for_this_day">Nothing logged for this day.</string>
+    <string name="off_the_list_plans_use_what_you_have_fir">Off the list: plans use what you have first</string>
+    <string name="oils_spices_and_sauces_show_full_half_lo_2">Oils, spices and sauces show Full / Half / Low.</string>
+    <string name="planned_today">Planned today</string>
+    <string name="previous_day">Previous day</string>
+    <string name="prices_you_typed_replace_basil_s_estimat">Prices you typed replace Basil\'s estimates.</string>
+    <string name="recently_cooked">Recently cooked</string>
+    <string name="removed">Removed</string>
+    <string name="repeat_a_past_week">Repeat a past week</string>
+    <string name="threw_it_away">Threw it away</string>
+    <string name="undo_2">Undo</string>
+    <string name="use_by">Use by</string>
+    <string name="use_first">Use first</string>
+    <string name="use_soon_d" formatted="false">Use soon (%d)</string>
+    <string name="use_this_up_first_in_plans">Use this up first in plans</string>
+    <string name="use_what_i_have_first">Use what I have first</string>
+    <string name="used_in">Used in</string>
+    <string name="uses_up_s" formatted="false">Uses up: %s</string>
+    <string name="worth_a_look">Worth a look</string>
+    <string name="of_d" formatted="false">of %d</string>
+    <string name="past_its_use_by">past its use-by</string>
+    <string name="d_of_d_in_the_trolley" formatted="false">%d of %d in the trolley</string>
+    <string name="d_recipes" formatted="false">%d recipes</string>
+    <string name="d_things" formatted="false">%d things</string>
+    <string name="about">About</string>
+    <string name="add_a_recipe">Add a recipe</string>
+    <string name="add_something_coffee_cat_food">Add something: coffee, cat food…</string>
+    <string name="already_use_basil">Already use Basil?</string>
+    <string name="cheapest_s" formatted="false">Cheapest: %s</string>
+    <string name="choose_shops">Choose shops</string>
+    <string name="clear_filters">Clear filters</string>
+    <string name="cooked_and_eaten">Cooked and eaten</string>
+    <string name="cuisines_dislikes_how_weeks_are_planned">Cuisines, dislikes, how weeks are planned</string>
+    <string name="diet_allergies">Diet &amp; allergies</string>
+    <string name="everything_is_in_the_trolley">Everything is in the trolley.</string>
+    <string name="foods_basil_doesn_t_know_yet">Foods Basil doesn\'t know yet</string>
+    <string name="household_meals">Household &amp; meals</string>
+    <string name="language_look">Language &amp; look</string>
+    <string name="locked_meals_stay_when_you_plan_a_new_we">Locked meals stay when you plan a new week.</string>
+    <string name="locked_meals_stay">Locked meals stay.</string>
+    <string name="move_down">Move down</string>
+    <string name="move_up">Move up</string>
+    <string name="no_other_recipe_fits_your_settings_for_t">No other recipe fits your settings for this meal.</string>
+    <string name="no_shops_yet">No shops yet</string>
+    <string name="not_in_your_kitchen_list_s" formatted="false">Not in your kitchen list: %s</string>
+    <string name="nothing_planned">Nothing planned</string>
+    <string name="nothing_to_buy_for_these_days">Nothing to buy for these days.</string>
+    <string name="now_s" formatted="false">Now: %s</string>
+    <string name="off">Off</string>
+    <string name="only_logs_it_nothing_leaves_the_kitchen">Only logs it: nothing leaves the kitchen.</string>
+    <string name="open_recipe">Open recipe</string>
+    <string name="pick_your_shops_to_see_prices_and_compar">Pick your shops to see prices and compare them.</string>
+    <string name="plan_a_new_week_2">Plan a new week</string>
+    <string name="plan_it_again">Plan it again</string>
+    <string name="plan_my_week">Plan my week</string>
+    <string name="portions_to_freeze">Portions to freeze</string>
+    <string name="shops_aisles_staples">Shops, aisles &amp; staples</string>
+    <string name="shops_prices_and_receipts">Shops, prices and receipts</string>
+    <string name="skip_this_meal">Skip this meal</string>
+    <string name="snacks">Snacks</string>
+    <string name="sort_by">Sort by</string>
+    <string name="surprise_me">Surprise me</string>
+    <string name="sync_backup">Sync &amp; backup</string>
+    <string name="taste_planning">Taste &amp; planning</string>
+    <string name="the_list_is_made_from_the_meals_in_your">The list is made from the meals in your plan.</string>
+    <string name="the_shopping_list_follows_this_order">The shopping list follows this order.</string>
+    <string name="the_whole_week">The whole week</string>
+    <string name="top_rated">Top rated</string>
+    <string name="try_fewer_filters_or_another_word">Try fewer filters or another word.</string>
+    <string name="waiting_for_your_choice">Waiting for your choice</string>
+    <string name="week">Week</string>
+    <string name="welcome_to_basil_2">Welcome to Basil</string>
+    <string name="what_do_you_eat">What do you eat?</string>
+    <string name="where_do_you_shop">Where do you shop?</string>
+    <string name="work_lunches">Work lunches</string>
+    <string name="you_your_goals">You &amp; your goals</string>
+    <string name="your_additions">Your additions</string>
+    <string name="your_week">Your week</string>
+    <string name="s_30_min">≤ 30 min</string>
+    <string name="connected">Connected</string>
+    <string name="not_connected">Not connected</string>
+    <string name="cook">Cook</string>
+    <string name="finish_setup_first">Finish setup first</string>
+    <string name="how_balanced_each_day_is_with_swaps_that">How balanced each day is, with swaps that help.</string>
+    <string name="planned">Planned</string>
+    <string name="things_you_put_away_from_the_shopping_li">Things you put away from the shopping list show up here, and plans use them first.</string>
+    <string name="thrown_away">Thrown away</string>
+    <string name="d_kcal_a_day" formatted="false">%d kcal a day</string>
+    <string name="d_recipes_works_offline" formatted="false">%d recipes · works offline</string>
+    <string name="added_and_locked_2">Added and locked</string>
+    <string name="bring_your_plans_recipes_and_settings_fr">Bring your plans, recipes and settings from a backup.</string>
+    <string name="s_continue">Continue</string>
+    <string name="everything_stays_on_this_phone_unless_yo">Everything stays on this phone unless you set up sync.</string>
+    <string name="how_weeks_are_planned">How weeks are planned</string>
+    <string name="i_used_something_else_instead">I used something else instead</string>
+    <string name="no_copy_outside_this_phone_yet">No copy outside this phone yet</string>
+    <string name="on">On</string>
+    <string name="ready_meal_added_and_locked_2">Ready meal added and locked</string>
+    <string name="unlocked_meals_will_be_replaced_locked_m_2">Unlocked meals will be replaced. Locked meals stay.</string>
+    <string name="collapsed">Collapsed</string>
+    <string name="expanded">Expanded</string>
+    <string name="in_the_trolley">In the trolley</string>
+    <string name="less">Less</string>
+    <string name="list_unticked">List unticked</string>
+    <string name="price">Price</string>
+    <string name="to_buy">To buy</string>
+    <string name="turn_on_snacks_for_an_easy_extra_15_30_g">Turn on snacks for an easy extra 15–30 g of protein a day.</string>
+    <string name="you_can_change_all_of_this_later_in_sett">You can change all of this later in Settings.</string>
+    <string name="your_week_is_planned">Your week is planned</string>
 </resources>

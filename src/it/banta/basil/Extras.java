@@ -48,7 +48,7 @@ final class Extras {
     /** Records thrown-away food (all or half of it) and takes it out of the kitchen. */
     void thrownAway(final Map<String, FridgeItem> fridge, final FridgeItem f, final Ing g) {
         String[] opts = {trf("All of it (%s)", Data.qty(f.qty, g.unit)), tr("About half"), tr("Cancel")};
-        a.dialog().setTitle("🗑 " + trf("Threw away %s", Data.name(g).toLowerCase(Data.it ? Locale.ITALIAN : Locale.UK)))
+        a.dialog().setTitle(trf("Threw away %s", Data.name(g).toLowerCase(Data.it ? Locale.ITALIAN : Locale.UK)))
                 .setItems(opts, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int w) {
                         if (w == 2) return;
@@ -70,201 +70,302 @@ final class Extras {
 
     void buildKitchen(LinearLayout col) {
         final Pal P = a.P;
-        a.header(col, tr("Kitchen"), tr("What's at home, what you've cooked, and past weeks."));
         final long now = System.currentTimeMillis();
         final SimpleDateFormat df = new SimpleDateFormat("d MMM", Data.it ? Locale.ITALIAN : Locale.UK);
-
-        // ---- fridge & cupboard
-        a.section(col, "🧊 " + tr("Fridge & cupboard"));
-        col.addView(a.t(tr("Leftovers from last week's shopping are added automatically when you plan a new week. Basil plans around them and takes them off the list."), 12, P.sub, false));
+        a.title(tr("Kitchen"), null,
+                a.iconBtn(R.drawable.ic_scan, tr("Scan"), new View.OnClickListener() { public void onClick(View v) { startScan(1); } }),
+                a.iconBtn(R.drawable.ic_plus, tr("Add food"), new View.OnClickListener() { public void onClick(View v) { addFood(); } }),
+                a.iconBtn(R.drawable.ic_more, tr("More"), new View.OnClickListener() { public void onClick(View v) { kitchenMenu(); } }));
         final Map<String, FridgeItem> fridge = a.prefs.fridge();
         Kitchen.prune(fridge, now);
-        LinearLayout fc = a.card(col);
-        if (fridge.isEmpty()) fc.addView(a.t(tr("Nothing recorded yet."), 14, P.sub, false));
-        List<FridgeItem> items = new ArrayList<FridgeItem>(fridge.values());
-        Collections.sort(items, new Comparator<FridgeItem>() {
+        List<FridgeItem> soon = new ArrayList<FridgeItem>(), rest = new ArrayList<FridgeItem>();
+        for (FridgeItem f : fridge.values()) if (Data.ING.containsKey(f.id)) (Kitchen.daysLeft(f, now) <= 2 ? soon : rest).add(f);
+        Comparator<FridgeItem> byDate = new Comparator<FridgeItem>() {
             public int compare(FridgeItem x, FridgeItem y) { return Long.compare(Kitchen.useBy(x), Kitchen.useBy(y)); }
-        });
-        for (final FridgeItem f : items) {
-            final Ing g = Data.ING.get(f.id);
-            if (g == null) continue;
-            int left = Kitchen.daysLeft(f, now);
-            LinearLayout r = a.row();
-            r.setGravity(Gravity.CENTER_VERTICAL);
-            r.setPadding(0, a.dp(5), 0, a.dp(5));
-            final boolean coarse = Kitchen.coarse(g);
-            TextView q = a.t(coarse ? levelName(Kitchen.level(f, g)) : Data.qty(f.qty, g.unit), 14, P.primary, true);
-            q.setMinWidth(a.dp(70));
-            r.addView(q);
-            r.addView(a.t(Data.name(g), 15, P.text, false), a.weight());
-            String when = left < 0 ? tr("check it") : left == 0 ? tr("use today") : left <= 2 ? trf("%d days left", left) : trf("until %s", df.format(new Date(Kitchen.useBy(f))));
-            r.addView(a.t(when, 12, left <= 1 ? P.warn : P.sub, left <= 1));
-            if (coarse) r.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    int l = Kitchen.stepDown(fridge, f, g);
-                    a.dropUndoAction(); a.prefs.saveFridge(fridge); a.prefs.applyKitchen(a.S); a.show(true);
-                    a.toast(Data.name(g) + ": " + levelName(l));
-                }
-            });
-            else r.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    askQty(Data.name(g), g, f.qty, true, new Qty() {
-                        public void set(double nq) {
-                            if (nq <= 0) fridge.remove(f.id); else f.qty = nq;
-                            a.dropUndoAction(); a.prefs.saveFridge(fridge); a.prefs.applyKitchen(a.S); a.show(true);
-                        }
-                    });
-                }
-            });
-            r.setOnLongClickListener(new View.OnLongClickListener() {
-                public boolean onLongClick(View v) { thrownAway(fridge, f, g); return true; }
-            });
-            fc.addView(r);
+        };
+        Collections.sort(soon, byDate);
+        Collections.sort(rest, byDate);
+        if (soon.isEmpty() && rest.isEmpty()) {
+            LinearLayout c = a.card(col);
+            c.addView(a.t(tr("Nothing in the kitchen yet"), 16, P.text, true));
+            c.addView(a.t(tr("Things you put away from the shopping list show up here, and plans use them first."), 13, P.sub, false));
+            c.addView(a.ib(R.drawable.ic_plus, tr("Add food"), Ui.SMALL_MAIN, new View.OnClickListener() { public void onClick(View v) { addFood(); } }), a.wrapTop(10));
         }
-        if (!fridge.isEmpty()) fc.addView(a.t(tr("Long-press something you threw away to note it."), 11, P.sub, false), a.topMargin(6));
+        if (!soon.isEmpty()) {
+            a.head(col, trf("Use soon (%d)", soon.size()), null);
+            LinearLayout c = listCard(col);
+            for (FridgeItem f : soon) foodRow(c, f, now);
+            List<Kitchen.Idea> ideas = Kitchen.ideas(a.S, fridge, now, 3);
+            if (!ideas.isEmpty()) {
+                a.head(col, tr("Cook with these"), null);
+                LinearLayout ic = listCard(col);
+                for (final Kitchen.Idea x : ideas) {
+                    LinearLayout r = a.item(ic, new View.OnClickListener() { public void onClick(View v) { a.openDetail(x.r); } });
+                    r.addView(Look.thumb(a, x.r, 46));
+                    r.addView(a.space(12));
+                    LinearLayout tx = a.texts(Data.name(x.r), true, trf("Uses up: %s", a.usesUp(x.r, fridge)), P.primary);
+                    tx.addView(a.t(trf("%d of %d ingredients at home", x.st.have, x.st.total), 13, P.sub, false));
+                    r.addView(tx, a.weight());
+                    r.addView(a.iconBtn(R.drawable.ic_cal, tr("Add to plan"), P.sub, new View.OnClickListener() { public void onClick(View v) { a.addToPlan(x.r); } }));
+                }
+            }
+        }
+        if (!rest.isEmpty()) {
+            a.head(col, trf("Fridge & cupboard (%d)", rest.size()), a.ib(R.drawable.ic_check, tr("Quick check"), Ui.LINK, new View.OnClickListener() {
+                public void onClick(View v) { kitchenAudit(null); }
+            }));
+            LinearLayout c = listCard(col);
+            for (FridgeItem f : rest) foodRow(c, f, now);
+            TextView n = a.t(tr("Oils, spices and sauces show Full / Half / Low.") + " " + tr("Use-by dates are rough guides for opened food. Always check the pack and trust your nose."), 12, P.sub, false);
+            n.setPadding(a.dp(4), a.dp(4), a.dp(4), 0);
+            col.addView(n);
+        }
+
+        // ---- freezer (second pane on wide windows)
+        col = a.side(col);
+        a.head(col, tr("Freezer"), a.ib(R.drawable.ic_plus, tr("Add portions"), Ui.LINK, new View.OnClickListener() {
+            public void onClick(View v) {
+                a.nu.pickRecipe(null, new NutriScreen.RecipePick() { public void picked(Recipe r) { a.freezePortions(r); } });
+            }
+        }));
+        final List<FrozenPortion> fz = a.prefs.freezer();
+        LinearLayout zc = listCard(col);
+        for (final FrozenPortion f : fz) {
+            final Recipe r = Data.BY_ID.get(f.rid);
+            if (r == null || f.portions <= 0) continue;
+            LinearLayout row = a.item(zc, null);
+            int months = (int) ((now - f.added) / (30L * Kitchen.DAY));
+            row.addView(a.texts(Data.name(r), true, trf("frozen %s", df.format(new Date(f.added))) + (months >= 3 ? " · " + tr("best eaten soon") : ""), months >= 3 ? P.warn : P.sub), a.weight());
+            row.addView(a.stepper(f.portions, 0, 40, "", "", new MainActivity.Stepper() {
+                public void set(int v) {
+                    a.snap();
+                    f.portions = v;
+                    if (v == 0) fz.remove(f);
+                    a.prefs.saveFreezer(fz);
+                    a.show(true);
+                    if (v == 0) a.showUndo(tr("Removed")); else a.dropUndoAction();
+                }
+            }));
+        }
+        if (zc.getChildCount() == 0) {
+            TextView e = a.t(tr("Extra portions you freeze appear here; plans can use them on busy days."), 13, P.sub, false);
+            e.setPadding(0, a.dp(10), a.dp(10), a.dp(10));
+            zc.addView(e);
+        }
+
+        // ---- what happened: waste, cooking, prices
         List<String> wi = new ArrayList<String>();
         List<double[]> wr = a.prefs.waste(now - 30L * 86400000L, wi);
-        if (!wr.isEmpty()) fc.addView(a.t("🗑 " + trf("Thrown away in the last 30 days: %d items, about %s", wr.size(), Data.eur(Kitchen.wasteValue(wr, wi))), 12, P.warn, false), a.topMargin(4));
-        List<String> often = Kitchen.oftenWasted(wi, 2);
-        if (!often.isEmpty()) {
-            List<String> names = new ArrayList<String>();
-            for (String id : often) { Ing og = Data.ING.get(id); if (og != null && names.size() < 4) names.add(Data.name(og)); }
-            fc.addView(a.t(trf("Most often: %s", android.text.TextUtils.join(", ", names)), 12, P.sub, false), a.topMargin(2));
+        if (!wr.isEmpty()) {
+            LinearLayout b = a.fold(col, "waste", tr("Thrown away"), trf("Thrown away in the last 30 days: %d items, about %s", wr.size(), Data.eur(Kitchen.wasteValue(wr, wi))));
+            if (b != null) {
+                List<String> names = new ArrayList<String>();
+                for (String id : Kitchen.oftenWasted(wi, 2)) { Ing og = Data.ING.get(id); if (og != null && names.size() < 4) names.add(Data.name(og)); }
+                if (!names.isEmpty()) b.addView(a.t(trf("Most often: %s", MainActivity.join(names, ", ")), 13, P.sub, false));
+                LinearLayout l = a.box();
+                for (String id : new LinkedHashSet<String>(wi)) {
+                    Ing g = Data.ING.get(id);
+                    if (g == null || l.getChildCount() > 24) continue;
+                    int k = 0;
+                    for (String o : wi) if (o.equals(id)) k++;
+                    LinearLayout r = a.item(l, null);
+                    r.addView(a.t(Data.name(g), 15, P.text, false), a.weight());
+                    if (k > 1) r.addView(a.t("×" + k, 13, P.sub, false));
+                }
+                b.addView(l);
+            }
         }
-        FlowLayout fb = new FlowLayout(a, a.dp(8));
-        fb.addView(a.smallButton("＋  " + tr("Add"), new View.OnClickListener() {
-            public void onClick(View v) {
-                pickIngredient(tr("Add to fridge & cupboard"), new IngPick() {
-                    public void picked(final Ing g) {
-                        askQty(Data.name(g), g, 0, false, new Qty() {
-                            public void set(double nq) {
-                                if (nq <= 0) return;
-                                FridgeItem ex = fridge.get(g.id);
-                                if (ex != null) { ex.qty += nq; ex.added = Math.min(ex.added, System.currentTimeMillis()); }
-                                else fridge.put(g.id, new FridgeItem(g.id, nq, System.currentTimeMillis()));
-                                a.dropUndoAction(); a.prefs.saveFridge(fridge); a.prefs.applyKitchen(a.S); a.show(true);
-                            }
+        final List<Cooked> hist = a.prefs.history();
+        Cooked newest = null;
+        for (Cooked c : hist) if (Data.BY_ID.containsKey(c.rid) && (newest == null || c.time > newest.time)) newest = c;
+        if (newest != null) {
+            LinearLayout b = a.fold(col, "history", tr("Recently cooked"), Data.name(Data.BY_ID.get(newest.rid)) + " · " + df.format(new Date(newest.time)));
+            if (b != null) for (int i = hist.size() - 1, n = 0; i >= 0 && n < 25; i--) {
+                final Cooked c = hist.get(i);
+                final Recipe r = Data.BY_ID.get(c.rid);
+                if (r == null) continue;
+                n++;
+                LinearLayout row = a.item(b, new View.OnClickListener() {
+                    public void onClick(View v) {
+                        rate(Data.name(r), new MainActivity.Stepper() {
+                            public void set(int st) { c.stars = st; a.prefs.saveHistory(hist); a.prefs.applyKitchen(a.S); a.show(true); }
                         });
                     }
                 });
+                row.addView(a.texts(Data.name(r), false, df.format(new Date(c.time)), P.sub), a.weight());
+                row.addView(a.t(c.stars > 0 ? stars(c.stars) : tr("rate"), 14, P.gold, false));
             }
-        }));
-        fb.addView(a.smallButton("📷  " + tr("Scan"), new View.OnClickListener() {
-            public void onClick(View v) { startScan(1); }
-        }));
-        if (!fridge.isEmpty()) fb.addView(a.smallButton("✓  " + tr("Quick check"), new View.OnClickListener() {
-            public void onClick(View v) { kitchenAudit(null); }
-        }));
-        if (!fridge.isEmpty()) fb.addView(a.smallButton(tr("Clear all"), new View.OnClickListener() {
-            public void onClick(View v) {
-                a.confirm(tr("Clear the fridge list?"), tr("Basil will stop counting these items as at home."), tr("Clear"), new Runnable() {
-                    public void run() { a.dropUndoAction(); a.prefs.saveFridge(new HashMap<String, FridgeItem>()); a.prefs.applyKitchen(a.S); a.show(true); }
+        }
+        final Map<String, Double> own = a.prefs.ownPrices();
+        if (!own.isEmpty()) {
+            LinearLayout b = a.fold(col, "prices", trf("My prices (%d)", own.size()), tr("Prices you typed replace Basil's estimates."));
+            if (b != null) for (final String key : new ArrayList<String>(own.keySet())) {
+                String[] k = key.split(":", 2);
+                Store st = Data.store(k[0]);
+                Ing g = k.length > 1 ? Data.ING.get(k[1]) : null;
+                if (st == null || g == null) continue;
+                final double was = own.get(key);
+                LinearLayout row = a.item(b, null);
+                row.addView(a.texts(Data.name(g), false, st.name, P.sub), a.weight());
+                row.addView(a.t(Data.eur(was) + " / " + Data.qty(g.pack, g.unit), 14, P.primary, true));
+                row.addView(a.iconBtn(R.drawable.ic_close, tr("Remove"), P.sub, new View.OnClickListener() {
+                    public void onClick(View v) {
+                        own.remove(key); a.prefs.saveOwnPrices(own); a.prefs.applyKitchen(a.S); a.show(true);
+                        a.showUndoAction(tr("Removed"), new Runnable() {
+                            public void run() { Map<String, Double> m = a.prefs.ownPrices(); m.put(key, was); a.prefs.saveOwnPrices(m); a.prefs.applyKitchen(a.S); }
+                        });
+                    }
+                }));
+            }
+        }
+    }
+
+    private LinearLayout listCard(LinearLayout col) {
+        LinearLayout c = a.card(col);
+        c.setPadding(a.dp(14), a.dp(2), a.dp(6), a.dp(2));
+        return c;
+    }
+
+    void kitchenMenu() {
+        List<Ui.Act> l = new ArrayList<Ui.Act>();
+        Ui.Act pf = new Ui.Act(R.drawable.ic_leaf, tr("Plan meals around what's at home"), null, new Runnable() { public void run() { a.S.planFromFridge = !a.S.planFromFridge; a.save(); } });
+        pf.on = a.S.planFromFridge;
+        l.add(pf);
+        l.add(new Ui.Act(R.drawable.ic_cal, tr("Repeat a past week"), null, new Runnable() { public void run() { pastWeeks(); } }));
+        if (!a.prefs.fridge().isEmpty()) {
+            Ui.Act c = new Ui.Act(R.drawable.ic_trash, tr("Clear the fridge list?"), tr("Basil will stop counting these items as at home."), new Runnable() {
+                public void run() { a.snap(); a.prefs.saveFridge(new HashMap<String, FridgeItem>()); a.prefs.applyKitchen(a.S); a.show(true); a.showUndo(tr("Removed")); }
+            });
+            c.danger = true;
+            l.add(c);
+        }
+        a.menu(tr("Kitchen"), null, l);
+    }
+
+    void addFood() {
+        pickIngredient(tr("Add to fridge & cupboard"), new IngPick() {
+            public void picked(final Ing g) {
+                askQty(Data.name(g), g, 0, false, new Qty() {
+                    public void set(double nq) {
+                        if (nq <= 0) return;
+                        Map<String, FridgeItem> fridge = a.prefs.fridge();
+                        FridgeItem ex = fridge.get(g.id);
+                        if (ex != null) { ex.qty += nq; ex.added = Math.min(ex.added, System.currentTimeMillis()); }
+                        else fridge.put(g.id, new FridgeItem(g.id, nq, System.currentTimeMillis()));
+                        a.dropUndoAction(); a.prefs.saveFridge(fridge); a.prefs.applyKitchen(a.S); a.show(true);
+                    }
                 });
             }
-        }));
-        final TextView pf = a.chip(tr("Plan meals around what's at home"), a.S.planFromFridge);
-        pf.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { a.S.planFromFridge = !a.S.planFromFridge; a.setChip(pf, a.S.planFromFridge); a.save(); }
         });
-        fb.addView(pf);
-        col.addView(fb, a.topMargin(8));
-        col.addView(a.t(tr("Use-by dates are rough guides for opened food. Always check the pack and trust your nose."), 11, P.sub, false), a.topMargin(4));
-        col.addView(a.t(tr("Oils, spices and sauces show Full / Half / Low: tap to step down when one runs low."), 11, P.sub, false), a.topMargin(2));
+    }
 
-        // ---- freezer
-        a.section(col, "❄️ " + tr("Freezer portions"));
-        final List<FrozenPortion> fz = a.prefs.freezer();
-        LinearLayout zc = a.card(col);
-        if (fz.isEmpty()) zc.addView(a.t(tr("Freeze spare portions from a recipe page (❄️ Freeze portions)."), 14, P.sub, false));
-        for (final FrozenPortion f : fz) {
-            final Recipe r = Data.BY_ID.get(f.rid);
-            if (r == null) continue;
-            LinearLayout row = a.row();
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            LinearLayout tt = new LinearLayout(a);
-            tt.setOrientation(LinearLayout.VERTICAL);
-            tt.addView(a.t(Data.name(r), 15, P.text, false));
-            int months = (int) ((now - f.added) / (30L * Kitchen.DAY));
-            tt.addView(a.t(trf("frozen %s", df.format(new Date(f.added))) + (months >= 3 ? " · " + tr("best eaten soon") : ""), 12, months >= 3 ? P.warn : P.sub, false));
-            row.addView(tt, a.weight());
-            row.addView(a.stepper(f.portions, 0, 40, tr("portion"), tr("portions"), new MainActivity.Stepper() {
-                public void set(int v) { f.portions = v; a.prefs.saveFreezer(fz); a.show(true); }
-            }));
-            zc.addView(row);
+    private void foodRow(LinearLayout card, final FridgeItem f, long now) {
+        final Pal P = a.P;
+        final Ing g = Data.ING.get(f.id);
+        int left = Kitchen.daysLeft(f, now);
+        LinearLayout r = a.item(card, new View.OnClickListener() { public void onClick(View v) { editFood(f, g); } });
+        String when = left < 0 ? tr("past its use-by") : left == 0 ? tr("use today") : Tr.pl("days_left", left, "%d day left", "%d days left");
+        r.addView(a.texts(Data.name(g), true, when + (a.S.useUp.contains(f.id) ? " · " + tr("Use first") : ""), left <= 1 ? P.warn : P.sub), a.weight());
+        r.addView(a.t(Kitchen.coarse(g) ? levelName(Kitchen.level(f, g)) : Data.qty(f.qty, g.unit), 15, P.text, true));
+        r.addView(a.space(6));
+        r.addView(a.icon(R.drawable.ic_next, P.sub, 16));
+        r.addView(a.space(6));
+    }
+
+    /** One sheet for everything about a food: how much, use-by, use first, eaten up or thrown away. */
+    void editFood(final FridgeItem f0, final Ing g) {
+        final Pal P = a.P;
+        final Map<String, FridgeItem> fridge = a.prefs.fridge();
+        final FridgeItem f = fridge.get(f0.id);
+        if (f == null) { a.show(true); return; }
+        final boolean coarse = Kitchen.coarse(g);
+        final int level0 = Math.max(1, Kitchen.level(f, g));
+        final int[] level = {level0};
+        final long[] until = {f.expires};
+        LinearLayout b = a.box();
+        final EditText q = a.numField(f.qty, g.unit.equals("pc") ? tr("pieces") : g.unit);
+        if (coarse) {
+            FlowLayout lf = new FlowLayout(a, a.dp(8));
+            final TextView[] cs = new TextView[3];
+            for (int i = 0; i < 3; i++) {
+                final int k = 3 - i, at = i;
+                cs[i] = a.chip(levelName(k), k == level[0]);
+                cs[i].setOnClickListener(new View.OnClickListener() { public void onClick(View v) { level[0] = k; for (int j = 0; j < 3; j++) a.setChip(cs[j], j == at); } });
+                lf.addView(cs[i]);
+            }
+            b.addView(lf, a.topMargin(6));
+        } else {
+            LinearLayout r = a.row();
+            r.setGravity(Gravity.CENTER_VERTICAL);
+            r.addView(a.t(tr("Amount") + " (" + (g.unit.equals("pc") ? tr("pieces") : g.unit) + ")", 15, P.text, false), a.weight());
+            r.addView(q, new LinearLayout.LayoutParams(a.fdp(96), -2));
+            b.addView(r);
         }
+        final SimpleDateFormat df = new SimpleDateFormat("EEE d MMM", Data.it ? Locale.ITALIAN : Locale.UK);
+        LinearLayout ur = a.row();
+        ur.setGravity(Gravity.CENTER_VERTICAL);
+        ur.addView(a.t(tr("Use by"), 15, P.text, false), a.weight());
+        final TextView ub = a.smallButton((f.expires > 0 ? "" : "≈ ") + df.format(new Date(Kitchen.useBy(f))), null);
+        ub.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                final Calendar c = Calendar.getInstance();
+                c.setTimeInMillis(until[0] > 0 ? until[0] : Kitchen.useBy(f));
+                new android.app.DatePickerDialog(a, new android.app.DatePickerDialog.OnDateSetListener() {
+                    public void onDateSet(android.widget.DatePicker p, int y, int m, int d) {
+                        c.set(y, m, d, 12, 0, 0);
+                        until[0] = c.getTimeInMillis();
+                        ub.setText(df.format(c.getTime()));
+                    }
+                }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).show();
+            }
+        });
+        ur.addView(ub);
+        b.addView(ur, a.topMargin(10));
+        final android.widget.CheckBox use = new android.widget.CheckBox(a);
+        use.setText(tr("Use this up first in plans"));
+        use.setTextColor(P.text);
+        use.setTextSize(15);
+        use.setChecked(a.S.useUp.contains(f.id));
+        b.addView(use, a.topMargin(6));
+        final android.app.Dialog[] d = new android.app.Dialog[1];
+        FlowLayout fl = new FlowLayout(a, a.dp(8));
+        fl.addView(a.ib(R.drawable.ic_check, tr("Finished"), Ui.SMALL, new View.OnClickListener() {
+            public void onClick(View v) { d[0].dismiss(); a.snap(); fridge.remove(f.id); a.prefs.saveFridge(fridge); a.prefs.applyKitchen(a.S); a.show(true); a.showUndo(tr("Removed")); }
+        }));
+        fl.addView(a.ib(R.drawable.ic_trash, tr("Threw it away"), Ui.SMALL_WARN, new View.OnClickListener() {
+            public void onClick(View v) { d[0].dismiss(); thrownAway(fridge, f, g); }
+        }));
+        b.addView(fl, a.topMargin(8));
+        d[0] = a.sheet(Data.name(g), b, tr("Save"), new Runnable() {
+            public void run() {
+                a.snap();
+                boolean gone = false;
+                if (coarse) { if (level[0] != level0) f.qty = Math.max(Kitchen.qtyForLevel(level[0], g), g.unit.equals("pc") ? 0.25 : 1); }
+                else { double v = MainActivity.parseNum(q, f.qty); if (v <= 0) { fridge.remove(f.id); gone = true; } else f.qty = v; }
+                f.expires = until[0];
+                if (use.isChecked() && !gone) a.S.useUp.add(f.id); else a.S.useUp.remove(f.id);
+                a.save();
+                a.prefs.saveFridge(fridge); a.prefs.applyKitchen(a.S); a.show(true);
+                if (gone) a.showUndo(tr("Removed"));
+            }
+        });
+    }
 
-        // ---- history (second pane on wide windows)
-        col = a.side(col);
-        a.section(col, "⭐ " + tr("Cooking history"));
-        final List<Cooked> hist = a.prefs.history();
-        LinearLayout hc = a.card(col);
-        if (hist.isEmpty()) hc.addView(a.t(tr("Tap “✓ Cooked” on a meal in your plan to log and rate it. Basil then favours what you liked and avoids repeats."), 14, P.sub, false));
-        for (int i = hist.size() - 1, n = 0; i >= 0 && n < 25; i--, n++) {
-            final Cooked c = hist.get(i);
-            final Recipe r = Data.BY_ID.get(c.rid);
-            if (r == null) continue;
-            LinearLayout row = a.row();
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(0, a.dp(4), 0, a.dp(4));
-            row.addView(a.t(df.format(new Date(c.time)), 12, P.sub, false), new LinearLayout.LayoutParams(a.dp(56), -2));
-            row.addView(a.t(Data.name(r), 14, P.text, false), a.weight());
-            row.addView(a.t(c.stars > 0 ? stars(c.stars) : tr("rate"), 14, P.gold, false));
-            row.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    rate(Data.name(r), new MainActivity.Stepper() {
-                        public void set(int st) { c.stars = st; a.prefs.saveHistory(hist); a.prefs.applyKitchen(a.S); a.show(true); }
-                    });
-                }
-            });
-            hc.addView(row);
-        }
-
-        // ---- past weeks
-        a.section(col, "📅 " + tr("Past weeks"));
-        final List<String> past = a.prefs.pastPlans();
-        LinearLayout pc = a.card(col);
-        if (past.isEmpty()) pc.addView(a.t(tr("Weeks you've planned will appear here so you can repeat one."), 14, P.sub, false));
-        for (String pj : past) {
+    /** Weeks you've planned before: tap one to have it again. */
+    void pastWeeks() {
+        SimpleDateFormat df = new SimpleDateFormat("d MMM", Data.it ? Locale.ITALIAN : Locale.UK);
+        List<Ui.Act> l = new ArrayList<Ui.Act>();
+        for (String pj : a.prefs.pastPlans()) {
             final Plan p = Prefs.planFrom(pj);
             if (p == null) continue;
             List<String> names = new ArrayList<String>();
             for (List<Slot> d : p.days) for (Slot sl : d)
-                if (Settings.isMain(sl.meal) && sl.rid != null && Data.BY_ID.containsKey(sl.rid) && names.size() < 4 && !sl.leftover && !sl.batch)
+                if (Settings.isMain(sl.meal) && sl.rid != null && Data.BY_ID.containsKey(sl.rid) && names.size() < 3 && !sl.leftover && !sl.batch)
                     names.add(Data.name(Data.BY_ID.get(sl.rid)));
-            LinearLayout row = new LinearLayout(a);
-            row.setOrientation(LinearLayout.VERTICAL);
-            row.setPadding(0, a.dp(6), 0, a.dp(6));
-            row.addView(a.t(trf("Week of %s", df.format(new Date(p.start))), 15, P.text, true));
-            row.addView(a.t(MainActivity.join(names, ", ") + "…", 12, P.sub, false));
-            row.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { repeatWeek(p); }
-            });
-            pc.addView(row);
+            l.add(new Ui.Act(0, trf("Week of %s", df.format(new Date(p.start))), MainActivity.join(names, ", ") + "…", new Runnable() { public void run() { repeatWeek(p); } }));
         }
-
-        // ---- my prices
-        a.section(col, "💶 " + tr("My prices"));
-        final Map<String, Double> own = a.prefs.ownPrices();
-        LinearLayout oc = a.card(col);
-        if (own.isEmpty()) oc.addView(a.t(tr("Long-press an item on the shopping list to enter what it really costs at your shop."), 14, P.sub, false));
-        for (final String key : new ArrayList<String>(own.keySet())) {
-            String[] k = key.split(":", 2);
-            Store st = Data.store(k[0]);
-            Ing g = k.length > 1 ? Data.ING.get(k[1]) : null;
-            if (st == null || g == null) continue;
-            LinearLayout row = a.row();
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(0, a.dp(4), 0, a.dp(4));
-            row.addView(a.t(Data.name(g) + " · " + st.name, 14, P.text, false), a.weight());
-            row.addView(a.t(Data.eur(own.get(key)) + " / " + Data.qty(g.pack, g.unit), 13, P.primary, true));
-            TextView x = a.t("✕", 15, P.sub, false);
-            x.setPadding(a.dp(12), a.dp(4), a.dp(4), a.dp(4));
-            x.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { own.remove(key); a.prefs.saveOwnPrices(own); a.prefs.applyKitchen(a.S); a.show(true); }
-            });
-            row.addView(x);
-            oc.addView(row);
-        }
+        if (l.isEmpty()) { a.toast(tr("No past weeks yet")); return; }
+        a.menu(tr("Repeat a past week"), null, l);
     }
 
     static String stars(int n) {
@@ -297,15 +398,18 @@ final class Extras {
         SimpleDateFormat df = new SimpleDateFormat("EEE d MMM", Data.it ? Locale.ITALIAN : Locale.UK);
         long nowMon = Planner.mondayOf(System.currentTimeMillis());
         final long thisMon = nowMon, nextMon = nowMon + 7L * 86400000L;
-        String[] items = {trf("This week (from %s)", df.format(new Date(thisMon))), trf("Next week (from %s)", df.format(new Date(nextMon)))};
-        a.dialog().setTitle(tr("Repeat this week?")).setItems(items, new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface d, int w) {
-                long start = w == 0 ? thisMon : nextMon;
-                a.beginNewPlan(start);
-                a.plan = Kitchen.repeat(a.S, past, start, a.rnd);
-                a.finishNewPlan(tr("Week repeated"));
-            }
-        }).setNegativeButton(tr("Cancel"), null).show();
+        List<Ui.Act> l = new ArrayList<Ui.Act>();
+        for (int i = 0; i < 2; i++) {
+            final long start = i == 0 ? thisMon : nextMon;
+            l.add(new Ui.Act(0, i == 0 ? trf("This week (from %s)", df.format(new Date(start))) : trf("Next week (from %s)", df.format(new Date(start))), null, new Runnable() {
+                public void run() {
+                    a.beginNewPlan(start);
+                    a.plan = Kitchen.repeat(a.S, past, start, a.rnd);
+                    a.finishNewPlan(tr("Week repeated"));
+                }
+            }));
+        }
+        a.menu(tr("Repeat this week?"), null, l);
     }
 
     String levelName(int l) { return l >= 3 ? tr("Full") : l == 2 ? tr("Half") : l == 1 ? tr("Low") : tr("Out"); }
@@ -427,29 +531,39 @@ final class Extras {
         b.show();
     }
 
-    /** Long-press menu for a shopping-list line. */
+    /** The ⋯ menu (or long press) of a shopping-list line. */
     void lineMenu(final Line l) {
-        final Store st = a.activeStore();
-        List<String> opts = new ArrayList<String>();
-        opts.add(tr("I always have this (pantry)"));
-        opts.add(tr("I have some at home (fridge)"));
-        if (st != null) opts.add(trf("Set my price at %s", st.name));
-        a.dialog().setTitle(Data.name(l.ing)).setItems(opts.toArray(new String[0]), new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface d, int w) {
-                if (w == 0) { a.S.pantry.add(l.ing.id); a.save(); a.show(true); }
-                else if (w == 1) {
-                    askQty(Data.name(l.ing), l.ing, 0, false, new Qty() {
-                        public void set(double q) {
-                            if (q <= 0) return;
-                            Map<String, FridgeItem> f = a.prefs.fridge();
-                            FridgeItem ex = f.get(l.ing.id);
-                            if (ex != null) ex.qty += q; else f.put(l.ing.id, new FridgeItem(l.ing.id, q, System.currentTimeMillis()));
-                            a.dropUndoAction(); a.prefs.saveFridge(f); a.prefs.applyKitchen(a.S); a.show(true);
-                        }
-                    });
-                } else if (st != null) askPrice(l, st);
+        final Store st = a.S.stores.isEmpty() ? null : Shopping.storeFor(a.S, l, a.activeStore());
+        List<Ui.Act> o = new ArrayList<Ui.Act>();
+        if (st != null) o.add(new Ui.Act(R.drawable.ic_receipt, trf("Set my price at %s", st.name), null, new Runnable() { public void run() { askPrice(l, st); } }));
+        o.add(new Ui.Act(R.drawable.ic_home, tr("I always have this (pantry)"), null, new Runnable() {
+            public void run() {
+                a.S.pantry.add(l.ing.id); a.save(); a.show(true);
+                a.showUndoAction(tr("Added to your staples"), new Runnable() { public void run() { a.S.pantry.remove(l.ing.id); a.save(); } });
             }
-        }).setNegativeButton(tr("Cancel"), null).show();
+        }));
+        o.add(new Ui.Act(R.drawable.ic_kitchen, tr("I have some at home (fridge)"), null, new Runnable() {
+            public void run() {
+                askQty(Data.name(l.ing), l.ing, 0, false, new Qty() {
+                    public void set(double q) {
+                        if (q <= 0) return;
+                        a.snap();
+                        Map<String, FridgeItem> f = a.prefs.fridge();
+                        FridgeItem ex = f.get(l.ing.id);
+                        if (ex != null) ex.qty += q; else f.put(l.ing.id, new FridgeItem(l.ing.id, q, System.currentTimeMillis()));
+                        a.prefs.saveFridge(f); a.prefs.applyKitchen(a.S); a.show(true);
+                        a.showUndo(tr("Added to the kitchen"));
+                    }
+                });
+            }
+        }));
+        o.add(new Ui.Act(R.drawable.ic_leaf, tr("Use what I have first"), null, new Runnable() {
+            public void run() {
+                a.S.useUp.add(l.ing.id); a.save(); a.show(true);
+                a.showUndoAction(tr("Off the list: plans use what you have first"), new Runnable() { public void run() { a.S.useUp.remove(l.ing.id); a.save(); } });
+            }
+        }));
+        a.menu(Data.name(l.ing), Shopping.packText(l) + (l.usedIn.isEmpty() ? "" : "\n" + tr("Used in") + ": " + MainActivity.join(l.usedIn, ", ")), o);
     }
 
     /** Your own price for one pack at a shop (tap a price on the list, or from the long-press menu). */
@@ -620,13 +734,14 @@ final class Extras {
 
     void shopFinderCard(final LinearLayout col, final List<Line> lines) {
         final Pal P = a.P;
-        final LinearLayout c = a.card(col);
-        c.addView(a.t("📍 " + tr("Best shop near you"), 15, P.text, true));
+        final LinearLayout c = a.box();
+        col.addView(c, a.topMargin(16));
+        c.addView(a.t(tr("Best shop near you"), 15, P.text, true));
         String cached = a.prefs.cachedShops();
         if (cached != null && System.currentTimeMillis() - a.prefs.cachedShopsTime() < 3 * Kitchen.DAY) {
             double[] loc = a.prefs.cachedShopsLoc();
             showBranches(c, Shops.rank(Shops.parse(cached, loc[0], loc[1]), a.S, lines));
-            c.addView(a.smallButton("↻  " + tr("Search again here"), new View.OnClickListener() {
+            c.addView(a.smallButton(tr("Search again here"), new View.OnClickListener() {
                 public void onClick(View v) { locate(); }
             }), a.wrapTop(8));
         } else {
@@ -650,7 +765,7 @@ final class Extras {
             row.setOrientation(LinearLayout.VERTICAL);
             row.setPadding(0, a.dp(6), 0, a.dp(6));
             List<String> tags = new ArrayList<String>();
-            if (b == best) tags.add("👍 " + tr("best value"));
+            if (b == best) tags.add(tr("best value"));
             if (b == nearest) tags.add(tr("nearest"));
             if (b == cheapest) tags.add(tr("cheapest"));
             row.addView(a.t(b.store.name + "  ·  " + String.format(Locale.ROOT, "%.1f km", b.km) + "  ·  ≈" + Data.eur(b.total), 15, P.text, b == best));
