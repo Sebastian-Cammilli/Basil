@@ -49,6 +49,9 @@ try:
         assert 1 <= pg.locator('.sheet.on .list-item').count() <= 4, 'suggestions'
         pg.locator('.sheet.on .list-item').first.click(); time.sleep(0.5)
         assert pg.locator('.card.meal .name').first.inner_text() != n0[0], 'swapped'
+        # a background message (here: new version ready) must wait while Undo is on offer
+        pg.evaluate("navigator.serviceWorker.dispatchEvent(new Event('controllerchange'))"); time.sleep(0.2)
+        assert 'Undo' in pg.locator('#toast').inner_text(), 'undo stays'
         pg.click('#toast button'); time.sleep(0.4)
         assert pg.locator('.card.meal .name').all_inner_texts() == n0, 'undo swap'
         # cooking logs it, marks it and can be undone completely (plan, kitchen, food log, history)

@@ -158,6 +158,12 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.classList.remove('on'); }, undo ? 5000 : 2600);
   }
+  /** News from the background (saved offline, new version) must not push away an Undo that is still on offer. */
+  function toastLater(msg, act, label) {
+    var el = document.getElementById('toast');
+    if (el.classList.contains('on') && el.querySelector('button')) { setTimeout(function () { toastLater(msg, act, label); }, 1000); return; }
+    toast(msg, act, label);
+  }
   /** An Undo belongs to what is on screen: once you move on, a late tap must not overwrite newer changes. */
   function dropToast() { document.getElementById('toast').classList.remove('on'); }
   /* bottom sheet: returns close() */
@@ -2290,11 +2296,11 @@
     var hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js').catch(function () { });
     navigator.serviceWorker.ready.then(function () {
-      if (!localStorage.getItem('basil-offline-ready')) { localStorage.setItem('basil-offline-ready', '1'); setTimeout(function () { toast('✓ ' + t('Basil is saved on this iPhone and works offline')); }, 2500); }
+      if (!localStorage.getItem('basil-offline-ready')) { localStorage.setItem('basil-offline-ready', '1'); setTimeout(function () { toastLater('✓ ' + t('Basil is saved on this iPhone and works offline')); }, 2500); }
     });
     // a newer version arrived from the server: offer to switch now
     navigator.serviceWorker.addEventListener('controllerchange', function () {
-      if (hadController) toast(t('A new version of Basil is ready'), function () { location.reload(); }, t('Reload'));
+      if (hadController) toastLater(t('A new version of Basil is ready'), function () { location.reload(); }, t('Reload'));
       hadController = true;
     });
   }
