@@ -193,6 +193,11 @@ abstract class RecipeScreen extends ShopScreen {
             LinearLayout tx = texts((S.favs.contains(r.id) ? "♥ " : "") + Data.name(r), true, sub, P.sub);
             Kitchen.Stock ks = stock.get(r.id);
             if (ks != null && ks.total > 0) tx.addView(t(trf("%d of %d ingredients at home", ks.have, ks.total), 13, ks.have > 0 ? P.primary : P.sub, ks.missing.isEmpty()));
+            if (ks != null && ks.have > 0 && !ks.missing.isEmpty()) {
+                List<String> miss = new ArrayList<String>();
+                for (String id : ks.missing) { Ing g = Data.ING.get(id); if (g != null && miss.size() < 4) miss.add(Data.name(g).toLowerCase(loc())); }
+                tx.addView(t(tr("missing") + ": " + join(miss, ", ") + (ks.missing.size() > 4 ? "…" : ""), 13, P.sub, false));
+            }
             hr.addView(tx, weight());
         }
     }

@@ -111,4 +111,9 @@ public class InteractTest {
     @Test public void privacyInBothLanguages() {
         for (String l : new String[]{"en", "it"}) { a.S.lang = l; a.save(); Strings.reset(); HealthRationale h = Robolectric.buildActivity(HealthRationale.class).setup().get(); String t = Harness.texts(h.getWindow().getDecorView()); Assert.assertTrue(t, t.contains(l.equals("it") ? "Informativa sulla privacy" : "Basil privacy policy") && t.contains("overpass-api.de") && !t.contains("# ")); h.finish(); }
     }
+    /** "Use it up" says how much is at home and what is missing. */
+    @Test public void useItUpNamesWhatIsMissing() {
+        a.sortMode = 3; a.goTab(2); Harness.idle(); Harness.healthy(a); String t = Harness.texts(a.content);
+        Assert.assertTrue(t.substring(0, Math.min(400, t.length())), t.contains("ingredients at home") && t.contains("missing: "));
+    }
 }
