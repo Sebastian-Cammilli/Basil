@@ -124,14 +124,20 @@
     r.flags = f; r.kcal = k / 2; r.prot = pr / 2; r.cost = cost / 2; r.carb = ca / 2; r.fat = fa / 2; r.fibre = fi / 2; r.sugar = su / 2; r.salt = sa / 2; r.fv = fv / 2;
   };
 
-  /** Own recipes in the Android JSON shape (Legacy.recipeJson). Unknown ingredients are kept in the JSON but not used. */
+  /** A line whose ingredient Basil no longer knows: shown as "not checked", never dropped silently (Legacy.lostLine). */
+  B.lostLine = function (id, qty) { return B.trim(qty) + ' × ' + id.replace(/^c_/, '').replace(/_/g, ' '); };
+  /** Own recipes in the Android JSON shape (Legacy.recipeJson). Unknown ingredients are kept in the JSON and shown as unchecked. */
   B.recipeFromJson = function (o) {
     if (!o || !o.id || !o.name) return null;
     var r = { id: o.id, name: o.name, nameIt: o.name, meals: o.meals || 'LD', time: o.time || 30, pack: o.pack || '', cuisine: o.cuisine || 'My recipe',
       items: [], steps: (o.steps || []).slice(), stepsIt: [], custom: true, source: o.source || null, forkOf: o.forkOf || null,
       unverified: (o.unverified || []).slice() };
     r.ready = r.cuisine === 'Ready meal';
-    (o.items || []).forEach(function (e) { if (B.ING[e[0]]) r.items.push({ id: e[0], qty: +e[1] }); });
+    (o.items || []).forEach(function (e) {
+      if (B.ING[e[0]]) { r.items.push({ id: e[0], qty: +e[1] }); return; }
+      var l = B.lostLine(e[0], +e[1]); if (r.unverified.indexOf(l) < 0) r.unverified.push(l);
+    });
+    if (!r.items.length && !r.unverified.length && !r.steps.length) return null;
     r.stepsIt = r.steps.slice();
     return r;
   };

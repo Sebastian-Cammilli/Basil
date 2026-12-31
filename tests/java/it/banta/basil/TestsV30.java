@@ -13,6 +13,7 @@ final class TestsV30 {
     static void all() throws Exception {
         Tests.suite = "3.0 swap suggestions and extra portions"; links();
         Tests.suite = "3.0 use it up"; ideas();
+        Tests.suite = "3.0 unknown ingredients"; lostIngredient();
     }
 
     static Settings settings() {
@@ -57,5 +58,16 @@ final class TestsV30 {
         for (Kitchen.Idea i : l) { boolean has = false; for (Item it : i.r.items) if (it.id.equals("spinach")) has = true; check(has, "uses the spinach: " + i.r.id); }
         x.expires = now - 3 * 86400000L;
         check(Kitchen.ideas(s, f, now, 3).isEmpty(), "nothing past its use-by is suggested");
+    }
+
+    /** An ingredient Basil no longer knows is shown as "not checked", so its allergens can't disappear quietly. */
+    static void lostIngredient() throws Exception {
+        org.json.JSONObject o = new org.json.JSONObject("{\"id\":\"c1\",\"name\":\"Nutty\",\"items\":[[\"onion\",100],[\"c_nut_mix\",50]],\"steps\":[\"Cook\"]}");
+        Recipe r = Legacy.recipe(o);
+        check(r.items.size() == 1 && r.unverified.toString().equals("[50 \u00d7 nut mix]"), "lost line is kept as unchecked: " + r.unverified);
+        Settings s = new Settings(); s.excl.add("N");
+        check(Data.unverifiedBlocked(r, s), "not planned while an allergy is set");
+        Recipe again = Legacy.recipe(Legacy.recipeJson(r));
+        check(again.unverified.size() == 1, "still there once after saving");
     }
 }

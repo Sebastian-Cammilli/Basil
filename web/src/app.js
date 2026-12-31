@@ -834,7 +834,7 @@
           h('div', null, r.unverified.map(function (l) { return h('div', null, '• ' + l); })),
           h('div', { class: 'wrapflex', style: 'margin-top:8px' }, btn(t('I\'ve checked them'), function () {
             var row = T('custom_recipes').filter(function (x) { return x.id === r.id; })[0];
-            if (row) { var o = JSON.parse(row.json); delete o.unverified; row.json = JSON.stringify(o); save(); loadCustom(); r = B.BY_ID[rid]; }
+            if (row) { var o = JSON.parse(row.json); delete o.unverified; o.items = (o.items || []).filter(function (e) { return B.ING[e[0]]; }); row.json = JSON.stringify(o); save(); loadCustom(); r = B.BY_ID[rid]; }
             toast(t('Marked as checked')); page.refresh();
           }, 'small'), btn(t('Edit recipe'), function () { openEditor(r, false); }, 'small'))));
       }

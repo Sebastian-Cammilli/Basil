@@ -68,6 +68,8 @@ screen (folded, unfolded, landscape, dark, large text, both languages). It needs
 - **Undo** after Cook & Log also takes back the food log and history entry. Replacing or skipping a meal clears links to its extra portions
   (`Planner.replace`).
 - **Data is unchanged:** schema 4, backup format 3, same sync files, so 2.5 and 3.0 can sync with each other.
+- **Unknown ingredients:** an own recipe whose ingredient was deleted used to lose the line quietly, allergens included. The line is now kept
+  as "not checked" (`Legacy.lostLine` / `B.lostLine`), so the recipe isn't planned automatically while allergies or a diet are set.
 - **Start-up:** `applyWindowColors()` asked for the insets controller before the window had content; Android 11+ threw an error that was
   caught and hidden, and bar icon colours were skipped. Fixed.
 

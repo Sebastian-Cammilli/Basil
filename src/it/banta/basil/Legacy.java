@@ -157,16 +157,26 @@ final class Legacy {
         if (o.has("source")) r.source = o.optString("source");
         if (o.has("forkOf")) r.forkOf = o.optString("forkOf");
         JSONArray it = o.getJSONArray("items");
+        List<String> lost = new ArrayList<String>();
         for (int j = 0; j < it.length(); j++) {
             JSONArray x = it.getJSONArray(j);
-            if (!Data.ING.containsKey(x.getString(0))) continue;
+            if (!Data.ING.containsKey(x.getString(0))) { lost.add(lostLine(x.getString(0), x.getDouble(1))); continue; }
             r.items.add(new Item(x.getString(0), x.getDouble(1)));
         }
         JSONArray st = o.optJSONArray("steps");
         if (st != null) for (int j = 0; j < st.length(); j++) r.steps.add(st.getString(j));
         JSONArray uv = o.optJSONArray("unverified");
         if (uv != null) for (int j = 0; j < uv.length(); j++) r.unverified.add(uv.getString(j));
-        return r.items.isEmpty() ? null : r;
+        for (String l : lost) if (!r.unverified.contains(l)) r.unverified.add(l);
+        return r.items.isEmpty() && r.unverified.isEmpty() && r.steps.isEmpty() ? null : r;
+    }
+
+    /**
+     * An ingredient Basil no longer knows (deleted, or from another phone) can't be checked for allergens, so the
+     * line becomes a "not checked" note instead of vanishing. Same text as B.lostLine on iPhone.
+     */
+    static String lostLine(String id, double qty) {
+        return Data.trim(qty) + " × " + id.replaceFirst("^c_", "").replace('_', ' ');
     }
 
     static JSONObject recipeJson(Recipe r) throws Exception {

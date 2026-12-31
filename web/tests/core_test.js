@@ -139,6 +139,8 @@ check(B.beforeUpload('', 'x') === 0 && B.beforeUpload('"a"', '"a"') === 0 && B.b
   st.excl = ['D']; st.dislikes = st.dislikes || []; st.religion = st.religion || [];
   const sw = B.swaps('butter', st);
   check(sw.length > 0 && sw.every(w => B.ING[w.to].flags.indexOf('D') < 0), 'swaps for butter, none with dairy');
+  const lost = B.recipeFromJson({ id: 'c_l', name: 'Nutty', items: [['onion', 100], ['c_nut_mix', 50]], steps: ['Cook'] });
+  check(lost.items.length === 1 && lost.unverified.join() === '50 × nut mix', 'an unknown ingredient is kept as unchecked');
   const ir = B.recipeFromJson({ id: 'c_x', name: 'Imported', meals: 'LD', time: 20, items: [['rice', 150]], steps: [], unverified: ['2 tbsp mystery sauce'] });
   check(ir.unverified.length === 1 && B.recipeJson(ir).unverified.length === 1, 'unverified lines kept');
   check(B.unverifiedBlocked(ir, st), 'with an allergy: not auto-planned');

@@ -837,7 +837,7 @@ abstract class SettingsScreen extends RecipeScreen {
             r.setOnLongClickListener(new View.OnLongClickListener() {
                 public boolean onLongClick(View v) {
                     confirm(tr("Delete this ingredient?"), tr("Recipes that use it will lose that line."), tr("Delete"), new Runnable() {
-                        public void run() { prefs.deleteIngredient(g.id); Data.ING.remove(g.id); show(true); }
+                        public void run() { prefs.deleteIngredient(g.id); Data.ING.remove(g.id); Data.setCustom(prefs.loadCustom()); show(true); }
                     });
                     return true;
                 }

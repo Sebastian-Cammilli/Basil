@@ -56,4 +56,38 @@ public class InteractTest {
             Harness.fresh(); k = Harness.open(); a = k.get(); if (!f.equals("v24")) Assert.assertTrue(f, a.S.onboarded); if (!f.equals("v24")) Assert.assertNotNull(f, a.plan); int rows = db().split("\n").length; Assert.assertTrue(f, rows > 4); System.out.println("backup " + f + ": rows kept " + rows); for (int x : new int[]{0, 1, 2, 3, 4, 5}) { a.goTab(x); Harness.idle(); Harness.healthy(a); }
         }
     }
+    /** Database -> backup -> empty database -> import: every row the same, for current data and for a 2.4 (schema 3) backup. */
+    @Test public void roundTrip() throws Exception {
+        for (String f : new String[]{null, "v24"}) {
+            if (f != null) a.prefs.importAll(Seed.read(new java.io.File("tests/fixtures/" + f + "-backup.json")));
+            String was = db(), out = a.prefs.exportAll();
+            for (String t : Db.TABLES) if (!t.equals("meta")) a.prefs.db().w().delete(t, null, null);
+            Assert.assertNotEquals(was, db());
+            a.prefs.importAll(out);
+            Assert.assertEquals(norm(was), norm(db()));
+            android.database.Cursor c = a.prefs.db().w().rawQuery("SELECT count(*), total(known_est) FROM receipts", null); c.moveToFirst(); if (f != null) { Assert.assertEquals(2, c.getInt(0)); Assert.assertEquals(0, c.getDouble(1), 0); } c.close();
+            System.out.println("round trip " + (f == null ? "current" : f) + ": " + was.split("\n").length + " rows");
+        }
+    }
+    /** Deleting an own ingredient must not make a recipe look free of its allergens, nor crash the pages that use it. */
+    @Test public void deletedIngredientStaysAWarning() throws Exception {
+        Ing g = Aliases.fromJson(Aliases.toJson(Data.ING.get("walnuts") != null ? Data.ING.get("walnuts") : Data.ING.get("almonds")).put("id", "c_nut_mix").put("name", "Nut mix").toString());
+        a.prefs.saveIngredient(g);
+        Recipe r = new Recipe(); r.id = "my_nutty"; r.name = "Nutty pasta"; r.meals = "LD"; r.custom = true; r.items.add(new Item("pasta", 200)); r.items.add(new Item("c_nut_mix", 50)); r.steps.add("Cook");
+        Recipe only = new Recipe(); only.id = "my_only"; only.name = "Only nuts"; only.meals = "LD"; only.custom = true; only.items.add(new Item("c_nut_mix", 50));
+        a.prefs.saveCustom(new ArrayList<Recipe>(Arrays.asList(r, only))); Data.setCustom(a.prefs.loadCustom());
+        a.S.excl.add("N"); Assert.assertFalse(Data.fits(Data.BY_ID.get("my_nutty"), a.S)); a.S.excl.remove("N");
+        slot(today, "D").rid = "my_nutty"; slot(today, "L").rid = "my_only"; a.prefs.savePlan(a.plan);
+        a.goTab(5); a.setTopic = "foods"; a.show(false);
+        for (String l : Harness.texts(a.content).split("\n")) if (l.contains("Nut mix")) { android.view.View v = Harness.find(a.content, l); while (!v.isLongClickable()) v = (android.view.View) v.getParent(); v.performLongClick(); break; }
+        Harness.idle(); ((android.app.AlertDialog) ShadowDialog.getLatestDialog()).getButton(android.content.DialogInterface.BUTTON_POSITIVE).performClick(); Harness.idle();
+        Assert.assertFalse(Data.ING.containsKey("c_nut_mix"));
+        for (int t : new int[]{0, 1, 2, 4, 3}) { a.goTab(t); Harness.idle(); Harness.healthy(a); }
+        for (String id : new String[]{"my_nutty", "my_only"}) {
+            Recipe x = Data.BY_ID.get(id); Assert.assertNotNull(id, x); Assert.assertTrue(id, x.unverified.toString().contains("nut mix"));
+            a.openDetail(x); Harness.idle(); Harness.healthy(a); Assert.assertTrue(Harness.texts(Harness.top(a)).contains("nut mix"));
+            a.S.excl.add("N"); Assert.assertTrue(Data.unverifiedBlocked(x, a.S)); a.S.excl.remove("N");
+        }
+        a.prefs.saveCustom(a.prefs.loadCustom()); Assert.assertEquals("still there after saving", 2, a.prefs.loadCustom().size()); Assert.assertFalse(a.prefs.loadCustom().get(0).unverified.isEmpty());
+    }
 }
