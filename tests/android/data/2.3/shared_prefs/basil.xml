@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="customRepaired" value="true" />
+    <int name="storage" value="3" />
+    <string name="lang">en</string>
+</map>

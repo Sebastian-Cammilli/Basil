@@ -79,13 +79,13 @@ abstract class SettingsScreen extends RecipeScreen {
         switch (i) {
             case 0:
                 for (String[] d : DIETS) if (d[0].equals(S.diet)) l.add(tr(d[1]));
-                for (String[][] g : new String[][][]{ALLERGY, DONTEAT}) for (String[] x : g) if (S.excl.contains(x[0])) l.add(tr("no") + tr(x[1]).toLowerCase(loc()));
+                for (String[][] g : new String[][][]{ALLERGY, DONTEAT}) for (String[] x : g) if (S.excl.contains(x[0])) l.add(tr("no") + " " + tr(x[1]).toLowerCase(loc()));
                 for (String[] x : RELIGION) if (S.religion.contains(x[0])) l.add(tr(x[1]));
                 return join(l, " · ");
             case 1:
                 List<String> wd = new ArrayList<String>();
                 for (int d = 0; d < 7; d++) if (S.workDays.contains(d)) wd.add(day3(d));
-                return people(S.people) + (wd.isEmpty() ? "" : tr("Work lunches") + ": " + join(wd, ", "));
+                return people(S.people) + (wd.isEmpty() ? "" : " · " + tr("Work lunches") + ": " + join(wd, ", "));
             case 2:
                 if (S.budget) l.add(tr("Prefer cheaper meals"));
                 if (S.seasonal) l.add(tr("Prefer seasonal produce"));
@@ -99,7 +99,7 @@ abstract class SettingsScreen extends RecipeScreen {
             case 7:
                 if (Sync.conflictPending(this)) return tr("Waiting for your choice");
                 return Sync.last(this) > 0 ? trf("Last synced: %s", new SimpleDateFormat("d MMM HH:mm", loc()).format(new Date(Sync.last(this)))) : tr("No copy outside this phone yet");
-            case 8: return (S.lang.equals("it") ? "Italiano" : S.lang.equals("en") ? "English" : tr("Automatic")) + tr(Pal.ACCENT_NAMES[Math.max(0, Math.min(Pal.ACCENT_NAMES.length - 1, S.accent))]);
+            case 8: return (S.lang.equals("it") ? "Italiano" : S.lang.equals("en") ? "English" : tr("Automatic")) + " · " + tr(Pal.ACCENT_NAMES[Math.max(0, Math.min(Pal.ACCENT_NAMES.length - 1, S.accent))]);
             default: return "Basil " + BuildInfo.VERSION;
         }
     }
@@ -145,7 +145,7 @@ abstract class SettingsScreen extends RecipeScreen {
         }
         if (cur <= 4) {
             w.addView(ib(R.drawable.ic_sync, tr("Plan a new week"), BIG, new View.OnClickListener() { public void onClick(View v) { chooseWeek(); } }), topMargin(22));
-            TextView n = t(tr("Changes apply the next time you plan a week.") + tr("Locked meals are kept when you plan a new week."), 12, P.sub, false);
+            TextView n = t(tr("Changes apply the next time you plan a week.") + " " + tr("Locked meals are kept when you plan a new week."), 12, P.sub, false);
             n.setPadding(dp(4), dp(6), dp(4), 0);
             w.addView(n);
         }
@@ -581,11 +581,11 @@ abstract class SettingsScreen extends RecipeScreen {
         for (int i = 0; i < order.size(); i++) {
             final int k = i;
             LinearLayout r = item(ac, null);
-            r.addView(t((i + 1) + tr(order.get(i)), 14, P.text, false), weight());
-            View up = iconBtn(R.drawable.ic_down, tr("Move up") + tr(order.get(i)), i > 0 ? P.primary : P.line, new View.OnClickListener() { public void onClick(View v) { moveAisle(order, k, -1); } });
+            r.addView(t((i + 1) + ".  " + tr(order.get(i)), 14, P.text, false), weight());
+            View up = iconBtn(R.drawable.ic_down, tr("Move up") + " " + tr(order.get(i)), i > 0 ? P.primary : P.line, new View.OnClickListener() { public void onClick(View v) { moveAisle(order, k, -1); } });
             up.setRotation(180);
             r.addView(up);
-            r.addView(iconBtn(R.drawable.ic_down, tr("Move down") + tr(order.get(i)), i < order.size() - 1 ? P.primary : P.line, new View.OnClickListener() { public void onClick(View v) { moveAisle(order, k, 1); } }));
+            r.addView(iconBtn(R.drawable.ic_down, tr("Move down") + " " + tr(order.get(i)), i < order.size() - 1 ? P.primary : P.line, new View.OnClickListener() { public void onClick(View v) { moveAisle(order, k, 1); } }));
         }
         boolean custom = aisleStore.isEmpty() ? !prefs.aisleOrder().isEmpty() : prefs.hasStoreAisles(aisleStore);
         if (custom) ac.addView(smallButton(aisleStore.isEmpty() ? tr("Reset order") : tr("Use the order for all shops"), new View.OnClickListener() {
@@ -643,7 +643,7 @@ abstract class SettingsScreen extends RecipeScreen {
         });
         wd.addView(wa, wrapTop(6));
         if (Sync.conflictPending(this)) {
-            TextView cw = t(tr("The online backup changed on another device. Automatic upload is paused until you choose what to keep."), 12, P.warn, true);
+            TextView cw = t("⚠ " + tr("The online backup changed on another device. Automatic upload is paused until you choose what to keep."), 12, P.warn, true);
             cw.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { syncUpload(false); } });
             wd.addView(cw, topMargin(6));
         }
@@ -846,7 +846,7 @@ abstract class SettingsScreen extends RecipeScreen {
         }
         c.addView(smallButton(tr("Add an ingredient"), new View.OnClickListener() {
             public void onClick(View v) { ingredientSheet(null, "", new IngSaved() { public void saved(Ing g) { show(true); } }); }
-        }), topMargin(6));
+        }), wrapTop(6));
         if (!Aliases.USER.isEmpty()) {
             c.addView(t(tr("Your links (tap to remove)"), 13, P.text, true), topMargin(10));
             for (final java.util.Map.Entry<String, String[]> e : new java.util.ArrayList<java.util.Map.Entry<String, String[]>>(Aliases.USER.entrySet())) {

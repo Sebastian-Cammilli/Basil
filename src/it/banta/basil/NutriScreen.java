@@ -69,6 +69,8 @@ final class NutriScreen {
         LinearLayout sc = a.card(col);
         LinearLayout kr = a.row();
         kr.setGravity(Gravity.CENTER_VERTICAL);
+        boolean stack = a.getResources().getConfiguration().fontScale > 1.15f && a.widthDp() / (a.side != null ? 2 : 1) < 420;
+        if (stack) { kr.setOrientation(LinearLayout.VERTICAL); kr.setGravity(Gravity.CENTER_HORIZONTAL); }
         long left = Math.round(T.kcal - n.kcal);
         LinearLayout rl = a.box();
         rl.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -81,7 +83,7 @@ final class NutriScreen {
         kt.addView(macro(tr("Protein"), n.prot, T.protMin, 0, "g", 'm', showAvg ? avg.prot : -1));
         kt.addView(macro(tr("Carbs"), n.carb, T.carbLo, T.carbHi, "g", 'r', showAvg ? avg.carb : -1), a.topMargin(8));
         kt.addView(macro(tr("Fat"), n.fat, T.fatLo, T.fatHi, "g", 'r', showAvg ? avg.fat : -1), a.topMargin(8));
-        kr.addView(kt, a.weight());
+        kr.addView(kt, stack ? new LinearLayout.LayoutParams(-1, -2) : a.weight());
         sc.addView(kr);
         if (T.dayType >= 0) sc.addView(a.t(T.dayType == 1 ? tr("Training day targets") : tr("Rest day targets"), 13, P.primary, true), a.topMargin(8));
 
@@ -412,6 +414,7 @@ final class NutriScreen {
             row.setPadding(0, a.dp(6), 0, a.dp(2));
             row.addView(a.t(dd.format(new Date(a.plan.start + d * DAY)), 14, P.text, true), new LinearLayout.LayoutParams(a.dp(64), -2));
             row.addView(a.t(Math.round(n.kcal) + " kcal · " + Math.round(n.prot) + " g " + tr("protein") + " · " + Nutrition.portions(n.fv) + " " + tr("fruit & veg"), 13, P.sub, false), a.weight());
+            row.addView(a.space(8));
             row.addView(a.t(score + "", 15, score >= 80 ? P.primary : score >= 60 ? P.gold : P.warn, true));
             c.addView(row);
             List<Nutrition.Tip> tips = Nutrition.review(a.S, a.plan, d);

@@ -292,7 +292,14 @@ abstract class Ui extends Activity {
         TextView h = t(title, 16, P.text, true);
         if (android.os.Build.VERSION.SDK_INT >= 28) h.setAccessibilityHeading(true);
         r.addView(h, weight());
-        if (end != null) r.addView(end);
+        if (end != null) {
+            // a long link under large text gets its own line instead of squeezing the title
+            int room = getResources().getDisplayMetrics().widthPixels / (side != null ? 2 : 1) - dp(36);
+            h.measure(0, 0);
+            end.measure(0, 0);
+            if (h.getMeasuredWidth() + end.getMeasuredWidth() > room) { col.addView(r); col.addView(end, wrapTop(0)); return; }
+            r.addView(end);
+        }
         col.addView(r);
     }
 

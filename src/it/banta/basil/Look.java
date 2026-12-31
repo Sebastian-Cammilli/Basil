@@ -28,7 +28,13 @@ final class Look {
     }
 
     /** A food emoji that fits the dish. */
+    /** Newer food emoji are missing on older phones: a plain plate instead of an empty box. */
     static String emoji(Recipe r) {
+        String e = pickEmoji(r);
+        return new Paint().hasGlyph(e) ? e : "🍽";
+    }
+
+    private static String pickEmoji(Recipe r) {
         if (name(r, "pizza", "focaccia")) return "🍕";
         if (name(r, "sushi", "poke", "onigiri")) return "🍣";
         if (name(r, "burger")) return "🍔";

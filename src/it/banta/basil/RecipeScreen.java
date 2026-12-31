@@ -342,8 +342,10 @@ abstract class RecipeScreen extends ShopScreen {
         for (Item it : r.items) {
             Ing g = Data.ING.get(it.id);
             final LinearLayout line = row();
-            line.setPadding(0, dp(5), 0, dp(5));
+            line.setGravity(Gravity.CENTER_VERTICAL);
             final TextView q = t(Data.qty(it.qty * scale, g.unit), 15, P.primary, true);
+            q.setGravity(Gravity.CENTER_VERTICAL);
+            q.setMinHeight(dp(40));
             q.setMinWidth(fdp(72));
             q.setPaintFlags(q.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
             final Item fit = it;

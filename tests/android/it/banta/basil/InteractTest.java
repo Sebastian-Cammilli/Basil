@@ -1,0 +1,59 @@
+package it.banta.basil;
+import java.util.*; import org.junit.*; import org.junit.runner.RunWith; import org.robolectric.*; import org.robolectric.annotation.*; import org.robolectric.android.controller.ActivityController; import org.robolectric.shadows.*;
+@RunWith(RobolectricTestRunner.class) @Config(sdk = 34, qualifiers = "w344dp-h882dp-420dpi")
+public class InteractTest {
+    ActivityController<MainActivity> k; MainActivity a; int today;
+    @Before public void b() throws Exception { Harness.fresh(); MainActivity x = Harness.open().get(); Seed.fill(x, x.prefs, x.S, "en"); x.finish(); Harness.fresh(); k = Harness.open(); a = k.get(); today = Nutrition.planDay(a.plan, System.currentTimeMillis()); }
+    String db() { return Seed.dump(a.prefs.db().w()); }
+    Slot slot(int d, String m) { for (Slot s : a.plan.days.get(d)) if (s.meal.equals(m)) return s; return null; }
+    void undo(String before) { Harness.tap(a, "Undo"); Assert.assertEquals(norm(before), norm(db())); }
+    /** Freezer and history get new row numbers when put back; sync ignores them. */
+    String norm(String s) { List<String> l = Arrays.asList(s.replaceAll("saved=\\d+", "").replaceAll("(?m)^(freezer|history|food_log)\\|id=\\d+", "$1").split("\n")); Collections.sort(l); return String.join("\n", l); }
+    @Test public void cookAndUndo() {
+        String was = db(); Slot d = slot(today, "D"); a.cookSheet(today, d, Data.BY_ID.get(d.rid)); Harness.tap(a, "Done");
+        Assert.assertTrue(slot(today, "D").cooked); Assert.assertTrue(a.loggedRefs().contains(Nutrition.planRef(a.plan, today, "D"))); Assert.assertNotEquals(norm(was), norm(db()));
+        undo(was); Assert.assertFalse(slot(today, "D").cooked);
+    }
+    @Test public void swapAndUndo() { String was = db(), rid = slot(today, "D").rid; Harness.tap(a, "More: Dinner"); Harness.tap(a, "Swap"); Harness.tap(a, "Surprise me"); Assert.assertNotEquals(rid, slot(today, "D").rid); undo(was); }
+    @Test public void skipAndUndo() { String was = db(); Harness.tap(a, "More: Dinner"); Harness.tap(a, "Skip this meal"); Assert.assertTrue(slot(today, "D").skip); undo(was); }
+    @Test public void newWeekAndUndo() { String was = db(); Harness.tap(a, "Week"); Harness.tap(a, "Plan a new week"); for (int i = 0; i < 4 && ShadowDialog.getLatestDialog().isShowing(); i++) { String t = Harness.texts(Harness.top(a)); android.view.View v = null; for (String l : t.split("\n")) if (l.startsWith("This week (") ) v = Harness.find(Harness.top(a), l); if (v != null) { v.performClick(); Harness.idle(); } else Harness.tap(a, t.contains("Quick kitchen check") ? "Done" : "Cancel"); }
+        Assert.assertNotEquals(norm(was), norm(db())); Harness.tap(a, "Undo"); Assert.assertEquals(planOf(was), planOf(db())); }
+    String planOf(String s) { StringBuilder b = new StringBuilder(); for (String l : s.split("\n")) if (l.startsWith("plan|") || l.startsWith("past_plans|") || l.startsWith("checked|")) b.append(l).append('\n'); return b.toString().replaceAll("saved=\\d+", ""); }
+    @Test public void logAllAndUndo() { String was = db(); Harness.tap(a, "Log all as eaten"); Assert.assertTrue(a.loggedRefs().contains(Nutrition.planRef(a.plan, today, "D"))); undo(was); }
+    @Test public void shopTickAndAdd() {
+        Harness.tap(a, "Shop"); int n = a.prefs.checked().size(); Harness.tap(a, "Coffee"); Assert.assertEquals(n + 1, a.prefs.checked().size()); Harness.tap(a, "Coffee"); Assert.assertEquals(n, a.prefs.checked().size());
+        String was = db(); Harness.tap(a, "Remove"); Assert.assertEquals(1, a.prefs.extras().size()); undo(was);
+        for (String l : Harness.texts(a.content).split("\n")) if (l.startsWith("Put ")) { Harness.tap(a, l); Harness.close(a); break; }
+    }
+    @Test public void extraPortionsThenSwap() {
+        int day = 0; Slot d = slot(day, "D"); Recipe r = Data.BY_ID.get(d.rid); a.extraSheet(day, d, r); android.view.View b = Harness.top(a); List<android.widget.CheckBox> cb = new ArrayList<android.widget.CheckBox>(); boxes(b, cb); cb.get(cb.size() - 1).setChecked(true); int fz = a.prefs.freezer().size(); ed(b).setText("2"); Harness.tap(a, "Done");
+        int linked = 0; for (int x = 1; x < 7; x++) for (Slot s : a.plan.days.get(x)) if (s.srcDay == day) linked++; Assert.assertEquals(1, linked); Assert.assertEquals(2, Planner.frozen(a.S, a.plan, day, slot(day, "D"))); int por = 0; for (FrozenPortion f : a.prefs.freezer()) por += f.portions; Assert.assertEquals(4, por);
+        a.setSlot(day, slot(day, "D"), Planner.pick(a.S, a.plan, day, "D", r.id, a.rnd), "x"); for (int x = 1; x < 7; x++) for (Slot s : a.plan.days.get(x)) Assert.assertNotEquals(day, s.srcDay);
+    }
+    void boxes(android.view.View v, List<android.widget.CheckBox> l) { if (v instanceof android.widget.CheckBox) l.add((android.widget.CheckBox) v); if (v instanceof android.view.ViewGroup) for (int i = 0; i < ((android.view.ViewGroup) v).getChildCount(); i++) boxes(((android.view.ViewGroup) v).getChildAt(i), l); }
+    android.widget.EditText ed(android.view.View v) { if (v instanceof android.widget.EditText) return (android.widget.EditText) v; if (v instanceof android.view.ViewGroup) for (int i = 0; i < ((android.view.ViewGroup) v).getChildCount(); i++) { android.widget.EditText e = ed(((android.view.ViewGroup) v).getChildAt(i)); if (e != null) return e; } return null; }
+    /** Folding and unfolding while on every page: nothing lost, nothing crashes. */
+    @Test public void foldEverywhere() {
+        for (int i = 0; i < 9; i++) {
+            if (i < 6) a.goTab(i); if (i == 6) { a.goTab(0); a.planDay = 2; a.show(false); } if (i == 7) { a.goTab(2); a.openDetail(Data.BY_ID.get(slot(1, "D").rid)); } if (i == 8) { a.goTab(5); a.setTopic = "goals"; a.show(false); }
+            int tab = a.tab, pd = a.planDay; String st = a.setTopic, det = a.detail == null ? null : a.detail.id;
+            for (String q : new String[]{"w690dp-h829dp-420dpi", "w344dp-h882dp-420dpi"}) { RuntimeEnvironment.setQualifiers("+" + q); k.configurationChange(); a = k.get(); Harness.idle(); Harness.healthy(a); Assert.assertEquals(q, q.startsWith("w690"), a.wide());
+                Assert.assertEquals(tab, a.tab); Assert.assertEquals(pd, a.planDay); Assert.assertEquals(st, a.setTopic); Assert.assertEquals(det, a.detail == null ? null : a.detail.id); }
+        }
+    }
+    @Test public void recreate() { a.goTab(5); a.setTopic = "week"; a.openFolds.add("aisles"); a.show(false); k.recreate(); a = k.get(); Harness.idle(); Harness.healthy(a); Assert.assertEquals("week", a.setTopic); Assert.assertTrue(a.openFolds.contains("aisles")); }
+    @Test public void back() {
+        a.goTab(4); a.goTab(5); a.setTopic = "look"; a.show(false); a.goBack(); Assert.assertEquals(5, a.tab); Assert.assertNull(a.setTopic); a.goBack(); Assert.assertEquals(4, a.tab); a.goBack(); Assert.assertEquals(0, a.tab); Assert.assertFalse(a.canGoBack());
+        a.goTab(2); a.openDetail(Data.BY_ID.get(slot(1, "D").rid)); a.goBack(); Assert.assertNull(a.detail); Assert.assertEquals(2, a.tab);
+    }
+    @Test public void foodSheet() { String was = db(); a.goTab(4); Harness.tap(a, "Carrots"); Harness.tap(a, "Finished"); Assert.assertFalse(a.prefs.fridge().containsKey("carrot")); undo(was); }
+    @Test public void everyRecipeOpens() { a.openFolds.add("nutri"); for (Recipe r : Data.RECIPES) { a.openDetail(r); if (!Data.steps(r).isEmpty()) { a.cookRid = r.id; a.cookStep = 0; a.show(false); a.cookRid = null; } } Harness.healthy(a); }
+    @Test public void oldBackups() throws Exception {
+        for (String f : new String[]{"v19", "v20", "iphone22", "v24"}) {
+            String t = Seed.read(new java.io.File("tests/fixtures/" + f + "-backup.json")); a.confirmRestore(t);
+            android.app.AlertDialog d = (android.app.AlertDialog) ShadowDialog.getLatestDialog(); d.getButton(android.content.DialogInterface.BUTTON_POSITIVE).performClick(); Harness.idle();
+            for (int i = 0; i < 50 && a.isDestroyed(); i++) Harness.idle();
+            Harness.fresh(); k = Harness.open(); a = k.get(); if (!f.equals("v24")) Assert.assertTrue(f, a.S.onboarded); if (!f.equals("v24")) Assert.assertNotNull(f, a.plan); int rows = db().split("\n").length; Assert.assertTrue(f, rows > 4); System.out.println("backup " + f + ": rows kept " + rows); for (int x : new int[]{0, 1, 2, 3, 4, 5}) { a.goTab(x); Harness.idle(); Harness.healthy(a); }
+        }
+    }
+}

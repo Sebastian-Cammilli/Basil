@@ -224,6 +224,7 @@ public class MainActivity extends CookScreen {
 
     void applyWindowColors() {
         Window w = getWindow();
+        w.getDecorView(); // creates it: getInsetsController() fails on a window that has none yet
         w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(P.bg));
         if (android.os.Build.VERSION.SDK_INT >= 30) {
             // Edge-to-edge (enforced from Android 15 when targeting 35+): draw behind the bars, pad with insets in buildShell.

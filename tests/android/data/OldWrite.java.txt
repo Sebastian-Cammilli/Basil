@@ -1,0 +1,14 @@
+package it.banta.basil;
+import org.junit.*; import org.junit.runner.RunWith; import org.robolectric.*; import org.robolectric.annotation.*; import java.io.*;
+@RunWith(RobolectricTestRunner.class)
+public class OldWrite {
+    @Test @Config(sdk = 34, qualifiers = "w344dp-h882dp-420dpi") public void write() throws Exception {
+        MainActivity a = Robolectric.buildActivity(MainActivity.class).setup().get();
+        Seed.fill(a, a.prefs, a.S, "en");
+        File out = new File(System.getProperty("olddata"));
+        FileWriter w = new FileWriter(new File(out, "dump.txt")); w.write(Seed.dump(a.prefs.db().w())); w.close();
+        a.prefs.db().close();
+        File data = a.getDataDir(); System.out.println(java.util.Arrays.toString(data.list()));
+        for (String d : new String[]{"databases", "shared_prefs"}) if (new File(data, d).exists()) Seed.copy(new File(data, d), new File(out, d));
+    }
+}

@@ -1,4 +1,4 @@
-# Basil 2.5
+# Basil 3.0
 
 Offline-first Android meal planner: weekly plans, shopping list, kitchen (fridge/freezer), nutrition tracking,
 Health Connect, barcode scanning, cook mode. Package `it.banta.basil`, minSdk 26, **targetSdk 36**, Java compiled against API 36 (resources linked against 34).
@@ -53,6 +53,24 @@ Any failure stops the build. Signing passwords come from `BASIL_STORE_PASS`/`BAS
 importer (JSON-LD, microdata, plain HTML), v1.9 migration formats, kitchen rollover, Cook & Log, use-it-up ranking,
 lead-time detection, training/rest targets, gap flags, barcode decoding on synthetic frames, Open Food Facts parsing.
 
+`sh tests/android/run.sh` runs the real app on the JVM (Robolectric, Android 8, 14 and 16): clean install, upgrades from data
+written by the real 1.9–2.5 code, old backups, Undo, folding and unfolding on every page, every recipe, and a layout check of every
+screen (folded, unfolded, landscape, dark, large text, both languages). It needs Maven once and is not part of `build.sh`.
+`sh web/run_tests.sh` checks the iPhone version and that both give the same results.
+
+## 3.0 notes
+- **New interface on Android and iPhone, same structure on both.** Icon tabs (Plan, Shop, Recipes, Kitchen, Nutrition), Settings
+  behind the title bar as a list of ten topics, two columns when unfolded, a side rail in landscape. `ic_*.xml` are generated from
+  the web icons by `tools/make_icons.py`.
+- **Plan** opens on today; each meal has one main button, Swap, and everything else in its ⋯ menu.
+- **New:** pick any recipe for a meal, edit a use-by date, "Cook with these" for food to use soon, portions to freeze when cooking
+  extra (bought, cooked and put in the freezer), recipe filters by meal and time.
+- **Undo** after Cook & Log also takes back the food log and history entry. Replacing or skipping a meal clears links to its extra portions
+  (`Planner.replace`).
+- **Data is unchanged:** schema 4, backup format 3, same sync files, so 2.5 and 3.0 can sync with each other.
+- **Start-up:** `applyWindowColors()` asked for the insets controller before the window had content; Android 11+ threw an error that was
+  caught and hidden, and bar icon colours were skipped. Fixed.
+
 ## 2.5 notes
 - **Receipts by shop basket:** "What did I pay?" compares a receipt only with the lines bought at that shop (with a
   split list it asks which shop). `receipts.known_est` (schema 4) keeps the part priced by your own typed prices,
@@ -97,5 +115,5 @@ lead-time detection, training/rest targets, gap flags, barcode decoding on synth
 
 ## Download
 Get the install files from the [latest release](https://github.com/Sebastian-Cammilli/Basil/releases/latest):
-- **Basil-2.3.apk**: Android (8.0+). Installs over earlier versions; same signing key.
-- **Basil-iPhone-2.3.zip**: Basil for iPhone (see `web/share/HOW-TO-INSTALL.md`).
+- **Basil-3.0.apk**: Android (8.0+). Installs over earlier versions; same signing key.
+- **Basil-iPhone-3.0.zip**: Basil for iPhone (see `web/share/HOW-TO-INSTALL.md`).
