@@ -116,5 +116,6 @@ screen (folded, unfolded, landscape, dark, large text, both languages). It needs
 
 ## Download
 Get the install files from the [latest release](https://github.com/Sebastian-Cammilli/Basil/releases/latest):
-- **Basil-3.0.apk**: Android (8.0+). Installs over earlier versions; same signing key.
+- **Basil-3.0.apk**: Android (8.0+). Signed with the Google Play key, so it can't install over 2.5 or earlier: export a backup,
+  uninstall, install 3.0, import the backup.
 - **Basil-iPhone-3.0.zip**: Basil for iPhone (see `web/share/HOW-TO-INSTALL.md`).

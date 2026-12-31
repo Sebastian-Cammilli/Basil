@@ -14,13 +14,18 @@ The Play version is the same code without `USE_EXACT_ALARM`: Play allows that pe
 apps. Basil asks once for "Alarms & reminders" instead; without it, timers ring on time while Basil is running and may be a few
 minutes late when it is closed.
 
-## 2. Signing: decide before the first upload
+## 2. Signing
 
-To let people move between the GitHub APK and the Play version without losing data, both need the **same app signing key**. In
-Play App Signing choose to upload your own key (the one in `basil.keystore`, through Google's PEPK tool), not a Google-generated
-one. It is hard to change later. If you accept a Google key, anyone with the GitHub APK (you too) must export a backup,
-uninstall, install from Play and import. Google recommends a separate upload key: set `BASIL_UPLOAD_KEYSTORE`,
-`BASIL_UPLOAD_ALIAS` and `BASIL_UPLOAD_PASS`. Keep a safe copy of `basil.keystore`.
+Decided: Google makes and keeps the **app signing key** (the default in Play App Signing). Bundles are signed with a separate
+**upload key**, which is never committed and which Google can reset if it is lost:
+
+```
+BASIL_UPLOAD_KEYSTORE=/path/basil-upload.keystore BASIL_UPLOAD_ALIAS=upload BASIL_UPLOAD_PASS=... play/build_bundle.sh
+```
+
+So the Play version can't be installed over an APK signed with the old key (2.5 and earlier). Moving is: export a backup in the
+old app, uninstall, install from Play, import the backup (`UpgradeTest.moveByBackup`). For GitHub, download the signed universal
+APK from Play Console (App bundle explorer → Downloads): it has the same signature as the Play version.
 
 ## 3. Account
 
@@ -83,4 +88,4 @@ Google may ask for a short screen recording: Nutrition → Galaxy Watch and Sams
 ## 7. Test on a phone before production
 
 Use the internal test track: install from Play, start a timer with "Alarms & reminders" off and on, change language in Settings,
-connect Health Connect, scan a barcode, find nearby shops, add the widget, and update over the GitHub APK (same key).
+connect Health Connect, scan a barcode, find nearby shops, add the widget, and import a backup from 2.5.

@@ -69,4 +69,16 @@ public class UpgradeTest {
     @Test @Config(sdk = 26, qualifiers = "w360dp-h740dp-420dpi") public void cleanOn8() throws Exception { clean(); }
     @Test public void cleanOn14() throws Exception { clean(); }
     @Test @Config(sdk = 36, qualifiers = "it-w690dp-h829dp-420dpi") public void cleanOn16Italian() throws Exception { clean(); }
+    /** Moving to the Google Play version (another signing key): a file exported by the real 2.5, imported on a clean 3.0. */
+    @Test public void moveByBackup() throws Exception {
+        for (String sdkIndependent : new String[]{"2.5"}) {
+            File in = new File(Harness.DATA, sdkIndependent); Harness.fresh(); MainActivity a = Harness.open().get(); Assert.assertFalse(a.S.onboarded);
+            a.confirmRestore(Seed.read(new File(in, "backup.json"))); ((android.app.AlertDialog) org.robolectric.shadows.ShadowDialog.getLatestDialog()).getButton(-1).performClick(); Harness.idle();
+            Harness.fresh(); a = Harness.open().get(); Assert.assertTrue(a.S.onboarded);
+            String was = rows(Seed.read(new File(in, "backup.dump.txt"))), now = rows(Seed.dump(a.prefs.db().w())); Assert.assertEquals(was, now);
+            System.out.println("moved by backup: " + now.split("\n").length + " rows");
+            for (int t = 0; t < 6; t++) { a.goTab(t); Harness.idle(); Harness.healthy(a); }
+        }
+    }
+    static String rows(String s) { java.util.List<String> l = new java.util.ArrayList<String>(); for (String x : s.split("\n")) if (!x.trim().isEmpty()) l.add(x.replaceAll("^(freezer|history|food_log)\\|id=\\d+", "$1")); java.util.Collections.sort(l); return String.join("\n", l); }
 }
